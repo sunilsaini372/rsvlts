@@ -1,0 +1,57 @@
+{%- if predictive_search.performed -%}
+  <section id="predictive-search-results" class="predictive_search_container">
+    <div class="grid predictive_grid_main">
+      {% if predictive_search.resources.products.size  > 0 %}
+      <div class="predictive_products_list">
+        {% render 'predictive-search--resources' resources: predictive_search.resources.products, title: 'Products'%}
+      </div>
+        {% endif %}
+      {% if predictive_search.resources.collections.size  > 0 %}
+      <div class="predictive_products_cat_list">
+        {% render 'predictive-search--resources' resources: predictive_search.resources.collections, title: 'Collections'%}
+        {% render 'predictive-search--resources' resources: predictive_search.resources.pages, title: 'Pages'%}
+      </div>
+        {% endif %}
+      {% if predictive_search.resources.collections.size  < 1 and predictive_search.resources.products.size  > 0 %}
+       {% render 'static-search-collection-list' %}
+        {% endif %}
+    </div>
+  {% if settings.search_collection != blank %}
+  <div class="desktop-top-result-not-search-main predictive_search_container">
+    <div class="grid predictive_grid_main">
+      <div class="predictive_products_list withNoItems">
+        <div class="collection-title no_results_box" style="padding-top: 15px" >
+            <h1 class="text-36"><b>Sorry no results -</b> Check out these popular items</h1>
+        </div>
+        <div class="desktop-top-result-not-search">
+        {% assign srcColl = settings.search_collection %}
+        {% assign collection = collections[srcColl] %}
+        {% for product in collection.products limit:4 %}
+          
+          <div class="collection-carousel__slide pt-16" js-carousel-slide >
+            {% render 'product-card', product: product, collection_title: collection.title, section_id: section.id, quickadd:true  %}
+          </div>
+          <div class="mobile_search_result">
+              <a href="{{ product.url }}">
+              <img src="{{ product.featured_image | img_url: 'medium' }}" alt="{{ product.title | escape }}" loading="lazy" />
+                <h3>{{ product.title }}</h3>
+              </a>
+            </div>
+        {% endfor %}
+      </div>
+    </div>
+      {% render 'static-search-collection-list' %}
+  </div>
+    </div>
+    {% else %}
+    <button class="predictive-search__item block max-w-screen-tabletl btn mt-24 mx-16 desktop:mx-[124px]" tabindex="-1">Search for “{{ predictive_search.terms }}”</button>
+    {% endif %}
+  </section>
+{%- endif -%}
+<style>
+  .desktop-top-result-not-search-main {
+    display: none;
+  }
+</style>
+
+

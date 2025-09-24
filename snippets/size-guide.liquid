@@ -1,0 +1,36 @@
+{% if product.metafields.my_fields.size_guide.value != blank %}
+  <button class="product-swatch__header-sizeguide absolute right-0 top-0 flex items-center focus:text-red desktop:hover:text-red" js-open-size-guide>
+    <div class="product-swatch__header-sizeguide--icon w-24">
+      {% render 'icon-size-guide' %}
+    </div>
+    <p class="product-swatch__header-sizeguide--text text-16 font-700 underline pl-8 pb-4">
+      Size Guide
+    </p>
+  </button>
+  <s-modal id="SizeGuideModal" class="product__sizeguide" open="[js-open-size-guide]" close="[js-close-size-guide]">
+    <div class="product-sizeguide__container w-[calc(100vw-32px)] p-16 desktop:p-32">
+      <button class="product-sizeguide__close absolute w-16 top-8 right-8 text-blue focus:text-red desktop:hover:text-red" js-close-size-guide>
+        {% render 'icon-close' %}
+      </button>
+      <div class="desktop:hidden">
+        {% render 'lazy-image', type: 'object', image: product.metafields.my_fields.size_guide_mobile.value%}
+      </div>
+      <div class="hidden desktop:block">
+          {% render 'lazy-image', type: 'object', image: product.metafields.my_fields.size_guide.value%}
+      </div>
+      
+
+    </div>
+
+  </s-modal>
+{% else %}
+<a target="_blank" href="{% if section.settings.size_guide_url != blank %}{{ section.settings.size_guide_url }}{% else %}https://www.rsvlts.com/apps/help-center#hc-im-in-between-sizes{% endif %}" class="product-swatch__header-sizeguide absolute right-0 top-0 flex items-center focus:text-red desktop:hover:text-red">
+  <div class="product-swatch__header-sizeguide--icon w-24">
+    {% render 'icon-size-guide' %}
+  </div>
+  <p class="product-swatch__header-sizeguide--text text-16 font-700 underline pl-8 pb-4">
+    Size Guide
+  </p>
+</a>
+
+{% endif %}

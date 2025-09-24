@@ -1,0 +1,110 @@
+<style>
+  .scroll-section-nav-inner ul {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+  .scroll-section-nav-inner ul li a {
+    color: #000;
+    padding: 5px 20px;
+    border: 1px solid #000;
+    display: inline-block;
+}
+   .scroll-section-nav-inner ul li a:hover {
+    color: #fff;
+    padding: 5px 20px;
+    background: #000;
+    display: inline-block;
+}
+  .scroll-section-nav-inner ul li a.active {
+    color: #fff;
+    padding: 5px 20px;
+    background: #000;
+    display: inline-block;
+}
+  @media only screen and (max-width: 574px) {
+  .scroll-section-nav-inner ul {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+}
+</style>
+<div class="scroll-section-nav andscape:px-16 py-32 px-16">
+  <div class="scroll-section-nav-inner">
+    <ul>
+  {% for block in section.blocks %}
+    <li>
+      <a href="#{{ block.settings.nav_text }}" class="scroll-link">{{ block.settings.nav_text }}</a>
+    </li>
+  {% endfor %}
+</ul>
+  </div>
+</div>
+<script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+<script>
+  $(document).ready(function() {
+    $('.scroll-link').on('click', function(event) {
+      event.preventDefault();
+
+      // Remove the class from all elements with class 'scroll-link'
+      $('.scroll-link').removeClass('active');
+
+      // Add the class 'active' to the clicked element
+      $(this).addClass('active');
+
+      var target = $(this.hash);
+      if (target.length) {
+        $('html, body').animate({
+          scrollTop: target.offset().top - 120
+        }, 1000);
+      }
+    });
+  });
+</script>
+{% if section.settings.hide_desktop-blocks %}
+<script>
+  $(document).ready(function() {
+    let windowWidth = $( document ). width();
+// alert(windowWidth);
+if(windowWidth < 1025){
+  $('.image-with-text-blocks-main').remove();
+}
+  });
+</script>
+{% endif %}
+{% schema %}
+{
+  "name": "Scroll section nav",
+  "tag": "section",
+  "class": "scroll-section-nav",
+  "limit": 1,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "hide_desktop-blocks",
+      "label": "Hide desktop blocks",
+      "default": false
+    }
+  ],
+  "blocks": [
+     {
+       "name": "text",
+       "type": "text",
+       "settings": [
+         {
+           "type": "text",
+           "id": "nav_text",
+           "label": "nav_text"
+         }
+       ]
+     }
+  ],
+  "presets": [
+    {
+      "name": "Scroll section nav"
+    }
+  ]
+}
+{% endschema %}

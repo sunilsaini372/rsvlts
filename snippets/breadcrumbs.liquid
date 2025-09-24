@@ -1,0 +1,18 @@
+{% if type == 'product' %}
+  <nav class="product-breadcrumbs flex justify-start items-center flex-wrap font-700 px-16 mt-20 desktop:px-24 desktop:mt-12" role="navigation" aria-label="breadcrumbs">
+    <a href="/" title="Home" class="breadcrumbs__item link">Home</a>
+    {% if collection.url %}
+    <span class="mx-8">/</span>
+    <span class="breadcrumbs__item link">{{ collection.title | link_to: collection.url }}</span>
+    {% endif %}  
+    {% unless collection.url %}
+    <span class="mx-8 breabcrumb_localstorgae">/</span>
+    <span class="breadcrumbs__item link breabcrumb_localstorgae"><a href="/collections/all" >All Products</a></span>
+    {% endunless %}
+    {% comment %}
+    <span class="mx-8">/</span>
+    <span class="breadcrumbs__item--current block desktop:hidden">{{ product.title | truncate: 25 }}</span>
+    <span class="breadcrumbs__item--current hidden desktop:block">{{ product.title | truncate: 50 }}</span>
+    {% endcomment %}
+  </nav>
+{% endif %}

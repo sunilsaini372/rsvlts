@@ -1,0 +1,486 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "f7c6ca2d-85fd-4619-a40f-e4f4aeb20295": {
+      "type": "hero",
+      "blocks": {
+        "0167cf4c-bcdc-42de-8fbb-24ee3e92c58c": {
+          "type": "slide",
+          "settings": {
+            "video": "",
+            "image_mobile": "shopify://shop_images/BRKFST_-_Soccer_Series_-_Mobile_BannerRSVLTS.jpg",
+            "image_desktop": "shopify://shop_images/BRKFST_-_Soccer_Series_-_Desktop_BannerRSVLTS.jpg",
+            "gradient": false,
+            "image_legal": "© RSVLTS, LLC. All Rights Reserved.",
+            "mobile_content_x_alignment": "items-center",
+            "mobile_content_y_alignment": "justify-center",
+            "mobile_text_alignment": "text-right",
+            "desktop_content_x_alignment": "items-end",
+            "desktop_content_y_alignment": "justify-end",
+            "desktop_text_alignment": "text-right",
+            "title": "",
+            "title_color": "#000000",
+            "cta_url": "shopify://collections/breakfastballs-soccer",
+            "cta_text": "Shop Retro Soccer Series",
+            "cta_color": "#1c2e36",
+            "cta_color_background": "#ffffff",
+            "cta_color_hover": "",
+            "cta_color_background_hover": "",
+            "cta_off_mobile": true,
+            "cta_off_desktop": false,
+            "text": "",
+            "text_color": "#000000"
+          }
+        },
+        "4626a30d-d43d-4a36-9896-84078a64d62a": {
+          "type": "slide",
+          "settings": {
+            "video": "",
+            "image_mobile": "shopify://shop_images/Marvel_-_Captain_America_-_BRKFST_-_Mobile_Banner.jpg",
+            "image_desktop": "shopify://shop_images/Marvel_-_Captain_America_-_BRKFST_-_Desktop_Banner.jpg",
+            "gradient": false,
+            "image_legal": "",
+            "mobile_content_x_alignment": "items-center",
+            "mobile_content_y_alignment": "justify-center",
+            "mobile_text_alignment": "text-right",
+            "desktop_content_x_alignment": "items-end",
+            "desktop_content_y_alignment": "justify-end",
+            "desktop_text_alignment": "text-right",
+            "title": "",
+            "title_color": "#000000",
+            "cta_url": "shopify://collections/marvel-all-day-polo",
+            "cta_text": "Shop Marvel Polos",
+            "cta_color": "#ffffff",
+            "cta_color_background": "#000000",
+            "cta_color_hover": "",
+            "cta_color_background_hover": "",
+            "cta_off_mobile": false,
+            "cta_off_desktop": false,
+            "text": "",
+            "text_color": "#000000"
+          }
+        },
+        "bae44075-26d8-434d-b4b6-72768fddeec8": {
+          "type": "slide",
+          "settings": {
+            "video": "",
+            "image_mobile": "shopify://shop_images/The-Office---BRKFST---Web-Banner---MobileRSVLTS.jpg",
+            "image_desktop": "shopify://shop_images/The-Office---BRKFST---Web-Banner---Desktop.jpg",
+            "gradient": false,
+            "image_legal": "© Universal Television LLC. All Rights Reserved.",
+            "mobile_content_x_alignment": "items-center",
+            "mobile_content_y_alignment": "justify-end",
+            "mobile_text_alignment": "text-center",
+            "desktop_content_x_alignment": "items-start",
+            "desktop_content_y_alignment": "justify-end",
+            "desktop_text_alignment": "text-right",
+            "logo_width": 200,
+            "title": "",
+            "title_color": "#000000",
+            "cta_url": "shopify://collections/the-office-all-day-polos",
+            "cta_text": "Shop The Office Polos",
+            "cta_color": "#ffffff",
+            "cta_color_background": "#000000",
+            "cta_color_hover": "",
+            "cta_color_background_hover": "",
+            "cta_off_mobile": false,
+            "cta_off_desktop": false,
+            "text": "",
+            "text_color": "#000000"
+          }
+        },
+        "65a3a082-37e6-4bb3-b04f-646b5380677c": {
+          "type": "slide",
+          "settings": {
+            "video": "",
+            "image_mobile": "shopify://shop_images/BRKFST_-_Harry_Potter_-_House_Polos_-_Website_-_Mobile_B.jpg",
+            "image_desktop": "shopify://shop_images/BRKFST_-_Harry_Potter_-_House_Polos_-_Website_-_Desktop_v2_1.jpg",
+            "gradient": false,
+            "image_legal": "© & ™WBEI. Publishing Rights © (s23)",
+            "mobile_content_x_alignment": "items-center",
+            "mobile_content_y_alignment": "justify-center",
+            "mobile_text_alignment": "text-center",
+            "desktop_content_x_alignment": "items-start",
+            "desktop_content_y_alignment": "justify-end",
+            "desktop_text_alignment": "text-center",
+            "logo": "shopify://shop_images/Harry_Potter_Logo_-_Stacked_GLD.png",
+            "logo_width": 200,
+            "title": "",
+            "title_color": "#000000",
+            "cta_url": "shopify://collections/harry-potter",
+            "cta_text": "Shop Harry Potter Polos",
+            "cta_color": "",
+            "cta_color_background": "",
+            "cta_color_hover": "",
+            "cta_color_background_hover": "",
+            "cta_off_mobile": false,
+            "cta_off_desktop": false,
+            "text": "",
+            "text_color": "#000000"
+          }
+        },
+        "2d613fcc-fcc3-497a-a208-315c060be3a4": {
+          "type": "slide",
+          "settings": {
+            "video": "",
+            "image_mobile": "shopify://shop_images/btn-dsn-100-lilmick-mJurassic_Park_-_Website_-_MobileRSVLTS.jpg",
+            "image_desktop": "shopify://shop_images/btn-dsn-100-lilmick-mJurassic_Park_-_Website_-_DesktopRSVLTS.jpg",
+            "gradient": false,
+            "image_legal": "© Universal City Studios LLC and Amblin Entertainment, Inc. All Rights Reserved.",
+            "mobile_content_x_alignment": "items-center",
+            "mobile_content_y_alignment": "justify-center",
+            "mobile_text_alignment": "text-right",
+            "desktop_content_x_alignment": "items-end",
+            "desktop_content_y_alignment": "justify-center",
+            "desktop_text_alignment": "text-right",
+            "logo_width": 250,
+            "title": "",
+            "title_color": "#000000",
+            "cta_url": "shopify://collections/the-latest",
+            "cta_text": "Shop Jurassic Park Polos",
+            "cta_color": "#ffffff",
+            "cta_color_background": "rgba(0,0,0,0)",
+            "cta_color_hover": "",
+            "cta_color_background_hover": "",
+            "cta_off_mobile": true,
+            "cta_off_desktop": false,
+            "text": "",
+            "text_color": "#000000"
+          }
+        }
+      },
+      "block_order": [
+        "0167cf4c-bcdc-42de-8fbb-24ee3e92c58c",
+        "4626a30d-d43d-4a36-9896-84078a64d62a",
+        "bae44075-26d8-434d-b4b6-72768fddeec8",
+        "65a3a082-37e6-4bb3-b04f-646b5380677c",
+        "2d613fcc-fcc3-497a-a208-315c060be3a4"
+      ],
+      "settings": {
+        "enable_autoplay": true,
+        "autoplay_speed": "7000"
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "hide_title": false
+      }
+    },
+    "1657039058282f8138": {
+      "type": "collection-tabs",
+      "blocks": {
+        "8a3f164a-a261-4590-a2ab-c83af9f43316": {
+          "type": "collection",
+          "settings": {
+            "collection": "the-latest",
+            "title": "Newest",
+            "featured_product": "",
+            "cta_text": "View Products",
+            "featured_collection": "the-latest",
+            "featured_collection_image": "shopify://shop_images/polo-sw-tril-mMarvel_-_Thor_-_BRKFST_-_Website_-_MobileRSVLTS.jpg",
+            "enable_gradient": true,
+            "logo_svg": "",
+            "featured_collection_header": "",
+            "featured_collection_text": "",
+            "featured_collection_cta_text": "Shop Newest"
+          }
+        },
+        "60a62cd0-b617-45b1-8fce-c182f3112168": {
+          "type": "collection",
+          "settings": {
+            "collection": "breakfast-balls",
+            "title": "",
+            "featured_product": "",
+            "cta_text": "View Products",
+            "featured_collection": "breakfast-balls",
+            "featured_collection_image": "shopify://shop_images/bb49226a-5466-4480-b8ec-21dee5393bf5.jpg",
+            "enable_gradient": true,
+            "logo_image": "shopify://shop_images/Breakfast_Balls_-_All-Day_Polo_Logo.png",
+            "logo_svg": "",
+            "featured_collection_header": "",
+            "featured_collection_text": "",
+            "featured_collection_cta_text": "Shop All-Day Polos"
+          }
+        },
+        "80394316-2869-40a8-a50f-371d99841c17": {
+          "type": "collection",
+          "settings": {
+            "collection": "the-greatest",
+            "title": "Greatest Hits",
+            "featured_product": "",
+            "cta_text": "View Products",
+            "featured_collection": "the-greatest",
+            "featured_collection_image": "shopify://shop_images/Star-Wars---Breakfast-Balls-Spring-2022--Light-Sabers---Polo-4.0-001.jpg",
+            "enable_gradient": true,
+            "logo_image": "shopify://shop_images/BreakfastBalls.png",
+            "logo_svg": "",
+            "featured_collection_header": "",
+            "featured_collection_text": "",
+            "featured_collection_cta_text": "Shop Breakfast Balls Greatest Hits"
+          }
+        },
+        "88052622-923d-4693-8d65-f02bdca3f842": {
+          "type": "collection",
+          "settings": {
+            "collection": "kunu-kooler",
+            "title": "",
+            "featured_product": "",
+            "featured_product_image": "shopify://shop_images/Breakfast-Balls---Play-for-Chubbs---Koozie-001.jpg",
+            "cta_text": "View Products",
+            "featured_collection": "kunu-kooler",
+            "featured_collection_image": "shopify://shop_images/Breakfast-Balls---Play-for-Chubbs---Koozie-001.jpg",
+            "enable_gradient": true,
+            "logo_svg": "",
+            "featured_collection_header": "",
+            "featured_collection_text": "",
+            "featured_collection_cta_text": "Shop Koozies"
+          }
+        }
+      },
+      "block_order": [
+        "8a3f164a-a261-4590-a2ab-c83af9f43316",
+        "60a62cd0-b617-45b1-8fce-c182f3112168",
+        "80394316-2869-40a8-a50f-371d99841c17",
+        "88052622-923d-4693-8d65-f02bdca3f842"
+      ],
+      "settings": {
+        "title": "Complete The Collection",
+        "title_color": "#1c2e36",
+        "subtitle": "",
+        "subtitle_color": "#161515"
+      }
+    },
+    "bd16faed-be87-492e-80b2-0c7b91b986f1": {
+      "type": "collection-carousel",
+      "settings": {
+        "title": " Wicked Slice, Dude!",
+        "title_color": "#1c2e36",
+        "subtitle": "",
+        "subtitle_color": "#161515",
+        "collection": "breakfast-balls-all-day-polo-teenage-mutant-ninja-turtles",
+        "collection_text_color": "#161515",
+        "collection_url_cta": false
+      }
+    },
+    "7ea64fbc-1da3-4034-b60a-3a3de0c85170": {
+      "type": "shop-collection",
+      "blocks": {
+        "b3837f4b-e6da-4649-a7d1-8ba7c754db49": {
+          "type": "collection",
+          "settings": {
+            "collection": "star-wars-all-day-polos",
+            "image": "shopify://shop_images/rsvlts-star-wars-rising-suns-all-day-polo-35748178329758.webp",
+            "collection_title": "",
+            "collection_cta_text": "Shop Now"
+          }
+        },
+        "618180b3-68c3-4dc8-954d-d97cc9235b75": {
+          "type": "collection",
+          "settings": {
+            "collection": "the-flintstones",
+            "image": "shopify://shop_images/the-flintstones-breakfast-balls-all-day-polo-the-flintstones-loyal-order-of-dinosaurs-tourney-all-day-polo-35333783978142.webp",
+            "collection_title": "",
+            "collection_cta_text": "Shop Now"
+          }
+        },
+        "2e97db69-3045-4ca9-a0b8-2ffed532529a": {
+          "type": "collection",
+          "settings": {
+            "collection": "marvel-all-day-golf-polos",
+            "image": "shopify://shop_images/marvel-breakfast-balls-all-day-polo-spider-man-the-meme-all-day-polo-34135899504798_241e17a2-3063-4f9a-9885-48d16f13348b.jpg",
+            "collection_title": "",
+            "collection_cta_text": "Shop Now"
+          }
+        },
+        "2693565a-20af-4fa2-84e8-d04538258cc1": {
+          "type": "collection",
+          "settings": {
+            "collection": "jurassic-park-all-day-polos",
+            "image": "shopify://shop_images/jurassic-park-breakfast-balls-all-day-polo-jurassic-park-clever-girl-all-day-polo-35363881812126_0032795b-15a4-47de-a95d-49213ba9dade.jpg",
+            "collection_title": "",
+            "collection_cta_text": "Shop Now"
+          }
+        },
+        "d31341f6-7428-47f9-b333-9a9d6b18105a": {
+          "type": "collection",
+          "settings": {
+            "collection": "nickelodeon-all-day-polos",
+            "image": "shopify://shop_images/rsvlts-nickelodeon-the-rocko-shirt-all-day-polo-35748163125406.webp",
+            "collection_title": "",
+            "collection_cta_text": "Shop Now"
+          }
+        },
+        "414f4440-3ed8-4f70-b075-653761f325f3": {
+          "type": "collection",
+          "settings": {
+            "collection": "batman-breakfast-balls",
+            "image": "shopify://shop_images/rsvlts-batman-all-day-polo-33716232257694.webp",
+            "collection_title": "",
+            "collection_cta_text": "Shop Now"
+          }
+        }
+      },
+      "block_order": [
+        "b3837f4b-e6da-4649-a7d1-8ba7c754db49",
+        "618180b3-68c3-4dc8-954d-d97cc9235b75",
+        "2e97db69-3045-4ca9-a0b8-2ffed532529a",
+        "2693565a-20af-4fa2-84e8-d04538258cc1",
+        "d31341f6-7428-47f9-b333-9a9d6b18105a",
+        "414f4440-3ed8-4f70-b075-653761f325f3"
+      ],
+      "settings": {
+        "title": "Shop Hottest collections!",
+        "title_color": "#1c2e36",
+        "subtitle": "",
+        "subtitle_color": "#161515"
+      }
+    },
+    "18993483-c409-4b72-b2fd-ec2776698f03": {
+      "type": "collection-cta",
+      "blocks": {
+        "196098b3-f8df-434c-8582-b4a58e973bcc": {
+          "type": "cta",
+          "settings": {
+            "cta_image": "shopify://shop_images/rsvlts-happy-gilmore-the-price-is-wrong-all-day-polo-35787742445726.webp",
+            "cta_text": "",
+            "cta_text_type": "title",
+            "cta_link": "shopify://collections/happy-gilmore",
+            "cta_link_text": "Happy gilmore all day polo",
+            "cta_link_type": "button",
+            "cta_tag": ""
+          }
+        },
+        "af8e77c0-520e-4069-844a-ea90140bd9b0": {
+          "type": "cta",
+          "settings": {
+            "cta_image": "shopify://shop_images/st-andre-golf-breakfast-balls-all-day-polo-st-andre-golf-signature-checkered-all-day-polo-35798802104478_0edc7342-d1aa-4759-8e7d-9f7eb6d35fce.jpg",
+            "cta_text": "",
+            "cta_text_type": "title",
+            "cta_link": "shopify://collections/st-andre-golf",
+            "cta_link_text": "St Andre all day polo",
+            "cta_link_type": "button",
+            "cta_tag": ""
+          }
+        }
+      },
+      "block_order": [
+        "196098b3-f8df-434c-8582-b4a58e973bcc",
+        "af8e77c0-520e-4069-844a-ea90140bd9b0"
+      ],
+      "settings": {
+        "remove_top": true,
+        "title": "",
+        "title_color": "#1c2e36",
+        "subtitle": "",
+        "subititle_color": "#161515"
+      }
+    },
+    "16570393552cef3ba5": {
+      "type": "featured-reviews",
+      "blocks": {
+        "aedb519c-7e19-4de3-9e43-2c624f3be953": {
+          "type": "Review",
+          "settings": {
+            "image": "shopify://shop_images/2efef.jpg",
+            "name": "Sean K. [✓ Verified Purchase]",
+            "quote": "<p>\"Perfect Fit.  I will look sharp, as I chase my ball all over the golf course.  But wearing lightsabers I will be able to cut through all the heavy brush I’m used to playing from.\"</p>",
+            "stars": 5
+          }
+        },
+        "72518def-99ac-417b-a0f9-bb6da241e201": {
+          "type": "Review",
+          "settings": {
+            "image": "shopify://shop_images/BB-Review2.jpg",
+            "name": "Christopher D. [✓ Verified Purchase]",
+            "quote": "<p>Better than expected. It’s an awesome shirt to go golfing in! It’s my first breakfast balls shirt and won’t be my last!</p>",
+            "stars": 5
+          }
+        },
+        "8c2f8741-7c45-46e3-b3ed-0d1691d20ec5": {
+          "type": "Review",
+          "settings": {
+            "image": "shopify://shop_images/aEy3x2fDz3_mid.jpg",
+            "name": "Aaron W. [✓ Verified Purchase]",
+            "quote": "<p>So glad they made this a polo. It was definitely a hit at the Players.</p>",
+            "stars": 5
+          }
+        }
+      },
+      "block_order": [
+        "aedb519c-7e19-4de3-9e43-2c624f3be953",
+        "72518def-99ac-417b-a0f9-bb6da241e201",
+        "8c2f8741-7c45-46e3-b3ed-0d1691d20ec5"
+      ],
+      "settings": {
+        "title": "Don't Just Take Our Word For It",
+        "title_color": "#1c2e36",
+        "subtitle": "10,000+ 5-Star Ratings, And Counting.",
+        "subtitle_color": "#161515",
+        "cta_link": "",
+        "cta_text": ""
+      }
+    },
+    "1657038963deb4cc2e": {
+      "type": "collection-carousel",
+      "settings": {
+        "title": "Talk about a hole in one!",
+        "title_color": "#1c2e36",
+        "subtitle": "Shop Marvel Polos",
+        "subtitle_color": "#161515",
+        "collection": "marvel-all-day-golf-polos",
+        "collection_text_color": "#161515",
+        "collection_url_cta": true
+      }
+    },
+    "16570405763c52e369": {
+      "type": "banner",
+      "settings": {
+        "mobile_bg": true,
+        "video": "",
+        "image_mobile": "shopify://shop_images/unnamed_63db258c-370b-430a-9a2f-e21200e91295.gif",
+        "image_desktop": "shopify://shop_images/unnamed_63db258c-370b-430a-9a2f-e21200e91295.gif",
+        "gradient": false,
+        "image_legal": "",
+        "mobile_content_x_alignment": "items-center",
+        "mobile_content_y_alignment": "justify-center",
+        "mobile_text_alignment": "text-center",
+        "desktop_content_x_alignment": "items-end",
+        "desktop_content_y_alignment": "justify-center",
+        "desktop_text_alignment": "text-left",
+        "mask": true,
+        "secondary": false,
+        "background_color": "",
+        "title": "Become a Member",
+        "title_color": "#ffffff",
+        "cta_url": "https://www.facebook.com/groups/breakfastballs/",
+        "cta_text": "Join Insiders",
+        "cta_color": "",
+        "cta_off_mobile": false,
+        "cta_off_desktop": false,
+        "text": "Breakfast Balls Insiders is an invite-only Facebook group that gives VIP fans first access to new releases, special deals, and a place to chat golf with some likeminded folks.",
+        "text_color": "#ffffff"
+      }
+    }
+  },
+  "order": [
+    "f7c6ca2d-85fd-4619-a40f-e4f4aeb20295",
+    "main",
+    "1657039058282f8138",
+    "bd16faed-be87-492e-80b2-0c7b91b986f1",
+    "7ea64fbc-1da3-4034-b60a-3a3de0c85170",
+    "18993483-c409-4b72-b2fd-ec2776698f03",
+    "16570393552cef3ba5",
+    "1657038963deb4cc2e",
+    "16570405763c52e369"
+  ]
+}

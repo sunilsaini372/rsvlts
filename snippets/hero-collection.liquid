@@ -1,0 +1,118 @@
+{% comment %}
+  Template for hero
+  @param {object}  image - Image object, can also be a string if passing assest_im_url
+  @param {object}  image_mobile - Mobile Image object, can also be a string if passing assest_im_url
+  @param {boolean} gradient
+  @param {string}  video - If video source URL is present, do not show any images
+  @param {string}  text_alignment
+  @param {string}  content_x_alignment
+  @param {string}  content_y_alignment
+  @param {string}  background_color
+  @param {string}  title
+  @param {string}  title_color
+  @param {string}  cta_url
+  @param {string}  cta_text
+  @param {string}  text
+  @param {string}  text_color
+{% endcomment %}
+
+<style>
+  .collection_hero__logo {
+    width: {{ logo_width }}px;
+  }
+  @media(max-width:768px){
+    .collection_hero__logo {
+    width: {{ logo_width_mobile }}px;
+  }
+  }
+</style>
+
+{% if type == blank %}
+    {% assign type = 'object' %}
+  {% endif %}
+  
+  {% case mobile_text_alignment %}
+    {% when "text-left" %}
+      {% assign mobile_btn_alignment = "mr-auto" %}
+    {% when "text-center" %}
+      {% assign mobile_btn_alignment = "mx-auto" %}
+    {% else %}
+      {% assign mobile_btn_alignment = "ml-auto" %}
+  {% endcase %}
+  
+  {% case desktop_text_alignment %}
+    {% when "text-left" %}
+      {% assign desktop_btn_alignment = "landscape:mr-auto landscape:ml-0" %}
+    {% when "text-center" %}
+      {% assign desktop_btn_alignment = "landscape:mx-auto" %}
+    {% else %}
+      {% assign desktop_btn_alignment = "landscape:ml-auto landscape:mr-0" %}
+  {% endcase %}
+  
+  {% if cta_url != blank %}
+    <a class="hero block relative {% unless template.suffix == 'product-circles' or template.suffix == 'product-circles-2' or template.suffix == 'product-circles-w-recom' %} {{ class }} {% endunless %}" href="{{ cta_url }}">
+  {% else %}
+    <div class="hero block relative {% unless template.suffix == 'product-circles' or template.suffix == 'product-circles-2' or template.suffix == 'product-circles-w-recom' %} {{ class }} {% endunless %}">
+  {% endif %}
+    {% if video != blank %}
+      <div class="hero__video-container relative h-[calc((100vw-16px)*1.25)] landscape:h-[calc((100vw-16px)/2.5)]">
+        <video class="hero__video w-full absolute object-cover top-0 left-0 h-full" src="{{video}}" autoplay muted loop playsinline></video>
+        <div class="hero__video-background absolute top-0 left-0 w-full h-full bg-black opacity-50"></div>
+      </div>
+    {% elsif image_mobile == blank and image_desktop != blank %}
+      {% render 'lazy-image', type: type, image_desktop: image_desktop, img_classes: 'hero__image hidden desktop:block', carousel: carousel %}
+    {% elsif image_mobile != blank or image_desktop != blank %}
+      {% render 'lazy-image', type: type, image: image_mobile, image_desktop: image_desktop, img_classes: 'hero__image', carousel: carousel %}
+    {% endif %}
+    {% if gradient %}
+      <div class="hero-gradient absolute top-0 left-0 w-full h-full opacity-80"></div>
+    {% endif %}
+    {% if image_legal != blank %}
+      <div class="hero__image-legal absolute bottom-4 right-8 text-white opacity-60 text-[10px]">{{ image_legal }}</div>
+    {% endif %}
+  
+    <div class="hero__content-wrapper flex flex-col {% if video != blank or image_mobile != blank or image_desktop != blank %}{% if image_mobile == blank %}hidden desktop:block{% endif %} absolute{% endif %} top-0 left-0 w-full h-full {{mobile_content_x_alignment}} landscape:{{desktop_content_x_alignment}} {{mobile_content_y_alignment}} landscape:{{desktop_content_y_alignment}} {{mobile_text_alignment}} landscape:{{desktop_text_alignment}} px-32 py-48" style="background-color:{{background_color}};">
+      <div class="hero__content flex flex-col bg-transparent" >
+        {% if logo != blank %}
+          <div class="hero__logo collection_hero__logo {{mobile_btn_alignment}} {{desktop_btn_alignment}} mt-32 mb-32 landscape:mb-[18px]" >
+            {% if logo != blank and logo_desktop != blank %}
+              {% render 'lazy-image', type: type, image: logo, image_desktop: logo_desktop %}
+            {% elsif logo != blank %}
+              {% render 'lazy-image', type: type, image: logo %}
+            {% elsif logo_desktop != blank %}
+              {% render 'lazy-image', type: type, image: logo_desktop %}
+            {% endif %}
+          </div>
+        {% endif %}
+        {% if title != blank %}
+        {% if show_title %}
+          <h2 class="hero__title leading-none mb-8{% if template == 'collection' %} !text-36 landscape:!text-48{% endif %}" style="color: {{title_color}};">
+            {{title}}
+          </h2>
+        {% endif %}
+        {% endif %}
+        {% if text != blank %}
+          <p class="hero__text landscape:text-18 leading-relaxed landscape:leading-snug {% if video == blank %}max-w-[280px] landscape:max-w-[400px]{% else %}!max-w-screen-tabletp !text-14 !leading-[1.71] mt-16 mb-32{% endif %}" style="color: {{text_color}};">
+            {{text}}
+          </p>
+        {% endif %}
+        {% if cta_text != blank %}
+          <button class="hero__link btn {% if cta_color != blank %}btn--current{% else %}btn--white{% endif %} max-w-max {{mobile_btn_alignment}} {{desktop_btn_alignment}} mt-32 landscape:mt-[18px] {{cta_color}} {% if cta_off_m %}hidden{% else %}block{% endif %} {% if cta_off_d %}landscape:hidden{% else %}landscape:block{% endif %}" {% if cta_color!= blank %}style="color: {{cta_color}}"{% endif %}>
+            {{cta_text}}
+          </button>
+        {% endif %}
+        {% if video != blank %}
+          <button class="hero__video-btn btn btn--white flex items-center max-w-max {{mobile_btn_alignment}} {{desktop_btn_alignment}}" js-open-hero-video>
+            Watch Video
+            <div class="hero-video__icon w-16 ml-4 mt-[-2px] leading-none">
+              {% render 'icon-play' %}
+            </div>
+          </button>
+        {% endif %}
+      </div>
+    </div>
+  {% if cta_url != blank %}
+    </a>
+  {% else %}
+    </div>
+  {% endif %}

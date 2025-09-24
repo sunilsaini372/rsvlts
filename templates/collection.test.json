@@ -1,0 +1,55 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "shogun-helper": {
+      "type": "shogun-helper",
+      "settings": {}
+    },
+    "shogun-above": {
+      "type": "shogun-above",
+      "settings": {}
+    },
+    "16535111789f7e9bc0": {
+      "type": "apps",
+      "blocks": {
+        "804b6965-0ddc-444d-8a74-511e8e8922ee": {
+          "type": "shopify://apps/klaviyo-email-marketing-sms/blocks/form-embed-block/2632fe16-c075-4321-a88b-50b567f42507",
+          "settings": {
+            "formId": "<div class=\"klaviyo-form-WSTanC\"></div>"
+          }
+        }
+      },
+      "block_order": [
+        "804b6965-0ddc-444d-8a74-511e8e8922ee"
+      ],
+      "settings": {}
+    },
+    "product-grid": {
+      "type": "main-collection-grid",
+      "settings": {
+        "enable_header": true,
+        "enable_filtering": true,
+        "enable_sorting": true
+      }
+    },
+    "shogun-below": {
+      "type": "shogun-below",
+      "settings": {}
+    }
+  },
+  "order": [
+    "shogun-helper",
+    "shogun-above",
+    "16535111789f7e9bc0",
+    "product-grid",
+    "shogun-below"
+  ]
+}

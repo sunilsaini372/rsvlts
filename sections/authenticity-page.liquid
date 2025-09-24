@@ -1,0 +1,98 @@
+<div class="authenticity-page">
+  <section class="authenticity__hero-banner relative flex items-center justify-center">
+    {% if section.settings.hero_banner_bg != blank %}
+      <div class="authenticity-hero__bg w-full">{% render 'lazy-image', image: section.settings.hero_banner_bg , image_desktop: section.settings.hero_banner_bg_desktop %}</div>
+    {% endif %}
+    {% if section.settings.hero_banner_logo != blank %}
+      <div class="authenticity-hero__logo absolute z-[1] w-[90%] max-w-375 tabletp:w-[40%]">{% render 'lazy-image', image: section.settings.hero_banner_logo %}</div>
+    {% endif %}
+  </section>
+
+  <section class="authenticity__main-content px-16 py-24 max-w-screen-tabletp mx-auto tabletl:pt-40 tabletl:pb-48">
+    {% if section.settings.main_content_title != blank %}
+      <div class="authenticity-main__title h3 text-center mb-4 tabletl:mb-16">{{ section.settings.main_content_title }}</div>
+    {% endif %}
+    {% if section.settings.main_content != blank %}
+      <div class="authenticity-main__content">{{ section.settings.main_content }}</div>
+    {% endif %}
+  </section>
+
+  <section class="authenticity__cta-banner mask--top-bttom--small bg-blue-light text-white px-16 pt-20 pb-24 tabletl:py-32">
+    <div class="authenticity-cta__container max-w-screen-tabletp mx-auto flex flex-col items-center tabletp:flex-row">
+      {% if section.settings.cta_banner_logo != blank %}
+        <div class="authenticity-cta__icon w-[64px]">{% render 'lazy-image', image: section.settings.cta_banner_logo %}</div>
+      {% endif %}
+      {% if section.settings.cta_banner_content != blank %}
+        <div class="authenticity-cta__content text-center my-8 tabletp:text-left tabletp:mx-16 tabletp:flex-1">{{ section.settings.cta_banner_content }}</div>
+      {% endif %}
+      {% if section.settings.cta_link != blank %}
+        <a href="{{ section.settings.cta_link }}" class="authenticity-cta__btn btn btn--gray-dark text-12 whitespace-nowrap tabletp:px-32" target="_blank" rel="noopener">{{ section.settings.cta_text }}</a>
+      {% endif %}
+      </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Authenticity Page",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Hero Banner"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_banner_bg",
+      "label": "Background Image - Mobile"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_banner_bg_desktop",
+      "label": "Background Image - Desktop"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_banner_logo",
+      "label": "Logo"
+    },
+    {
+      "type": "header",
+      "content": "Main Content"
+    },
+    {
+      "type": "text",
+      "id": "main_content_title",
+      "label": "Title"
+    },
+    {
+      "type": "richtext",
+      "id": "main_content",
+      "label": "Content"
+    },
+    {
+      "type": "header",
+      "content": "CTA Banner"
+    },
+    {
+      "type": "image_picker",
+      "id": "cta_banner_logo",
+      "label": "Logo"
+    },
+    {
+      "type": "richtext",
+      "id": "cta_banner_content",
+      "label": "Content"
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "CTA Text"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "CTA Link"
+    }
+  ]
+}
+{% endschema %}

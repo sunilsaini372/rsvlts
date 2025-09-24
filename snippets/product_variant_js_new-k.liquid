@@ -1,0 +1,1470 @@
+<script src="https://code.jquery.com/jquery-3.7.1.slim.min.js" integrity="sha256-kmHvs0B+OpCW5GVHUNjv9rOmY0IvSIRcf7zGUDTDQM8=" crossorigin="anonymous"></script>
+
+{% if product.options.size > 1 %}
+  
+<script> 
+  
+$(document).ready(function() {
+  // $('label').addClass('sold-out-varient');
+    const sizeInput = $('.option-size input:checked');
+    const lengthInput = $('.option-length input:checked');
+
+    if (!sizeInput.length || !lengthInput.length) return;
+ 
+    const sizeLabel = $('label[for="' + sizeInput.attr('id') + '"]');
+    const lengthLabel = $('label[for="' + lengthInput.attr('id') + '"]');
+
+    const sizeText = sizeLabel.text().trim();
+    const lengthText = lengthLabel.text().trim().replace('"', '\"');
+
+    const combinedText = sizeText + ' / ' + lengthText + '';
+    let isDisabled = false;
+
+    $('#MasterSelect-template--18616704794782__main option').each(function () {
+      if ($(this).text().trim() === combinedText) {
+        $(this).prop('selected', true);
+        isDisabled = $(this).is(':disabled');
+      } else {
+        $(this).prop('selected', false);
+      }
+    });
+
+    // Default behavior: toggle class based on selected combo disabled state
+    if (isDisabled) {
+      sizeLabel.addClass('sold-out-varient');
+      lengthLabel.addClass('sold-out-varient');
+    } else {
+      sizeLabel.removeClass('sold-out-varient');
+      lengthLabel.removeClass('sold-out-varient');
+    }
+
+    // ✅ NEW: If selected combo is enabled, add class to all size labels EXCEPT the selected one
+    if (!isDisabled) {
+      $('.option-size label').each(function () {
+        const labelText = $(this).text().trim();
+        if (labelText === sizeText) {
+          $(this).removeClass('sold-out-varient');
+        } else {
+          $(this).addClass('sold-out-varient');
+        }
+      });
+    }
+
+    $('#MasterSelect-template--18616704794782__main').trigger('change');
+
+  // Define an object to hold the available variants and their combinations
+  $('.product-swatch__input').on('click', function () {
+  $('label').removeClass('sold-out-varient');
+
+  const sizeInput = $('.option-size input:checked');
+  const lengthInput = $('.option-length input:checked');
+
+  if (!sizeInput.length && !lengthInput.length) return;
+
+  const sizeLabel = sizeInput.length ? $('label[for="' + sizeInput.attr('id') + '"]') : null;
+  const lengthLabel = lengthInput.length ? $('label[for="' + lengthInput.attr('id') + '"]') : null;
+
+  const sizeText = sizeLabel ? sizeLabel.text().trim() : null;
+  const lengthText = lengthLabel ? lengthLabel.text().trim() : null;
+  const combinedText = sizeText && lengthText ? `${sizeText} / ${lengthText}` : null;
+
+  let isDisabled = false;
+
+  // ✅ Set the current selection
+  $('#MasterSelect-template--18616704794782__main option').each(function () {
+    if ($(this).text().trim() === combinedText) {
+      $(this).prop('selected', true);
+      isDisabled = $(this).is(':disabled');
+    } else {
+      $(this).prop('selected', false);
+    }
+  });
+
+  // ✅ If selected combo is disabled, mark both
+  if (isDisabled) {
+    sizeLabel && sizeLabel.addClass('sold-out-varient');
+    lengthLabel && lengthLabel.addClass('sold-out-varient');
+  }
+
+  const allOptions = $('#MasterSelect-template--18616704794782__main option');
+
+  // ✅ Logic: when SIZE selected, check which LENGTHs are sold out
+  // ✅ Check length sold-out states when a size is selected
+let checkedValues = [];
+if (sizeText) {
+  $('.option-length input').each(function () {
+    const lengthVal = $(this).val();
+    const lenLabel = $('label[for="' + $(this).attr('id') + '"]');
+    const isChecked = $(this).is(':checked');
+
+    if (isChecked) {
+        checkedValues.push(lengthVal);
+    }
+    let allDisabled = true;
+
+    allOptions.each(function () {
+      const optionText = $(this).text().trim();
+      const isMatch = optionText.includes(sizeText + ' / ' + lengthVal);
+
+      if (isMatch && !$(this).is(':disabled')) {
+       
+        allDisabled = false; // Found one enabled combination
+      }
+    });
+
+    if (allDisabled) {
+      lenLabel.addClass('sold-out-varient');
+    }
+
+   
+  });
+
+  setTimeout(function(){ 
+ if (checkedValues.includes('7')) {
+    
+    const problematicSizes = ['2XL', '3XL'];
+
+    problematicSizes.forEach(size => {
+      $('.option-size input').each(function () {
+        const sizeInputVal = $(this).val().trim();
+        
+        if (sizeInputVal === size) {
+          //alert(sizeInputVal);
+          const sizeLabel = $('label[for="' + $(this).attr('id') + '"]');
+          sizeLabel.addClass('sold-out-varient');
+        }
+     
+      });
+    });
+  }
+    if (checkedValues.includes('5')) {
+    
+    const problematicSizes = ['S'];
+
+    problematicSizes.forEach(size => {
+      $('.option-size input').each(function () {
+        const sizeInputVal = $(this).val().trim();
+        
+        if (sizeInputVal === size) {
+          //alert(sizeInputVal);
+          const sizeLabel = $('label[for="' + $(this).attr('id') + '"]');
+          sizeLabel.addClass('sold-out-varient');
+        }
+     
+      });
+    });
+  }
+   },500);
+  
+
+}
+
+  // ✅ Check size sold-out states when a length is selected
+if (lengthText) {
+  $('.option-size input').each(function () {
+    const sizeVal = $(this).val();
+
+   
+
+    
+    const sizeLbl = $('label[for="' + $(this).attr('id') + '"]');
+
+    let allDisabled = true;
+
+    allOptions.each(function () {
+      const optionText = $(this).text().trim();
+      const isMatch = optionText.includes(sizeVal + ' / ' + lengthText);
+
+      if (isMatch && !$(this).is(':disabled')) {
+        allDisabled = false;
+      }
+    });
+
+    if (allDisabled) {
+      sizeLbl.addClass('sold-out-varient');
+    }
+  });
+}
+
+  $('#MasterSelect-template--18616704794782__main').trigger('change');
+   // setTimeout(function(){
+   // if (!$('#atc-checkbox').is(':checked')) {
+    
+   //    $('#AddToCart').attr('disabled',true);
+   //  } else {
+   //    $('#AddToCart').removeAttr('disabled');
+   //  }
+   // },1000);
+});
+
+ 
+$('.swatch__soldout').click(function() {
+setTimeout(function(){
+  var check_button = $('#AddToCart').text().trim();
+  //alert(check_button);
+  if(check_button == 'Sold out') {
+
+    $('.option-size .product-swatch__group.pr-8 input').each(function() {
+    if ($(this).is(':checked')) {
+        $(this).next('label').addClass('sold-out-varient');
+    } else {
+        $(this).next('label').removeClass('sold-out-varient'); // Optional: remove class if not checked
+    }
+    });
+  }
+  $('.klaviyo-bis-trigger').show();
+},500);
+});
+  $('.swatch__avl').click(function() {
+setTimeout(function(){
+  $('.klaviyo-bis-trigger').hide();
+  var $addToCart = $('#AddToCart');
+var check_button = $('#AddToCart').text().trim();
+  //alert(check_button);
+  if(check_button == 'Add To Cart') {
+   $('.option-size .product-swatch__group.pr-8 input').each(function() {
+    if ($(this).is(':checked')) {
+        $(this).next('label').removeClass('sold-out-varient');
+    } 
+    });
+}
+
+  
+  if ($addToCart.hasClass('disabled')) {
+   //alert();
+  $('.klaviyo-bis-trigger').show();
+   if(check_button == 'Sold out') {
+
+    $('.option-size .product-swatch__group.pr-8 input').each(function() {
+    if ($(this).is(':checked')) {
+        $(this).next('label').addClass('sold-out-varient');
+    } else {
+        $(this).next('label').removeClass('sold-out-varient'); // Optional: remove class if not checked
+    }
+    });
+  }
+  }
+  
+},500);
+});
+  const availableVariants = {};
+  const variants = {{ product.variants | json }};
+  window.variants = variants;
+  productOptions=productData.options;
+
+  
+
+  let selectedVariantId = null; // To store the selected variant ID
+
+
+
+ // Build the available variants structure
+  variants.forEach(variant => {
+    let current = availableVariants;
+    
+    // Build the nested structure for all options
+    productOptions.forEach((option, index) => {
+      const optionValue = variant[`option${index + 1}`];
+      
+      // If this is the last option, store the variant info
+      if (index === productOptions.length - 1) {
+        current[optionValue] = {
+          available: variant.available,
+          variant: variant
+        };
+      } 
+      // Otherwise, create or traverse the nested object
+      else {
+        if (!current[optionValue]) {
+          current[optionValue] = {};
+        }
+        current = current[optionValue];
+      }
+    });
+  });
+
+console.log('Available Variants2:', availableVariants);
+  
+
+  // $.each(variants, function(index, variant) {
+  //   console.log(`Variant ID: ${variant.id}, Option 1: ${variant.option1}, Option 2: ${variant.option2}, Available: ${variant.available}`);
+  // });
+
+  //console.log('Available Variants:', JSON.stringify(availableVariants, null, 2));
+
+  // Event listeners for size and length selection
+  // const $sizeInputs = $('[name^="swatch-size"]');
+  // const $lengthContainer = $('.product-swatch__container[data-option="Length"]');
+
+  // if ($lengthContainer.length === 0) {
+  //   console.error('Length container not found.');
+  //   return; // Exit the script if length container is not available
+  // }
+const optionSelectors = {};
+  // Loop through each product option to get its selectors
+productOptions.forEach((optionName, index) => {
+  // Try both swatch inputs and container selectors
+  const swatchInputs = $(`[name^="swatch-${optionName.toLowerCase()}"]`);
+  const container = $(`.product-swatch__container[data-option="${optionName}"]`);
+  
+  // Store both selectors (if they exist) in our object
+  optionSelectors[optionName] = {
+    swatchInputs: swatchInputs.length > 0 ? swatchInputs : null,
+    container: container.length > 0 ? container : null,
+    index: index + 1 // Store the option index (1-based for variant.option1, option2, etc.)
+  };
+
+  // Validate that we found at least one type of selector
+  if (!swatchInputs.length && !container.length) {
+    console.error(`Neither swatch inputs nor container found for option: ${optionName}`);
+  }
+});
+console.log(optionSelectors);
+  const $lengthContainer = $('.product-swatch__container[data-option="Length"]');
+
+  if ($lengthContainer.length === 0) {
+    console.error('Length container not found.');
+    return; // Exit the script if length container is not available
+  }
+  // Add event listener for length inputs dynamically created
+function addLengthInputListeners() {
+  const $lengthInputs = $('[name^="swatch-length"]');
+
+  // change for normal behavior
+  $lengthInputs.on('change', function () {
+    const selectedLength = $(this).val();
+    console.log('Selected Length (change):', selectedLength);
+    checkAvailability();
+  });
+
+}
+  
+function selectFirstAvailableLength() {
+  const $lengthInputs = $('[name^="swatch-length"]');
+  let foundAvailable = false; // Flag to track if an available variant has been found
+
+  $lengthInputs.each(function() {
+    if (!$(this).is(':disabled') && !foundAvailable) { // Check if the input is not disabled
+      $(this).trigger('click'); // Trigger a click event to select the first available option
+      console.log('Automatically selecting the first available length:', $(this).val());
+      foundAvailable = true; // Mark that we found an available variant
+    }
+  });
+}
+  
+// Example of how to use the selectors:
+// Initialize all option selectors
+$.each(optionSelectors, function(optionName, selectors) {
+if (selectors.swatchInputs) {
+  // Change — normal first-time behavior
+  selectors.swatchInputs.on('change', function () {
+    const selectedValue = $(this).val()?.trim();
+    if (selectedValue) {
+      updateLengthOptions(selectedValue);
+      checkAvailability();
+    }
+  });
+
+  // Click — to catch repeat selections of the same value
+  selectors.swatchInputs.on('click', function () {
+    const selectedValue = $(this).val()?.trim();
+    if (selectedValue) {
+      setTimeout(() => {
+        checkAvailability();
+      }, 10);
+    }
+  });
+}
+  
+  if (selectors.container) {
+    // Store reference to container if needed for other operations
+    const $container = selectors.container;
+  }
+});
+ // Initial size selection logic
+  const initialSize = $('[name^="swatch-size"]:checked').val();
+  if (initialSize) {
+    updateLengthOptions(initialSize);
+  }
+ 
+function updateNextOption(selectedValue, currentOption) {
+  // Find the current option index and get next option
+  const currentIndex = productOptions.indexOf(currentOption);
+  const nextOption = productOptions[currentIndex + 1];
+
+  // Get current variant ID from URL
+  const currentUrl = new URL(window.location.href);
+  const currentVariantId = currentUrl.searchParams.get('variant');
+  const section_id = '{{ section_id }}';
+  const product_id = '{{ product.id }}';
+
+}
+
+// Global flag to track if it's the first run
+let isFirstAvailabilityCheck = true; // Start as true
+
+function checkAvailability() {
+  let lastVariantImageBase = null;
+let lastSlideIndex = null;
+  
+  const selectedOptions = {};
+  let allOptionsSelected = true;
+  const $addToCartButton = $('#AddToCart');
+
+  productOptions.forEach((optionName) => {
+    const selectedValue = $(`[name^="swatch-${optionName.toLowerCase()}"]:checked`).val()?.trim();
+
+    if (!selectedValue) {
+      allOptionsSelected = false;
+      console.log(`${optionName} is not selected`);
+    }
+
+    selectedOptions[optionName] = formatOptionValue(optionName, selectedValue);
+  });
+
+  if (!allOptionsSelected) {
+    disableAddToCart($addToCartButton, 'Select options');
+    return null;
+  }
+
+  let variantData = availableVariants;
+  let foundVariant = true;
+
+  for (const optionName of productOptions) {
+    const optionValue = selectedOptions[optionName];
+    variantData = variantData[optionValue];
+
+    if (!variantData) {
+      foundVariant = false;
+      console.log(`No variant data found for ${optionName}: ${optionValue}`);
+      break;
+    }
+  }
+
+  if (foundVariant) {
+    const variant = variantData.variant;
+    const variantImageSrc = variant?.featured_image?.src;
+    const variantImageBase = variantImageSrc?.split('?')[0];
+
+ if (variantImageBase) {
+  if (variantImageBase !== lastVariantImageBase) {
+    console.log('🆕 Variant image has changed. Proceeding to update carousel.');
+
+    const $navDots = $('[js-carousel-dots] button').not('.slick-cloned');
+    let matchedButton = null;
+
+    $navDots.each(function (index) {
+      const $img = $(this).find('img');
+      const src = $img.attr('src')?.split('?')[0];
+      const dataSrc = $img.attr('data-src')?.split('?')[0];
+
+      if (src === variantImageBase || dataSrc === variantImageBase) {
+        matchedButton = this;
+        return false;
+      }
+    });
+
+    if (matchedButton) {
+      console.log('🚀 Image changed — triggering nav dot click');
+      matchedButton.click();
+
+      const slideIndex = $(matchedButton).data('index') ?? $(matchedButton).data('original-index');
+      if (slideIndex !== undefined) {
+        console.log('🔁 Navigating Slick to index:', slideIndex);
+        $('.your-carousel-class').slick('slickGoTo', slideIndex, true);
+      }
+    }
+
+    // 🔄 Update last used image base
+    lastVariantImageBase = variantImageBase;
+  } else {
+    console.log('⚠️ Variant changed but image is the same — skipping nav dot update.');
+  }
+}
+
+
+    selectedVariantId = variant.id;
+    $('#product-selected-id').val(selectedVariantId);
+
+    const currentUrl = new URL(window.location.href);
+    currentUrl.searchParams.set('variant', selectedVariantId);
+    window.history.replaceState({}, '', currentUrl);
+
+    if (!variantData.available) {
+      disableAddToCart($addToCartButton, 'Sold out');
+    } else {
+      enableAddToCart($addToCartButton);
+    }
+
+    // ✅ Turn off the initial flag AFTER first run
+    if (isFirstAvailabilityCheck) {
+      isFirstAvailabilityCheck = false;
+    }
+
+    return variantData;
+  } else {
+    disableAddToCart($addToCartButton, 'Unavailable');
+  }
+
+  return null;
+}
+
+// Helper function to disable Add to Cart button
+function disableAddToCart($button, text) {
+
+  $button
+    .prop('disabled', true)
+    .attr('aria-disabled', 'true')
+    .addClass('disabled')
+    .css({
+      'pointer-events': 'none',
+      'opacity': '0.65'
+    })
+    .html(`
+      <loading-spinner style="--size: 3rem; --bg-opacity: 100%;"></loading-spinner>
+      ${text}
+    `);
+}
+
+// Helper function to enable Add to Cart button
+function enableAddToCart($button) {
+  $button
+    .prop('disabled', false)
+    .attr('aria-disabled', 'false')
+    .removeClass('disabled')
+    .css({
+      'pointer-events': 'all',
+      'opacity': '1'
+    })
+    .html(`
+      <loading-spinner style="--size: 3rem; --bg-opacity: 100%;"></loading-spinner>
+      Add To Cart
+    `);
+}
+
+// Helper function to format option values based on option type
+function formatOptionValue(optionName, value) {
+  if (!value) return value;
+
+  // Add special formatting rules for specific options
+  switch(optionName.toLowerCase()) {
+    case 'length':
+      // Add quotes if not present
+      return value.includes('"') ? value : `${value}"`;
+    // Add more cases for other options that need special formatting
+    default:
+      return value;
+  }
+}
+
+});
+
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const atcBtn = document.getElementById('dynamic-atc-btn');
+    const optionSelectors = document.querySelectorAll('[js-product-option-selector]');
+    const variants = {{ product.variants | json }};
+
+    function getSelectedOptions() {
+      const selectedOptions = [];
+      optionSelectors.forEach(selector => {
+        const index = selector.dataset.index;
+        const value = selector.value;
+        const optionPosition = parseInt(index.replace('option', '')) - 1;
+        selectedOptions[optionPosition] = value;
+      });
+      return selectedOptions;
+    }
+
+    function findMatchingVariant(selectedOptions) {
+      return variants.find(variant => {
+        return selectedOptions.every((opt, i) => variant[`option${i + 1}`] === opt);
+      });
+    }
+
+    function updateATCButton() {
+      //alert("test");
+      const selectedOptions = getSelectedOptions();
+      const matchingVariant = findMatchingVariant(selectedOptions);
+      if (matchingVariant) {
+        atcBtn.setAttribute('data-variant-id', matchingVariant.id);
+        atcBtn.innerText = matchingVariant.available ? 'Add To Cart' : 'Sold Out';
+      }
+    }
+
+    optionSelectors.forEach(selector => {
+      selector.addEventListener('change', updateATCButton);
+    });
+
+    // If swatches are labels with hidden radio buttons:
+    const swatchInputs = document.querySelectorAll('[js-product-swatch-input]');
+    swatchInputs.forEach(input => {
+      input.addEventListener('change', updateATCButton);
+    });
+  });
+
+  $(document).on('click', '.product-swatch__label', function () {
+  const availableValues = $(this).attr('data-available-values');
+
+  // If availableValues is null, undefined, or empty string after trimming
+  if (!availableValues || availableValues.trim() === '') {
+    // Remove matching class from all labels and exit early
+    $('.product-swatch__label').removeClass('matching');
+  
+    return;  // stop further execution
+  }
+
+  const valuesArray = availableValues
+    .split(',')
+    .map(v => v.trim())
+    .filter(v => v.length > 0);
+
+  // Step 1: Clear all previous matches
+  $('.product-swatch__label').removeClass('matching');
+
+
+
+  // Step 2: Add matching class based on first level
+  $('.product-swatch__label').each(function () {
+    const unid = $(this).attr('data-unid');
+    if (valuesArray.includes(unid)) {
+      $(this).addClass('matching');
+      $(this).removeClass('no-matching');
+
+      // Step 3: Go up to group → find input → if checked → get next label
+      const $input = $(this).closest('.product-swatch__group').find('input');
+
+      if ($input.prop('checked')) {
+        const $nextLabel = $input.next('label');
+        const nextAvailable = $nextLabel.attr('data-available-values');
+
+        if (nextAvailable) {
+          const nextValuesArray = nextAvailable
+            .split(',')
+            .map(v => v.trim())
+            .filter(v => v.length > 0);
+
+          // Step 4: Add matching class based on next available values
+          $('.product-swatch__label').each(function () {
+            const innerUnid = $(this).attr('data-unid');
+            if (nextValuesArray.includes(innerUnid)) {
+              $(this).addClass('matching');
+             
+            }
+          });
+        }
+      }
+    }
+  });
+}); 
+
+function updateSizeAvailability() {
+  // Find selected LENGTH input
+  const $selectedLengthInput = $('.option-length input[type="radio"]:checked');
+  if (!$selectedLengthInput.length) return;
+
+  // Get the corresponding label (the one next to the input)
+  const $lengthLabel = $selectedLengthInput.closest('.product-swatch__group').find('label');
+  const availableSizesStr = $lengthLabel.attr('data-available-values');
+
+  if (!availableSizesStr) {
+    // No sizes available for this length — disable all
+    $('.option-size label.product-swatch__label').addClass('not-available');
+    return;
+  }
+
+  const availableSizes = availableSizesStr.split(',').map(s => s.trim());
+
+  // Loop through size labels
+  $('.option-size label.product-swatch__label').each(function () {
+    const sizeUnid = $(this).attr('data-unid');
+    if (availableSizes.includes(sizeUnid)) {
+      $(this).removeClass('not-available');
+      $(this).addClass('yes-available');
+    } else {
+      $(this).addClass('not-available');
+      $(this).removeClass('yes-available');
+    }
+  });
+}
+
+// You can run it periodically:
+setInterval(updateSizeAvailability, 500);
+
+// OR use this instead if you want it event-based (more efficient):
+$('.option-length input[type="radio"]').on('change', updateSizeAvailability);
+
+// Run once on load too
+updateSizeAvailability();
+
+
+$(document).ready(function () {
+  // setTimeout(function () {
+    const firstAvailableSwatch = $('.product-swatch__label.swatch__avl').first();
+    if (firstAvailableSwatch.length) {
+      firstAvailableSwatch.trigger('click');
+    }
+  // }, 3000); 
+}); 
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.option-length .product-swatch__group').forEach(group => {
+    group.addEventListener('click', () => {
+      const selectedSizeInput = document.querySelector('.option-size .product-swatch__group input:checked');
+      if (!selectedSizeInput) return;
+
+      const sizeLabel = selectedSizeInput.nextElementSibling;
+      const allowedValues = sizeLabel?.getAttribute('data-available-values');
+      if (!allowedValues) return;
+
+      const allowedArray = allowedValues.split(',');
+
+      document.querySelectorAll('.option-length .product-swatch__label').forEach(lengthLabel => {
+        const unid = lengthLabel.getAttribute('data-unid');
+        if (allowedArray.includes(unid)) {
+          lengthLabel.classList.add('matching');
+        } else {
+          lengthLabel.classList.remove('matching');
+        }
+      });
+    });
+  });
+});
+
+
+
+  
+  
+</script>
+
+<style> .btn-inner-container.w-full.bg-transparent.h-full.absolute.left-0.top-0.z-10.cursor-not-allowed.tabletl\:cursor-default {
+    display: none ! important;
+}
+
+  /* .swatch__soldout {
+    pointer-events: none;
+} */
+
+
+.product-swatch__group input[type=radio]:checked + label.swatch__avl.matching {
+    background: black !important;
+    opacity: 1 !important;
+    color: white !important;
+}
+
+.product-swatch__group input[type=radio]:checked + label.swatch__avl.matching:before ,
+.product-swatch__group input[type=radio] + label.matching:before  {
+    display: none;
+}
+
+.product-swatch__group input[type=radio] + label.matching {
+    opacity:1 !important;
+      color: black !important;
+    border-color: black !important;
+}
+
+  
+
+  /* body .product-swatch__group input[type=radio] + label.text-gray-dark:not(.matching):before {
+
+    content: "";
+    background: linear-gradient(to bottom right, transparent calc(50% - .5px), #ccc calc(50% - .5px), #ccc calc(50% + .5px), transparent calc(50% + .5px));
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    z-index: 9;
+    left: 0;
+    display:block !important;
+}
+
+.product-swatch__group input[type=radio] + label.text-gray-dark:not(.matching) {
+    position: relative !important;
+    opacity: .5 !important;
+}
+
+.product-swatch__group input[type=radio]:not(:checked) + label.text-gray-dark:not(.matching) {
+
+    --tw-text-opacity: 1;
+    color: rgb(151 151 151 / var(--tw-text-opacity));
+    --tw-border-opacity: 1;
+    border-color: rgb(151 151 151 / var(--tw-border-opacity));
+} */
+
+
+  
+  .product-swatch__group input[type=radio] + label.text-gray-dark:not(.matching):before {
+
+    content: "";
+    background: linear-gradient(to bottom right, transparent calc(50% - .5px), #ccc calc(50% - .5px), #ccc calc(50% + .5px), transparent calc(50% + .5px));
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    z-index: 9;
+    left: 0;
+    display:block !important;
+}
+
+ .product-swatch__group input[type=radio] + label.text-gray-dark:not(.matching) {
+    position: relative !important;
+    opacity: .5 !important;
+}
+
+  .product-swatch__group input[type=radio]:not(:checked) + label.text-gray-dark:not(.matching) {
+
+    --tw-text-opacity: 1;
+    color: rgb(151 151 151 / var(--tw-text-opacity));
+    --tw-border-opacity: 1;
+    border-color: rgb(151 151 151 / var(--tw-border-opacity));
+}
+
+.option-size .product-swatch__group input[type=radio] + label.yes-available:not(.not-available) {
+    --tw-text-opacity: 1 !important;
+    color: rgb(55 52 52 / var(--tw-text-opacity)) !important;
+        opacity: 1 !important
+}
+
+  .option-size .product-swatch__group input[type=radio]:checked + label.yes-available:not(.not-available)  {
+    color:white !important;
+  }
+
+body .option-size .product-swatch__group input[type=radio] + label.yes-available:not(.not-available):before {
+    display:none !important;
+    opacity: 0 !important;
+    
+}
+
+body .option-size .product-swatch__group input[type=radio] + label.yes-available:not(.not-available) {
+    border:1px solid black !important;
+    --tw-border-opacity: 1;
+    opacity: 1 !important; 
+}
+
+.option-size .product-swatch__group input[type=radio] + label.yes-available:not(.not-available):hover {
+    color: white !important;
+}
+
+</style>
+
+{% else %}
+
+<script> 
+ 
+$(document).ready(function() {
+  // $('label').addClass('sold-out-varient');
+    const sizeInput = $('.option-size input:checked');
+    const lengthInput = $('.option-length input:checked');
+
+    if (!sizeInput.length || !lengthInput.length) return;
+ 
+    const sizeLabel = $('label[for="' + sizeInput.attr('id') + '"]');
+    const lengthLabel = $('label[for="' + lengthInput.attr('id') + '"]');
+
+    const sizeText = sizeLabel.text().trim();
+    const lengthText = lengthLabel.text().trim().replace('"', '\"');
+
+    const combinedText = sizeText + ' / ' + lengthText + '';
+    let isDisabled = false;
+
+    $('#MasterSelect-template--18616704794782__main option').each(function () {
+      if ($(this).text().trim() === combinedText) {
+        $(this).prop('selected', true);
+        isDisabled = $(this).is(':disabled');
+      } else {
+        $(this).prop('selected', false);
+      }
+    });
+
+    // Default behavior: toggle class based on selected combo disabled state
+    if (isDisabled) {
+      sizeLabel.addClass('sold-out-varient');
+      lengthLabel.addClass('sold-out-varient');
+    } else {
+      sizeLabel.removeClass('sold-out-varient');
+      lengthLabel.removeClass('sold-out-varient');
+    }
+
+    // ✅ NEW: If selected combo is enabled, add class to all size labels EXCEPT the selected one
+    if (!isDisabled) {
+      $('.option-size label').each(function () {
+        const labelText = $(this).text().trim();
+        if (labelText === sizeText) {
+          $(this).removeClass('sold-out-varient');
+        } else {
+          $(this).addClass('sold-out-varient');
+        }
+      });
+    }
+
+    $('#MasterSelect-template--18616704794782__main').trigger('change');
+
+  // Define an object to hold the available variants and their combinations
+  $('.product-swatch__input').on('click', function () {
+  $('label').removeClass('sold-out-varient');
+
+  const sizeInput = $('.option-size input:checked');
+  const lengthInput = $('.option-length input:checked');
+
+  if (!sizeInput.length && !lengthInput.length) return;
+
+  const sizeLabel = sizeInput.length ? $('label[for="' + sizeInput.attr('id') + '"]') : null;
+  const lengthLabel = lengthInput.length ? $('label[for="' + lengthInput.attr('id') + '"]') : null;
+
+  const sizeText = sizeLabel ? sizeLabel.text().trim() : null;
+  const lengthText = lengthLabel ? lengthLabel.text().trim() : null;
+  const combinedText = sizeText && lengthText ? `${sizeText} / ${lengthText}` : null;
+
+  let isDisabled = false;
+
+  // ✅ Set the current selection
+  $('#MasterSelect-template--18616704794782__main option').each(function () {
+    if ($(this).text().trim() === combinedText) {
+      $(this).prop('selected', true);
+      isDisabled = $(this).is(':disabled');
+    } else {
+      $(this).prop('selected', false);
+    }
+  });
+
+  // ✅ If selected combo is disabled, mark both
+  if (isDisabled) {
+    sizeLabel && sizeLabel.addClass('sold-out-varient');
+    lengthLabel && lengthLabel.addClass('sold-out-varient');
+  }
+
+  const allOptions = $('#MasterSelect-template--18616704794782__main option');
+
+  // ✅ Logic: when SIZE selected, check which LENGTHs are sold out
+  // ✅ Check length sold-out states when a size is selected
+let checkedValues = [];
+if (sizeText) {
+  $('.option-length input').each(function () {
+    const lengthVal = $(this).val();
+    const lenLabel = $('label[for="' + $(this).attr('id') + '"]');
+    const isChecked = $(this).is(':checked');
+
+    if (isChecked) {
+        checkedValues.push(lengthVal);
+    }
+    let allDisabled = true;
+
+    allOptions.each(function () {
+      const optionText = $(this).text().trim();
+      const isMatch = optionText.includes(sizeText + ' / ' + lengthVal);
+
+      if (isMatch && !$(this).is(':disabled')) {
+       
+        allDisabled = false; // Found one enabled combination
+      }
+    });
+
+    if (allDisabled) {
+      lenLabel.addClass('sold-out-varient');
+    }
+
+   
+  });
+
+  setTimeout(function(){ 
+ if (checkedValues.includes('7')) {
+    
+    const problematicSizes = ['2XL', '3XL'];
+
+    problematicSizes.forEach(size => {
+      $('.option-size input').each(function () {
+        const sizeInputVal = $(this).val().trim();
+        
+        if (sizeInputVal === size) {
+          //alert(sizeInputVal);
+          const sizeLabel = $('label[for="' + $(this).attr('id') + '"]');
+          sizeLabel.addClass('sold-out-varient');
+        }
+     
+      });
+    });
+  }
+    if (checkedValues.includes('5')) {
+    
+    const problematicSizes = ['S'];
+
+    problematicSizes.forEach(size => {
+      $('.option-size input').each(function () {
+        const sizeInputVal = $(this).val().trim();
+        
+        if (sizeInputVal === size) {
+          //alert(sizeInputVal);
+          const sizeLabel = $('label[for="' + $(this).attr('id') + '"]');
+          sizeLabel.addClass('sold-out-varient');
+        }
+     
+      });
+    });
+  }
+   },500);
+  
+
+}
+
+  // ✅ Check size sold-out states when a length is selected
+if (lengthText) {
+  $('.option-size input').each(function () {
+    const sizeVal = $(this).val();
+
+   
+
+    
+    const sizeLbl = $('label[for="' + $(this).attr('id') + '"]');
+
+    let allDisabled = true;
+
+    allOptions.each(function () {
+      const optionText = $(this).text().trim();
+      const isMatch = optionText.includes(sizeVal + ' / ' + lengthText);
+
+      if (isMatch && !$(this).is(':disabled')) {
+        allDisabled = false;
+      }
+    });
+
+    if (allDisabled) {
+      sizeLbl.addClass('sold-out-varient');
+    }
+  });
+}
+
+  $('#MasterSelect-template--18616704794782__main').trigger('change');
+   // setTimeout(function(){
+   // if (!$('#atc-checkbox').is(':checked')) {
+    
+   //    $('#AddToCart').attr('disabled',true);
+   //  } else {
+   //    $('#AddToCart').removeAttr('disabled');
+   //  }
+   // },1000);
+});
+
+ 
+$('.swatch__soldout').click(function() {
+setTimeout(function(){
+  var check_button = $('#AddToCart').text().trim();
+  //alert(check_button);
+  if(check_button == 'Sold out') {
+
+    $('.option-size .product-swatch__group.pr-8 input').each(function() {
+    if ($(this).is(':checked')) {
+        $(this).next('label').addClass('sold-out-varient');
+    } else {
+        $(this).next('label').removeClass('sold-out-varient'); // Optional: remove class if not checked
+    }
+    });
+  }
+  $('.klaviyo-bis-trigger').show();
+},500);
+});
+  $('.swatch__avl').click(function() {
+setTimeout(function(){
+  $('.klaviyo-bis-trigger').hide();
+  var $addToCart = $('#AddToCart');
+var check_button = $('#AddToCart').text().trim();
+  //alert(check_button);
+  if(check_button == 'Add To Cart') {
+   $('.option-size .product-swatch__group.pr-8 input').each(function() {
+    if ($(this).is(':checked')) {
+        $(this).next('label').removeClass('sold-out-varient');
+    } 
+    });
+}
+
+  
+  if ($addToCart.hasClass('disabled')) {
+   //alert();
+  $('.klaviyo-bis-trigger').show();
+   if(check_button == 'Sold out') {
+
+    $('.option-size .product-swatch__group.pr-8 input').each(function() {
+    if ($(this).is(':checked')) {
+        $(this).next('label').addClass('sold-out-varient');
+    } else {
+        $(this).next('label').removeClass('sold-out-varient'); // Optional: remove class if not checked
+    }
+    });
+  }
+  }
+  
+},500);
+});
+  const availableVariants = {};
+  const variants = {{ product.variants | json }};
+  window.variants = variants;
+  productOptions=productData.options;
+
+  // [
+  //   "Style",
+  //   "Size",
+  //   "Length"
+  // ]
+
+  let selectedVariantId = null; // To store the selected variant ID
+
+
+
+ // Build the available variants structure
+  variants.forEach(variant => {
+    let current = availableVariants;
+    
+    // Build the nested structure for all options
+    productOptions.forEach((option, index) => {
+      const optionValue = variant[`option${index + 1}`];
+      
+      // If this is the last option, store the variant info
+      if (index === productOptions.length - 1) {
+        current[optionValue] = {
+          available: variant.available,
+          variant: variant
+        };
+      } 
+      // Otherwise, create or traverse the nested object
+      else {
+        if (!current[optionValue]) {
+          current[optionValue] = {};
+        }
+        current = current[optionValue];
+      }
+    });
+  });
+
+console.log('Available Variants2:', availableVariants);
+  
+
+  // $.each(variants, function(index, variant) {
+  //   console.log(`Variant ID: ${variant.id}, Option 1: ${variant.option1}, Option 2: ${variant.option2}, Available: ${variant.available}`);
+  // });
+
+  //console.log('Available Variants:', JSON.stringify(availableVariants, null, 2));
+
+  // Event listeners for size and length selection
+  // const $sizeInputs = $('[name^="swatch-size"]');
+  // const $lengthContainer = $('.product-swatch__container[data-option="Length"]');
+
+  // if ($lengthContainer.length === 0) {
+  //   console.error('Length container not found.');
+  //   return; // Exit the script if length container is not available
+  // }
+const optionSelectors = {};
+  // Loop through each product option to get its selectors
+productOptions.forEach((optionName, index) => {
+  // Try both swatch inputs and container selectors
+  const swatchInputs = $(`[name^="swatch-${optionName.toLowerCase()}"]`);
+  const container = $(`.product-swatch__container[data-option="${optionName}"]`);
+  
+  // Store both selectors (if they exist) in our object
+  optionSelectors[optionName] = {
+    swatchInputs: swatchInputs.length > 0 ? swatchInputs : null,
+    container: container.length > 0 ? container : null,
+    index: index + 1 // Store the option index (1-based for variant.option1, option2, etc.)
+  };
+
+  // Validate that we found at least one type of selector
+  if (!swatchInputs.length && !container.length) {
+    console.error(`Neither swatch inputs nor container found for option: ${optionName}`);
+  }
+});
+console.log(optionSelectors);
+  const $lengthContainer = $('.product-swatch__container[data-option="Length"]');
+
+  if ($lengthContainer.length === 0) {
+    console.error('Length container not found.');
+    return; // Exit the script if length container is not available
+  }
+  // Add event listener for length inputs dynamically created
+function addLengthInputListeners() {
+  const $lengthInputs = $('[name^="swatch-length"]');
+
+  // change for normal behavior
+  $lengthInputs.on('change', function () {
+    const selectedLength = $(this).val();
+    console.log('Selected Length (change):', selectedLength);
+    checkAvailability();
+  });
+
+}
+  
+function selectFirstAvailableLength() {
+  const $lengthInputs = $('[name^="swatch-length"]');
+  let foundAvailable = false; // Flag to track if an available variant has been found
+
+  $lengthInputs.each(function() {
+    if (!$(this).is(':disabled') && !foundAvailable) { // Check if the input is not disabled
+      $(this).trigger('click'); // Trigger a click event to select the first available option
+      console.log('Automatically selecting the first available length:', $(this).val());
+      foundAvailable = true; // Mark that we found an available variant
+    }
+  });
+}
+  
+// Example of how to use the selectors:
+// Initialize all option selectors
+$.each(optionSelectors, function(optionName, selectors) {
+if (selectors.swatchInputs) {
+  // Change — normal first-time behavior
+  selectors.swatchInputs.on('change', function () {
+    const selectedValue = $(this).val()?.trim();
+    if (selectedValue) {
+      updateLengthOptions(selectedValue);
+      checkAvailability();
+    }
+  });
+
+  // Click — to catch repeat selections of the same value
+  selectors.swatchInputs.on('click', function () {
+    const selectedValue = $(this).val()?.trim();
+    if (selectedValue) {
+      setTimeout(() => {
+        checkAvailability();
+      }, 10);
+    }
+  });
+}
+  
+  if (selectors.container) {
+    // Store reference to container if needed for other operations
+    const $container = selectors.container;
+  }
+});
+ // Initial size selection logic
+  const initialSize = $('[name^="swatch-size"]:checked').val();
+  if (initialSize) {
+    updateLengthOptions(initialSize);
+  }
+ 
+function updateNextOption(selectedValue, currentOption) {
+  // Find the current option index and get next option
+  const currentIndex = productOptions.indexOf(currentOption);
+  const nextOption = productOptions[currentIndex + 1];
+
+  // Get current variant ID from URL
+  const currentUrl = new URL(window.location.href);
+  const currentVariantId = currentUrl.searchParams.get('variant');
+  const section_id = '{{ section_id }}';
+  const product_id = '{{ product.id }}';
+
+}
+
+// Global flag to track if it's the first run
+let isFirstAvailabilityCheck = true; // Start as true
+
+function checkAvailability() {
+  let lastVariantImageBase = null;
+let lastSlideIndex = null;
+  
+  const selectedOptions = {};
+  let allOptionsSelected = true;
+  const $addToCartButton = $('#AddToCart');
+
+  productOptions.forEach((optionName) => {
+    const selectedValue = $(`[name^="swatch-${optionName.toLowerCase()}"]:checked`).val()?.trim();
+
+    if (!selectedValue) {
+      allOptionsSelected = false;
+      console.log(`${optionName} is not selected`);
+    }
+
+    selectedOptions[optionName] = formatOptionValue(optionName, selectedValue);
+  });
+
+  if (!allOptionsSelected) {
+    disableAddToCart($addToCartButton, 'Select options');
+    return null;
+  }
+
+  let variantData = availableVariants;
+  let foundVariant = true;
+
+  for (const optionName of productOptions) {
+    const optionValue = selectedOptions[optionName];
+    variantData = variantData[optionValue];
+
+    if (!variantData) {
+      foundVariant = false;
+      console.log(`No variant data found for ${optionName}: ${optionValue}`);
+      break;
+    }
+  }
+
+  if (foundVariant) {
+    const variant = variantData.variant;
+    const variantImageSrc = variant?.featured_image?.src;
+    const variantImageBase = variantImageSrc?.split('?')[0];
+
+ if (variantImageBase) {
+  if (variantImageBase !== lastVariantImageBase) {
+    console.log('🆕 Variant image has changed. Proceeding to update carousel.');
+
+    const $navDots = $('[js-carousel-dots] button').not('.slick-cloned');
+    let matchedButton = null;
+
+    $navDots.each(function (index) {
+      const $img = $(this).find('img');
+      const src = $img.attr('src')?.split('?')[0];
+      const dataSrc = $img.attr('data-src')?.split('?')[0];
+
+      if (src === variantImageBase || dataSrc === variantImageBase) {
+        matchedButton = this;
+        return false;
+      }
+    });
+
+    if (matchedButton) {
+      console.log('🚀 Image changed — triggering nav dot click');
+      matchedButton.click();
+
+      const slideIndex = $(matchedButton).data('index') ?? $(matchedButton).data('original-index');
+      if (slideIndex !== undefined) {
+        console.log('🔁 Navigating Slick to index:', slideIndex);
+        $('.your-carousel-class').slick('slickGoTo', slideIndex, true);
+      }
+    }
+
+    // 🔄 Update last used image base
+    lastVariantImageBase = variantImageBase;
+  } else {
+    console.log('⚠️ Variant changed but image is the same — skipping nav dot update.');
+  }
+}
+
+
+    selectedVariantId = variant.id;
+    $('#product-selected-id').val(selectedVariantId);
+
+    const currentUrl = new URL(window.location.href);
+    currentUrl.searchParams.set('variant', selectedVariantId);
+    window.history.replaceState({}, '', currentUrl);
+
+    if (!variantData.available) {
+      disableAddToCart($addToCartButton, 'Sold out');
+    } else {
+      enableAddToCart($addToCartButton);
+    }
+
+    // ✅ Turn off the initial flag AFTER first run
+    if (isFirstAvailabilityCheck) {
+      isFirstAvailabilityCheck = false;
+    }
+
+    return variantData;
+  } else {
+    disableAddToCart($addToCartButton, 'Unavailable');
+  }
+
+  return null;
+}
+
+// Helper function to disable Add to Cart button
+function disableAddToCart($button, text) {
+  $button
+    .prop('disabled', true)
+    .attr('aria-disabled', 'true')
+    .addClass('disabled')
+    .css({
+      'pointer-events': 'none',
+      'opacity': '0.65'
+    })
+    .html(`
+      <loading-spinner style="--size: 3rem; --bg-opacity: 100%;"></loading-spinner>
+      ${text}
+    `);
+}
+
+// Helper function to enable Add to Cart button
+function enableAddToCart($button) {
+  $button
+    .prop('disabled', false)
+    .attr('aria-disabled', 'false')
+    .removeClass('disabled')
+    .css({
+      'pointer-events': 'all',
+      'opacity': '1'
+    })
+    .html(`
+      <loading-spinner style="--size: 3rem; --bg-opacity: 100%;"></loading-spinner>
+      Add To Cart
+    `);
+}
+
+// Helper function to format option values based on option type
+function formatOptionValue(optionName, value) {
+  if (!value) return value;
+
+  // Add special formatting rules for specific options
+  switch(optionName.toLowerCase()) {
+    case 'length':
+      // Add quotes if not present
+      return value.includes('"') ? value : `${value}"`;
+    // Add more cases for other options that need special formatting
+    default:
+      return value;
+  }
+}
+
+});
+
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const atcBtn = document.getElementById('dynamic-atc-btn');
+    const optionSelectors = document.querySelectorAll('[js-product-option-selector]');
+    const variants = {{ product.variants | json }};
+
+    function getSelectedOptions() {
+      const selectedOptions = [];
+      optionSelectors.forEach(selector => {
+        const index = selector.dataset.index;
+        const value = selector.value;
+        const optionPosition = parseInt(index.replace('option', '')) - 1;
+        selectedOptions[optionPosition] = value;
+      });
+      return selectedOptions;
+    }
+
+    function findMatchingVariant(selectedOptions) {
+      return variants.find(variant => {
+        return selectedOptions.every((opt, i) => variant[`option${i + 1}`] === opt);
+      });
+    }
+
+    function updateATCButton() {
+      //alert("test");
+      const selectedOptions = getSelectedOptions();
+      const matchingVariant = findMatchingVariant(selectedOptions);
+      if (matchingVariant) {
+        atcBtn.setAttribute('data-variant-id', matchingVariant.id);
+        atcBtn.innerText = matchingVariant.available ? 'Add To Cart' : 'Sold Out';
+      }
+    }
+
+    optionSelectors.forEach(selector => {
+      selector.addEventListener('change', updateATCButton);
+    });
+
+    // If swatches are labels with hidden radio buttons:
+    const swatchInputs = document.querySelectorAll('[js-product-swatch-input]');
+    swatchInputs.forEach(input => {
+      input.addEventListener('change', updateATCButton);
+    });
+  });
+
+  
+</script>
+
+<style> .btn-inner-container.w-full.bg-transparent.h-full.absolute.left-0.top-0.z-10.cursor-not-allowed.tabletl\:cursor-default {
+    display: none ! important;
+}
+
+  /* .swatch__soldout {
+    pointer-events: none;
+} */
+
+</style>
+
+
+  {% endif %}

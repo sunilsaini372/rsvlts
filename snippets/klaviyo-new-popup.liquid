@@ -1,0 +1,39 @@
+<style>
+  .fixed-product-form select {
+    min-width: 140px;
+  }
+  .fixed-form .fixed-product-form__option.select-field:after {
+    right: -40px;
+  }
+  @media only screen and (max-width: 574px) {
+    .fixed-form .fixed-product-form__option.select-field:after {
+    right: -10px;
+  }
+  }
+</style>
+<div class="klaviyo-new-popup-main">
+  <div class="laviyo-new-popup">
+    <span class="close-popup">+</span>
+    <div class="popup-inner">
+      <h2>{{ product.title }}</h2>
+      <div class="text-box">Register Now To Get Early Access</div>
+      <div class="klaviyo-form-Tte4re"></div>
+    </div>
+  </div>
+</div>
+<script>
+  $('.new-klaviyo-open-pop').click(function(){
+    $('.klaviyo-new-popup-main').addClass('klaviyo-new-popup-main-open');
+  })
+
+  $('.klaviyo-new-popup-main').click(function(event){
+    if (event.target === this) {
+      // Check if the click occurred on the element itself, not on its children
+      $(this).removeClass('klaviyo-new-popup-main-open');
+    }
+  });
+
+  $('.laviyo-new-popup span.close-popup').click(function(){
+    $('.klaviyo-new-popup-main').removeClass('klaviyo-new-popup-main-open');
+  })
+</script>

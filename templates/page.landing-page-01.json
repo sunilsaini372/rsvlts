@@ -1,0 +1,133 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "hide_title": true
+      }
+    },
+    "16421094820bdbf2cb": {
+      "type": "banner",
+      "settings": {
+        "video": "",
+        "image_mobile": "shopify://shop_images/Star-Wars---Boba-Fett-Series-1---No-Good-To-Me-Dead---Flannel-003.jpg",
+        "image_desktop": "shopify://shop_images/Back_To_The_Future_-_Series_2_-_Website_Mobile.jpg",
+        "gradient": false,
+        "mobile_content_x_alignment": "items-center",
+        "mobile_content_y_alignment": "justify-center",
+        "mobile_text_alignment": "text-right",
+        "desktop_content_x_alignment": "items-center",
+        "desktop_content_y_alignment": "justify-center",
+        "desktop_text_alignment": "text-right",
+        "secondary": false,
+        "background_color": "",
+        "title": "",
+        "title_color": "#000000",
+        "cta_url": "",
+        "cta_text": "",
+        "cta_color": "",
+        "text": "",
+        "text_color": "#000000"
+      }
+    },
+    "16425723421b6dc4d4": {
+      "type": "collection-cta",
+      "blocks": {
+        "74008d88-9301-4fac-b2ef-20730cc72302": {
+          "type": "cta",
+          "settings": {
+            "cta_image": "shopify://shop_images/Back-to-the-Future---Series-2---Rhythmic-Ceremonial-Ritual---Tee---Lifestyle-010.jpg",
+            "cta_text": "MAKE MARTY PROUD",
+            "cta_text_type": "title",
+            "cta_link": "shopify://collections/back-to-the-future",
+            "cta_link_text": "SHOP NOW",
+            "cta_link_type": "button",
+            "cta_tag": ""
+          }
+        },
+        "e177b438-4fef-41cc-8df1-4dc36b6db633": {
+          "type": "cta",
+          "settings": {
+            "cta_image": "shopify://shop_images/Back-to-the-Future---Series-2---Collection---Kunu---Lifestyle-011.jpg",
+            "cta_text": "1.21 GIGAWATTS",
+            "cta_text_type": "title",
+            "cta_link": "shopify://products/back-to-the-future-hoverboard-kunuflex-short-sleeve-shirt",
+            "cta_link_text": "GRAB THE LOOK",
+            "cta_link_type": "button",
+            "cta_tag": ""
+          }
+        }
+      },
+      "block_order": [
+        "74008d88-9301-4fac-b2ef-20730cc72302",
+        "e177b438-4fef-41cc-8df1-4dc36b6db633"
+      ],
+      "settings": {
+        "title": "",
+        "subtitle": ""
+      }
+    },
+    "1642572858da8c73f3": {
+      "type": "banner",
+      "settings": {
+        "video": "",
+        "image_mobile": "shopify://shop_images/Back-to-the-Future---Series-2---Rhythmic-Ceremonial-Ritual---Tee---Lifestyle-011.jpg",
+        "gradient": true,
+        "mobile_content_x_alignment": "items-center",
+        "mobile_content_y_alignment": "justify-center",
+        "mobile_text_alignment": "text-right",
+        "desktop_content_x_alignment": "items-center",
+        "desktop_content_y_alignment": "justify-center",
+        "desktop_text_alignment": "text-center",
+        "secondary": false,
+        "logo": "shopify://shop_images/backtothefuturelogo.png",
+        "background_color": "",
+        "title": "DOC & MARTY & BIFF & LORAINE",
+        "title_color": "#fafafa",
+        "cta_url": "shopify://collections/back-to-the-future",
+        "cta_text": "VIEW THE COLLECTION",
+        "cta_color": "",
+        "text": "In this 1980s sci-fi classic, small-town California teen Marty McFly (Michael J. Fox) is thrown back into the '50s when an experiment by his eccentric scientist friend Doc Brown (Christopher Lloyd) goes awry. Traveling through time in a modified DeLorean car, Marty encounters young versions of his parents (Crispin Glover, Lea Thompson), and must make sure that they fall in love or he'll cease to exist. Even more dauntingly, Marty has to return to his own time and save the life of Doc Brown.",
+        "text_color": "#ffffff"
+      }
+    },
+    "1642572894c9ada6c4": {
+      "type": "banner",
+      "settings": {
+        "video": "",
+        "gradient": false,
+        "mobile_content_x_alignment": "items-center",
+        "mobile_content_y_alignment": "justify-center",
+        "mobile_text_alignment": "text-right",
+        "desktop_content_x_alignment": "items-center",
+        "desktop_content_y_alignment": "justify-center",
+        "desktop_text_alignment": "text-right",
+        "secondary": false,
+        "background_color": "",
+        "title": "BACK TO THE FUTURE PART 2",
+        "title_color": "#000000",
+        "cta_url": "",
+        "cta_text": "",
+        "cta_color": "",
+        "text": "In this 1980s sci-fi classic, small-town California teen Marty McFly (Michael J. Fox) is thrown back into the '50s when an experiment by his eccentric scientist friend Doc Brown (Christopher Lloyd) goes awry. Traveling through time in a modified DeLorean car, Marty encounters young versions of his parents (Crispin Glover, Lea Thompson), and must make sure that they fall in love or he'll cease to exist. Even more dauntingly, Marty has to return to his own time and save the life of Doc Brown.",
+        "text_color": "#000000"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "16421094820bdbf2cb",
+    "16425723421b6dc4d4",
+    "1642572858da8c73f3",
+    "1642572894c9ada6c4"
+  ]
+}

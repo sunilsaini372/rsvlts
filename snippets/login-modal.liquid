@@ -1,0 +1,121 @@
+<s-modal id="LoginModal" class="w-[375px] px-16 pt-16 pb-40" open="[js-open-login-modal]" close="[js-close-login-modal]" js-login-modal>
+  <section class="account-login__returning text-black">
+    {%- form 'recover_customer_password', id: 'recover-desktop', class: 'account-login__forgot hidden' -%}
+      {% assign recover_success = form.posted_successfully? %}
+      <h2 class="account__title text-center text-24">RESET PASSWORD</h2>
+      <p class="text-center text-12 mb-16">We will send you an email to reset your password.</p>
+  
+      {%- if form.errors -%}
+        <ul class="form__errors">
+          {% for field in form.errors %}
+            <li class="">
+              {% if field == 'form' %}
+                {{ form.errors.messages[field] }}
+              {% else %}
+                {{ form.errors.translated_fields[field] | capitalize }} - {{ form.errors.messages[field] }}
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      {%- endif -%}
+  
+      <div class="relative mt-16">
+        <label for="RecoverEmailModal" class="form__label visually-hidden">
+          Email Address
+        </label>
+        <input type="email"
+          value=""
+          name="email"
+          id="RecoverEmailModal"
+          class="form__element"
+          autocorrect="off"
+          autocapitalize="off"
+          autocomplete="email"
+          {% if form.errors %}
+            aria-invalid="true"
+            aria-describedby="RecoverEmail-email-error"
+            autofocus
+          {% endif %}
+          placeholder="Email Address"
+        >
+      </div>
+  
+      <div class="account-login__login-buttons text-center">
+        <button class="btn btn--black w-full my-16">Submit</button>
+        <a href="#login-desktop" class="underline font-700 focus:no-underline hover:no-underline">Cancel</a>
+      </div>
+    {%- endform -%}
+  
+    {%- form 'customer_login', id: 'login-desktop', class: 'account-login__login', novalidate: 'novalidate' -%}
+      <h2 class="account__title text-center text-24">SIGN IN</h2>
+      {%- if recover_success == true -%}
+        <p class="text-center text-12 mb-16">We've sent you an email with a link to update your password.</p>
+      {%- endif -%}
+      {%- if form.errors -%}
+        <ul class="form__errors">
+          {% for field in form.errors %}
+            <li class="">
+              {% if field == 'form' %}
+                {{ form.errors.messages[field] }}
+              {% else %}
+                {{ form.errors.translated_fields[field] | capitalize }} - {{ form.errors.messages[field] }}
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      {%- endif -%}
+  
+      <div class="relative mt-16">
+        <label for="CustomerEmailModal" class="form__label visually-hidden">
+          Email Address
+        </label>        
+        <input
+          type="email"
+          name="customer[email]"
+          id="CustomerEmailModal"
+          class="form__element"
+          autocomplete="email"
+          autocorrect="off"
+          autocapitalize="off"
+          {% if form.errors contains 'form' %}
+            aria-invalid="true"
+          {% endif %}
+          placeholder="Email Address"
+        >
+      </div>
+  
+      <show-password>
+        <div class="relative mt-8">
+          <label for="CustomerPasswordModal" class="form__label visually-hidden">
+            Password
+          </label>          
+          <input
+            type="password"
+            value=""
+            name="customer[password]"
+            id="CustomerPasswordModal"
+            class="form__element"
+            autocomplete="current-password"
+            {% if form.errors contains 'form' %}
+              aria-invalid="true"
+            {% endif %}
+            placeholder="Password"
+            js-password-input
+          >
+        </div>
+  
+        <div class="account-login__login-buttons mt-16">
+          <div class="flex justify-between">
+            <div class="flex items-center"><input type="checkbox" id="ShowLoginPasswordDesktop" js-show-password><label for="ShowLoginPasswordDesktop" class="ml-8">Show Password</label></div>
+            <a href="#recover-desktop" class="underline focus:no-underline hover:no-underline">Forgot Password?</a>
+          </div>
+          
+          <input type="submit" class="btn btn--black w-full my-16" value="LET'S GO">
+          <div class="text-center">Don't have an account? <a href="#" class="account-login__link underline font-700 focus:no-underline hover:no-underline" js-register-desktop>Sign Up</a></div>
+        </div>
+      </show-password>
+      
+    {%- endform -%}
+  </section>
+  <button class="hidden" js-close-login-modal>Cancel</button>
+</s-modal>

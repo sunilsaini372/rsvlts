@@ -1,0 +1,39 @@
+<div class="page-military max-w-screen-tabletp mx-auto px-16 py-32 flex flex-col leading-[1.71]">
+    <h3 class="page-military__header font-bebasNeue text-center pb-16">{{section.settings.header}}</h3>
+    <div class="page-military__content rte">{{section.settings.content}}</div>
+    <a class="inline-block btn btn--black my-16 w-full tabletp:w-1/2 mx-auto text-center" href="{{section.settings.cta_link}}" title="{{section.settings.cta_text}}" aria-label="{{section.settings.cta_text}}" target="blank">{{section.settings.cta_text}}</a>
+    <div class="page-military__terms">{{section.settings.terms}}</div>
+</div>
+
+{% schema %}
+  {
+    "name": "Military Discount",
+    "settings": [
+        {
+            "type": "text",
+            "id": "header",
+            "label": "Header"
+        },
+        {
+            "type": "textarea",
+            "id": "content",
+            "label": "Content"
+        },
+        {
+            "type": "text",
+            "id": "cta_text",
+            "label": "CTA Text"
+        },
+        {
+            "type": "url",
+            "id": "cta_link",
+            "label": "CTA Link"
+        },
+        {
+            "type": "text",
+            "id": "terms",
+            "label": "Terms Text"
+        }
+    ]
+  }
+{% endschema %}

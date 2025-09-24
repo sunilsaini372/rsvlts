@@ -1,0 +1,55 @@
+<mobile-search class="mobile-search block desktop:hidden overflow-y-scroll overflow-x-hidden">
+    <predictive-search class="relative block w-full mr-16 h-auto">
+      <form id="mobile-search" action="{{ routes.search_url }}" method="get" role="search" class="w-full relative flex flex-row flex-wrap items-center">
+        <div class="search-form__container flex bg-gray-light px-12 w-full">
+          <label for="mobile-search" class="mobile-search__icon inline-block w-24 text-white my-auto">
+           {% render 'icon-search' %}
+          </label>
+          <input
+            id="mobile-search"
+            class="mobile-search-input px-16 py-8 bg-gray-light h-44 w-full text-blue-dark text-16"
+            type="search"
+            name="q"
+            value="{{ search.terms | escape }}"
+            role="combobox"
+            aria-expanded="false"
+            aria-owns="predictive-search-results-list"
+            aria-controls="predictive-search-results-list"
+            aria-haspopup="listbox"
+            aria-autocomplete="list"
+            autocorrect="off"
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+            placeholder="What are you looking for?"
+          >
+          <input name="options[prefix]" type="hidden" value="last">
+          <span style="display: none;" class="mobile_clear_search" title="clear">
+              <img src="https://cdn.shopify.com/s/files/1/0069/7692/files/close_2.png?v=1724586203">
+            </span>
+        </div>
+        <div class="mobile-search-container hidden w-full" tabindex="-1" js-predictive-search></div>
+         <input type="submit" value="Search" class="cs-cs-search" value='search' style="display:none;">
+      </form>
+    </predictive-search>
+  </mobile-search>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        var searchForm = document.getElementById('mobile-search');
+
+        if (searchForm) {
+            searchForm.addEventListener('submit', function(event) {
+                // Get the search input value
+                var searchInputValue = document.getElementById('mobile-search').querySelector('input[name="q"]').value;
+
+                // Check if the search input value equals the desired values
+                if (searchInputValue.toLowerCase() === 'return' || searchInputValue.toLowerCase() === 'refund' || searchInputValue.toLowerCase() === 'exchange' || searchInputValue.toLowerCase() === 'returns') {
+                    // Redirect to another page
+                    window.location.href = '/apps/help-center#hc-get-started-with-your-exchange-or-return-1';
+                    // Prevent the form submission
+                    event.preventDefault();
+                }
+            });
+        }
+    });
+</script>

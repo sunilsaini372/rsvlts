@@ -1,0 +1,23 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "78c1257d-423e-4fb1-98a2-225c6220b3bd": {
+      "type": "instagram",
+      "settings": {
+        "title": "",
+        "embed": "<div class=\"klaviyo-form-TsmpUM\"></div>"
+      }
+    }
+  },
+  "order": [
+    "78c1257d-423e-4fb1-98a2-225c6220b3bd"
+  ]
+}

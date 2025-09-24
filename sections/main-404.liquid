@@ -1,0 +1,105 @@
+<section class="template-404 h-full pt-32 pb-64 px-16 w-full" style="background-color: {{section.settings.bg_color}}">
+  {% if section.settings.img != blank %}
+    <div class="404__img max-w-screen-tabletp mx-auto mb-24">
+      {% render 'lazy-image', image: section.settings.img %}
+    </div>
+  {% endif %}
+
+  <h1 class="404__heading leading-[1.13] mb-12 text-white text-[42px] text-center">
+    {{ section.settings.heading }}
+  </h1>
+  <p class="404__subheading text-16 leading-[1.13] mb-48 text-white tabletl:mb-32 text-center">
+    {{ section.settings.subheading }}
+  </p>
+  <form action="{{ routes.search_url }}" class="404__search flex max-w-[400px] mx-auto">
+    <input type="text"
+      placeholder="Search"
+      name="q"
+      value="{{ search.terms | escape }}"
+      class="form__element mr-4">
+    <input type="submit" value="SUBMIT" class="btn btn--black ml-4 bg-gray-dark leading-[1] py-4 px-32 border border-gray-dark">
+  </form>
+
+  {% render 'collection-carousel',
+     title: section.settings.collection_title,
+     title_color: section.settings.collection_title_color,
+     subtitle: section.settings.collection_title,
+     subtitle_color: section.settings.collection_subtitle_color,
+     collection: section.settings.collection,
+     collection_text_color: section.settings.collection_text_color,
+     products_shown: section.settings.product_shown
+  %}
+</section>
+
+{% schema %}
+{
+  "name": "404",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#161515"
+    },
+    {
+      "type": "image_picker",
+      "id": "img",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading"
+    },
+    {
+      "type": "header",
+      "content": "Collection Carousel"
+    },
+    {
+      "type": "text",
+      "id": "collection_title",
+      "label": "Collection Title"
+    },
+    {
+      "type": "color",
+      "id": "collection_title_color",
+      "label": "Collection Title Color"
+    },
+    {
+      "type": "text",
+      "id": "collection_subtitle",
+      "label": "Collection Subtitle"
+    },
+    {
+      "type": "color",
+      "id": "collection_subtitle_color",
+      "label": "Collection Subtitle Color"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "color",
+      "id": "collection_text_color",
+      "label": "Collection Text Color"
+    },
+    {
+      "type": "range",
+      "id": "products_shown",
+      "label": "Number of Products Shown",
+      "min": 4,
+      "max": 20,
+      "default": 12,
+      "step": 1
+    }
+  ]
+}
+{% endschema %}

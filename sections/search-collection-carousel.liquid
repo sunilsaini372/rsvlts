@@ -1,0 +1,77 @@
+{% render 'search-collection-carousel',
+   title: section.settings.title,
+   title_color: section.settings.title_color,
+   subtitle: section.settings.subtitle,
+   subtitle_color: section.settings.subtitle_color,
+   collection: section.settings.collection,
+   collection_text_color: section.settings.collection_text_color,
+   products_shown: section.settings.products_shown,
+   collection_cta: section.settings.collection_url_cta, 
+   autoplay: section.settings.autoplay_slider,
+%}
+
+{% schema %}
+  {
+    "name": "Search Collection",
+    "class": "search-collection-carousel",
+    "settings": [
+      {
+        "type": "text",
+        "id": "title",
+        "label": "Title"
+      },
+      {
+        "type": "color",
+        "id": "title_color",
+        "label": "Title Color",
+        "default": "#1C2E36"
+      },
+      {
+        "type": "text",
+        "id": "subtitle",
+        "label": "Subtitle"
+      },
+      {
+        "type": "color",
+        "id": "subtitle_color",
+        "label": "Subtitle Color",
+        "default": "#161515"
+      },
+      {
+        "type": "collection",
+        "id": "collection",
+        "label": "Collection"
+      },
+      {
+        "type": "checkbox",
+        "id": "autoplay_slider",
+        "label": "Auto play slider"
+      },
+      {
+        "type": "color",
+        "id": "collection_text_color",
+        "label": "Collection Text Color",
+        "default": "#161515"
+      },
+      {
+        "type": "range",
+        "id": "products_shown",
+        "label": "Number of Products Shown",
+        "min": 4,
+        "max": 20,
+        "default": 12,
+        "step": 1
+      },
+      {
+        "type": "checkbox",
+        "id": "collection_url_cta",
+        "label": "Show Collection CTA"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Search Collection Carousel"
+      }
+    ]
+  }
+{% endschema %}

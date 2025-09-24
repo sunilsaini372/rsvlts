@@ -1,0 +1,69 @@
+<section class="authenticity-locations px-16">
+  {% if section.settings.section_title != blank %}
+    <h1 class="authenticity-locations__title text-30 text-center text-blue mt-32 mb-16 tabletl:mb-0">{{ section.settings.section_title }}</h1>
+  {% endif %}
+  {% if section.settings.region_title != blank %}
+    <h2 class="authenticity-locations__region-title text-24 mb-8 text-blue">{{ section.settings.region_title }}</h2>
+  {% endif %}
+  {% if section.blocks != blank %}
+    <ul class="authenticity-locations__grid mb-16 grid grid-cols-1 gap-16 tabletp:grid-cols-2 tabletl:grid-cols-3 tabletl:mb-32">
+      {% for block in section.blocks %}
+        <li class="authenticity-locations__location-card p-12 border border-gray-medium">
+          <div class="authenticity-location__title-wrapper flex items-center justify-start mb-12">
+            <div class="authenticity-location__icon w-32">{% render 'icon-location' %}</div>
+            <span class="authenticity-location__title ml-16 font-700 text-blue">{{ block.settings.location_title }}</span>
+          </div>
+          <div class="authenticity-location__address">{{ block.settings.location_address }}</div>
+          <a class="authenticity-location__phone focus:underline desktop:hover:underline" href="tel:{{ block.settings.location_phone | replace: '-', '' }}">{{ block.settings.location_phone }}</a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+</section>
+
+{% schema %}
+{
+  "name": "Authenticity Locations",
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_title",
+      "label": "Section Title"
+    },
+    {
+      "type": "text",
+      "id": "region_title",
+      "label": "Region Title"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "Location",
+      "type": "location",
+      "settings": [
+        {
+          "type": "text",
+          "id": "location_title",
+          "label": "Title"
+        },
+        {
+          "type": "richtext",
+          "id": "location_address",
+          "label": "Address"
+        },
+        {
+          "type": "text",
+          "id": "location_phone",
+          "label": "Phone Number",
+          "info": "Use XXX-XXX-XXXX format"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Authenticity Locations"
+    }
+  ]
+}
+{% endschema %}

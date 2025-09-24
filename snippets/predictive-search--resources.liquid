@@ -1,0 +1,47 @@
+{%- comment -%}
+ * Snippet: predictive-search--resources.liquid
+ * --------------------------------------------
+ * Used to display predictive search resources, such as products, collections, and articles.
+ * @param title - required
+ * @param resources - required
+ * @param total_count - the total count of results available in the search query
+{%- endcomment -%}
+
+{%- if resources.size > 0 -%}
+  <div id="predictive-search-products" class="predictive-search__heading">
+    <h2 class="font-400">
+     Top {{ title }}
+    </h2>
+  </div>
+  <ul id="predictive-search-results-list" class="{% if title == "Pages" %} pages_list_search {% endif %} predictive-search__results-list block {% if title == 'Products' %}grid grid-cols-2{% endif %} desktop:grid-cols-5 gap-20" role="listbox" aria-labelledby="predictive-search-products">
+    {%- for resource in resources -%}
+    <li class="predictive-search__list-item {% if forloop.last %}pb-0 {% else %} pb-0 {% endif %}" role="option">
+      {% if title == 'Products' %}
+        <!-- Render product card and pass the current loop index as the product count -->
+        {% render 'product-card', product: resource, quickadd:true, product_count: forloop.index %}
+        <div class="mobile_search_result">
+          <a href="{{ resource.url }}">
+          <img src="{{ resource.featured_image | img_url: 'medium' }}" alt="{{ resource.title | escape }}" loading="lazy" />
+            <h3>{{ resource.title }}</h3>
+          </a>
+        </div>
+      {% else %}
+        <a href="{{ resource.url }}" class="predictive-search__item flex gap-4 border border-transparent p-0 " tabindex="-1">
+          <div class="predictive-search__details">
+              <span class="predictive-search__item-heading text-16">{{ resource.title }}</span>   
+          </div>
+        </a>
+      {% endif %}
+    </li>
+  {%- endfor -%}
+  </ul>
+{%- if title == 'Products' -%}
+   <!-- Only show the 'View All' button if there are more than 5 items -->
+    <div class="predictive-search__view-all">
+      <a href="javascript:void(0)" class="cs-btn-primary">
+        View All Results <span class="cs-serch-count"></span>
+      </a>
+    </div>
+ {%- endif -%}
+  
+{%- endif -%}

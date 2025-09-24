@@ -1,0 +1,189 @@
+<section class="product-banner py-32">
+    <div class="product-banner__hero mask{% if section.settings.secondary %} mask--secondary{% endif %}">
+        <div class="product-banner block relative">
+            {% if section.settings.performance_bg_mobile != blank or section.settings.performance_bg_desktop != blank %}
+              {% render 'lazy-image', type: 'object', image: section.settings.performance_bg_mobile, image_desktop: section.settings.performance_bg_desktop %}
+            {% endif %}
+          
+            <div class="product-banner__performance-wrapper flex flex-col justify-center absolute top-0 left-0 w-full h-full px-16 py-48" >
+              <div class="product-banner__performance flex flex-col bg-transparent" >
+                {% if section.settings.performance_title != blank %}
+                  <h2 class="product-banner__title leading-none mb-8 text-center text-white" >
+                    {{section.settings.performance_title}}
+                  </h2>
+                {% endif %}
+                {% if section.settings.performance_text != blank %}
+                  <p class="product-banner__text leading-[26px] max-w-screen-tabletp mt-16 mb-32 mx-auto text-center text-white text-16">
+                    {{section.settings.performance_text}}
+                  </p>
+                {% endif %}
+              </div>
+              <div class="product-banner__performance-images flex flex-wrap gap-44 desktop:gap-64 justify-center">
+                  {% for block in section.blocks %}
+                  <div class="product-banner__performance-content">
+                    <div class="product-banner__performance-image max-w-[80px]">
+                        {% render 'lazy-image', type: 'object', image: block.settings.performance_image %}
+                    </div>
+                    <h4 class="text-18 text-white text-center">{{block.settings.performance_image_text}}</h4>
+                  </div>
+                  {% endfor %}
+              </div>
+            </div>
+          </div>
+    </div>
+
+    <div class="product-banner-lower mask mask--secondary flex flex-col desktop:flex-row {% if section.settings.show_lower == false %}hidden desktop:flex{% endif %}">
+        <div class="product-banner__guarantee desktop:w-1/2 relative">
+            {% if section.settings.guarantee_image != blank %}
+            {% render 'lazy-image', type: 'object', image: section.settings.guarantee_image %}
+            {% endif %}
+        
+            <div class="product-banner__guarantee-wrapper flex flex-col justify-center absolute top-0 left-0 w-full h-full px-32 py-48">
+                <div class="product-banner__guarantee flex flex-col bg-transparent" >
+                  {% if section.settings.guarantee_title != blank %}
+                    <h2 class="product-banner__title leading-none mb-8 text-center text-blue" >
+                      {{section.settings.guarantee_title}}
+                    </h2>
+                  {% endif %}
+                  {% if section.settings.guarantee_text != blank %}
+                    <p class="product-banner__text leading-[26px] max-w-screen-tabletp mt-16 mb-32 mx-auto text-center text-white text-16">
+                      {{section.settings.guarantee_text}}
+                    </p>
+                  {% endif %}
+                </div>
+              </div>
+        </div>
+
+        <div class="product-banner__review p-16 desktop:w-1/2 flex flex-col justify-center items-center" style="background-color: {{section.settings.review_bg}};">
+          <div class="product-banner__review-content  max-w-[320px] mx-auto">
+            <div class="product-banner__review-logo mx-auto" style="width: {{ section.settings.review_image_width }}px;">
+              {% render 'lazy-image', type: 'object', image: section.settings.review_image %}
+            </div>
+            <div class="product-banner__review-stars flex justify-center pt-24 text-red">
+              {% render 'stars', stars: section.settings.stars %}
+            </div>
+            <div class="product-banner__review-review leading-[26px] max-w-screen-tabletp mt-16 mb-32 mx-auto text-center text-white text-16 px-32">
+              {{section.settings.review_text}}
+              <a href="#looxReviews" class="product-banner__review-arrow block w-72 mx-auto">
+                {% render 'icon-arrow'%}
+              </a>
+            </div>
+          </div>
+
+        </div>
+    </div>
+  
+</section>
+  
+  {% schema %}
+    {
+      "name": "Product Banner",
+      "settings": [
+
+        {
+          "type": "header",
+          "content": "Image"
+        },
+        {
+          "type": "image_picker",
+          "id": "performance_bg_mobile",
+          "label": "Background Image (Mobile)"
+        },
+        {
+          "type": "image_picker",
+          "id": "performance_bg_desktop",
+          "label": "Background Image (Desktop)"
+        },
+        {
+          "type": "header",
+          "content": "Content"
+        },
+        {
+          "type": "text",
+          "id": "performance_title",
+          "label": "Performance Title"
+        },
+        {
+          "type": "textarea",
+          "id": "performance_text",
+          "label": "Performance Text"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_lower",
+          "label": "Show lower on mobile",
+          "default": true
+        },
+        {
+          "type": "image_picker",
+          "id": "guarantee_image",
+          "label": "Guarantee Background"
+        },
+        {
+          "type": "text",
+          "id": "guarantee_title",
+          "label": "Guarantee Title"
+        },
+        {
+          "type": "textarea",
+          "id": "guarantee_text",
+          "label": "Guarantee Text"
+        },
+        {
+          "type": "color",
+          "id": "review_bg",
+          "label": "Review bg color",
+          "default": "#373434"
+        },
+        {
+          "type": "image_picker",
+          "id": "review_image",
+          "label": "Review Logo"
+        },
+        {
+          "type": "text",
+          "id": "review_image_width",
+          "label": "Review Logo Width",
+          "info": "Value in px",
+          "default": "56"
+        },
+        {
+          "type": "textarea",
+          "id": "review_text",
+          "label": "Review Text"
+        },
+        {
+          "type": "range",
+          "id": "stars",
+          "label": "Review Stars",
+          "min": 0,
+          "max": 5,
+          "step": 0.5,
+          "default": 5
+        }
+      ],
+      "blocks": [
+            {
+                "name": "Performance Block",
+                "type": "image",
+                "settings": [
+                {
+                    "type": "image_picker",
+                    "id": "performance_image",
+                    "label": "Performance Image"
+                  },
+                  {
+                    "type": "text",
+                    "id": "performance_image_text",
+                    "label": "Performance Image Text"
+                  }
+                ]
+            }
+    ],
+      "presets": [
+        {
+          "name": "Product Banner"
+        }
+      ]
+    }
+  {% endschema %}

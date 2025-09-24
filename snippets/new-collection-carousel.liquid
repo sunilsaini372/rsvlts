@@ -1,0 +1,44 @@
+{%- capture carousel_options -%}
+  {
+    "cellAlign": "left",
+    "wrapAround": false,
+    "selectedAttraction": 0.2,
+    "friction": 0.8,
+    "lazyLoad": true
+  }
+{%- endcapture -%}
+{% assign collection = collections[collection] %}
+<s-carousel class="collection-carsousel__container block pl-8 landscape:px-8 py-32 {% if collection == blank %} cs-empty-slider {% endif %}" data-options='{{carousel_options}}'>
+  <h2 class="collection-carousel__title max-w-375 mx-auto text-blue text-center text-30 desktop:text-36 leading-none cs-collection-title-data" {% if title_color != blank %} style="color: {{ title_color }};"{% endif %}>
+      {{ title }} 
+    </h2>
+    {% if subtitle != blank %}
+    <h2 class="collection-carousel__subtitle text-18 font-tradeGothicNext font-700 normal-case text-center" style="color: {{ subtitle_color }};">
+      {{ subtitle }} 
+    </h2>
+    {% endif %}
+  {% if collection != blank %}
+  <div class="cs-collection-carousel collection-carousel mt-24 landscape:px-44 relative"{% if collection_text_color != blank %} style="color: {{ collection_text_color }};"{% endif %} js-carousel-old>
+    {% assign collection = collections[collection] %}
+    {% for product in collection.products limit: products_shown %}
+      <div class="collection-carousel__slide w-[70%] landscape:w-1/4 px-8" js-carousel-slide-old>
+        {% render 'product-card', product: product, collection_title: collection.title, section_id: section.id, quickadd:true  %}
+      </div>
+    {% endfor %}
+    
+  </div>
+  {% endif %}
+  {% if cta == true %}
+   <div class="collection-carousel__cta-container w-100 text-center pt-40">
+      <a href="{{ collection.url }}" class="btn collection-carousel__cta"> View all products </a>
+    </div>
+  {% else %}
+  {% if product %}
+  {% if collection_cta == true %}
+    <div class="collection-carousel__cta-container w-100 text-center pt-40">
+      <a href="{{ collection.url }}" class="btn collection-carousel__cta"> View all products </a>
+    </div>
+  {% endif %}
+  {% endif %}
+  {% endif %}
+</s-carousel>

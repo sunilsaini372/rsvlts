@@ -1,0 +1,658 @@
+<section class="logo-carousel__container pl-16">
+  {%- capture carousel_options -%}
+    {
+      "cellAlign": "left",
+      {%- if section.settings.enable_autoplay -%}
+      "autoPlay": {{ section.settings.autoplay_speed }},
+      {%- endif -%}
+      "wrapAround": true,
+      "lazyLoad": true
+    }
+  {%- endcapture -%}
+  <s-carousel class="logo-carousel block" data-options='{{carousel_options}}'>
+    <div class="logo-carousel__slider" js-carousel>
+      {% if section.settings.logo_1 != blank and section.settings.logo_url_1 != blank %}
+        <div class="logo-carousel__slide w-[30%] desktop:w-[10%] px-20" js-carousel-slide>
+          <a class="logo-carousel__slide-link block" href="{{ section.settings.logo_url_1 }}">
+            <div class="logo-carousel__slide-img">
+              {% render 'lazy-image', image: section.settings.logo_1, carousel: true %}
+            </div>
+          </a>
+        </div>
+      {% endif %}
+      {% if section.settings.logo_2 != blank and section.settings.logo_url_2 != blank %}
+        <div class="logo-carousel__slide w-[30%] desktop:w-[10%] px-20" js-carousel-slide>
+          <a class="logo-carousel__slide-link block" href="{{ section.settings.logo_url_2 }}">
+            <div class="logo-carousel__slide-img">
+              {% render 'lazy-image', image: section.settings.logo_2, carousel: true %}
+            </div>
+          </a>
+        </div>
+      {% endif %}
+      {% if section.settings.logo_3 != blank and section.settings.logo_url_3 != blank %}
+        <div class="logo-carousel__slide w-[30%] desktop:w-[10%] px-20" js-carousel-slide>
+          <a class="logo-carousel__slide-link block" href="{{ section.settings.logo_url_3 }}">
+            <div class="logo-carousel__slide-img">
+              {% render 'lazy-image', image: section.settings.logo_3, carousel: true %}
+            </div>
+          </a>
+        </div>
+      {% endif %}
+      {% if section.settings.logo_4 != blank and section.settings.logo_url_4 != blank %}
+        <div class="logo-carousel__slide w-[30%] desktop:w-[10%] px-20" js-carousel-slide>
+          <a class="logo-carousel__slide-link block" href="{{ section.settings.logo_url_4 }}">
+            <div class="logo-carousel__slide-img">
+              {% render 'lazy-image', image: section.settings.logo_4, carousel: true %}
+            </div>
+          </a>
+        </div>
+      {% endif %}
+      {% if section.settings.logo_5 != blank and section.settings.logo_url_5 != blank %}
+        <div class="logo-carousel__slide w-[30%] desktop:w-[10%] px-20" js-carousel-slide>
+          <a class="logo-carousel__slide-link block" href="{{ section.settings.logo_url_5 }}">
+            <div class="logo-carousel__slide-img">
+              {% render 'lazy-image', image: section.settings.logo_5, carousel: true %}
+            </div>
+          </a>
+        </div>
+      {% endif %}
+      {% if section.settings.logo_6 != blank and section.settings.logo_url_6 != blank %}
+        <div class="logo-carousel__slide w-[30%] desktop:w-[10%] px-20" js-carousel-slide>
+          <a class="logo-carousel__slide-link block" href="{{ section.settings.logo_url_6 }}">
+            <div class="logo-carousel__slide-img">
+              {% render 'lazy-image', image: section.settings.logo_6, carousel: true %}
+            </div>
+          </a>
+        </div>
+      {% endif %}
+      {% if section.settings.logo_7 != blank and section.settings.logo_url_7 != blank %}
+        <div class="logo-carousel__slide w-[30%] desktop:w-[10%] px-20" js-carousel-slide>
+          <a class="logo-carousel__slide-link block" href="{{ section.settings.logo_url_7 }}">
+            <div class="logo-carousel__slide-img">
+              {% render 'lazy-image', image: section.settings.logo_7, carousel: true %}
+            </div>
+          </a>
+        </div>
+      {% endif %}
+      {% if section.settings.logo_8 != blank and section.settings.logo_url_8 != blank %}
+        <div class="logo-carousel__slide w-[30%] desktop:w-[10%] px-20" js-carousel-slide>
+          <a class="logo-carousel__slide-link block" href="{{ section.settings.logo_url_8 }}">
+            <div class="logo-carousel__slide-img">
+              {% render 'lazy-image', image: section.settings.logo_8, carousel: true %}
+            </div>
+          </a>
+        </div>
+      {% endif %}
+      {% if section.settings.logo_9 != blank and section.settings.logo_url_9 != blank %}
+        <div class="logo-carousel__slide w-[30%] desktop:w-[10%] px-20" js-carousel-slide>
+          <a class="logo-carousel__slide-link block" href="{{ section.settings.logo_url_9 }}">
+            <div class="logo-carousel__slide-img">
+              {% render 'lazy-image', image: section.settings.logo_9, carousel: true %}
+            </div>
+          </a>
+        </div>
+      {% endif %}
+      {% if section.settings.logo_10 != blank and section.settings.logo_url_10 != blank %}
+        <div class="logo-carousel__slide w-[30%] desktop:w-[10%] px-20" js-carousel-slide>
+          <a class="logo-carousel__slide-link block" href="{{ section.settings.logo_url_10 }}">
+            <div class="logo-carousel__slide-img">
+              {% render 'lazy-image', image: section.settings.logo_10, carousel: true %}
+            </div>
+          </a>
+        </div>
+      {% endif %}
+      {% if section.settings.logo_11 != blank and section.settings.logo_url_11 != blank %}
+        <div class="logo-carousel__slide w-[30%] desktop:w-[10%] px-20" js-carousel-slide>
+          <a class="logo-carousel__slide-link block" href="{{ section.settings.logo_url_11 }}">
+            <div class="logo-carousel__slide-img">
+              {% render 'lazy-image', image: section.settings.logo_11, carousel: true %}
+            </div>
+          </a>
+        </div>
+      {% endif %}
+      {% if section.settings.logo_12 != blank and section.settings.logo_url_12 != blank %}
+        <div class="logo-carousel__slide w-[30%] desktop:w-[10%] px-20" js-carousel-slide>
+          <a class="logo-carousel__slide-link block" href="{{ section.settings.logo_url_12 }}">
+            <div class="logo-carousel__slide-img">
+              {% render 'lazy-image', image: section.settings.logo_12, carousel: true %}
+            </div>
+          </a>
+        </div>
+      {% endif %}
+      {% if section.settings.logo_13 != blank and section.settings.logo_url_13 != blank %}
+        <div class="logo-carousel__slide w-[30%] desktop:w-[10%] px-20" js-carousel-slide>
+          <a class="logo-carousel__slide-link block" href="{{ section.settings.logo_url_13 }}">
+            <div class="logo-carousel__slide-img">
+              {% render 'lazy-image', image: section.settings.logo_13, carousel: true %}
+            </div>
+          </a>
+        </div>
+      {% endif %}
+      {% if section.settings.logo_14 != blank and section.settings.logo_url_14 != blank %}
+        <div class="logo-carousel__slide w-[30%] desktop:w-[10%] px-20" js-carousel-slide>
+          <a class="logo-carousel__slide-link block" href="{{ section.settings.logo_url_14 }}">
+            <div class="logo-carousel__slide-img">
+              {% render 'lazy-image', image: section.settings.logo_14, carousel: true %}
+            </div>
+          </a>
+        </div>
+      {% endif %}
+      {% if section.settings.logo_15 != blank and section.settings.logo_url_15 != blank %}
+        <div class="logo-carousel__slide w-[30%] desktop:w-[10%] px-20" js-carousel-slide>
+          <a class="logo-carousel__slide-link block" href="{{ section.settings.logo_url_15 }}">
+            <div class="logo-carousel__slide-img">
+              {% render 'lazy-image', image: section.settings.logo_15, carousel: true %}
+            </div>
+          </a>
+        </div>
+      {% endif %}
+      {% if section.settings.logo_16 != blank and section.settings.logo_url_16 != blank %}
+        <div class="logo-carousel__slide w-[30%] desktop:w-[10%] px-20" js-carousel-slide>
+          <a class="logo-carousel__slide-link block" href="{{ section.settings.logo_url_16 }}">
+            <div class="logo-carousel__slide-img">
+              {% render 'lazy-image', image: section.settings.logo_16, carousel: true %}
+            </div>
+          </a>
+        </div>
+      {% endif %}
+      {% if section.settings.logo_17 != blank and section.settings.logo_url_17 != blank %}
+        <div class="logo-carousel__slide w-[30%] desktop:w-[10%] px-20" js-carousel-slide>
+          <a class="logo-carousel__slide-link block" href="{{ section.settings.logo_url_17 }}">
+            <div class="logo-carousel__slide-img">
+              {% render 'lazy-image', image: section.settings.logo_17, carousel: true %}
+            </div>
+          </a>
+        </div>
+      {% endif %}
+      {% if section.settings.logo_18 != blank and section.settings.logo_url_18 != blank %}
+        <div class="logo-carousel__slide w-[30%] desktop:w-[10%] px-20" js-carousel-slide>
+          <a class="logo-carousel__slide-link block" href="{{ section.settings.logo_url_18 }}">
+            <div class="logo-carousel__slide-img">
+              {% render 'lazy-image', image: section.settings.logo_18, carousel: true %}
+            </div>
+          </a>
+        </div>
+      {% endif %}
+      {% if section.settings.logo_19 != blank and section.settings.logo_url_19 != blank %}
+        <div class="logo-carousel__slide w-[30%] desktop:w-[10%] px-20" js-carousel-slide>
+          <a class="logo-carousel__slide-link block" href="{{ section.settings.logo_url_19 }}">
+            <div class="logo-carousel__slide-img">
+              {% render 'lazy-image', image: section.settings.logo_19, carousel: true %}
+            </div>
+          </a>
+        </div>
+      {% endif %}
+      {% if section.settings.logo_20 != blank and section.settings.logo_url_20 != blank %}
+        <div class="logo-carousel__slide w-[30%] desktop:w-[10%] px-20" js-carousel-slide>
+          <a class="logo-carousel__slide-link block" href="{{ section.settings.logo_url_20 }}">
+            <div class="logo-carousel__slide-img">
+              {% render 'lazy-image', image: section.settings.logo_20, carousel: true %}
+            </div>
+          </a>
+        </div>
+      {% endif %}
+      {% if section.settings.logo_21 != blank and section.settings.logo_url_21 != blank %}
+        <div class="logo-carousel__slide w-[30%] desktop:w-[10%] px-20" js-carousel-slide>
+          <a class="logo-carousel__slide-link block" href="{{ section.settings.logo_url_21 }}">
+            <div class="logo-carousel__slide-img">
+              {% render 'lazy-image', image: section.settings.logo_21, carousel: true %}
+            </div>
+          </a>
+        </div>
+      {% endif %}
+      {% if section.settings.logo_22 != blank and section.settings.logo_url_22 != blank %}
+        <div class="logo-carousel__slide w-[30%] desktop:w-[10%] px-20" js-carousel-slide>
+          <a class="logo-carousel__slide-link block" href="{{ section.settings.logo_url_22 }}">
+            <div class="logo-carousel__slide-img">
+              {% render 'lazy-image', image: section.settings.logo_22, carousel: true %}
+            </div>
+          </a>
+        </div>
+      {% endif %}
+      {% if section.settings.logo_23 != blank and section.settings.logo_url_23 != blank %}
+        <div class="logo-carousel__slide w-[30%] desktop:w-[10%] px-20" js-carousel-slide>
+          <a class="logo-carousel__slide-link block" href="{{ section.settings.logo_url_23 }}">
+            <div class="logo-carousel__slide-img">
+              {% render 'lazy-image', image: section.settings.logo_23, carousel: true %}
+            </div>
+          </a>
+        </div>
+      {% endif %}
+      {% if section.settings.logo_24 != blank and section.settings.logo_url_24 != blank %}
+        <div class="logo-carousel__slide w-[30%] desktop:w-[10%] px-20" js-carousel-slide>
+          <a class="logo-carousel__slide-link block" href="{{ section.settings.logo_url_24 }}">
+            <div class="logo-carousel__slide-img">
+              {% render 'lazy-image', image: section.settings.logo_24, carousel: true %}
+            </div>
+          </a>
+        </div>
+      {% endif %}
+      {% if section.settings.logo_25 != blank and section.settings.logo_url_25 != blank %}
+        <div class="logo-carousel__slide w-[30%] desktop:w-[10%] px-20" js-carousel-slide>
+          <a class="logo-carousel__slide-link block" href="{{ section.settings.logo_url_25 }}">
+            <div class="logo-carousel__slide-img">
+              {% render 'lazy-image', image: section.settings.logo_25, carousel: true %}
+            </div>
+          </a>
+        </div>
+      {% endif %}
+      {% if section.settings.logo_26 != blank and section.settings.logo_url_26 != blank %}
+        <div class="logo-carousel__slide w-[30%] desktop:w-[10%] px-20" js-carousel-slide>
+          <a class="logo-carousel__slide-link block" href="{{ section.settings.logo_url_26 }}">
+            <div class="logo-carousel__slide-img">
+              {% render 'lazy-image', image: section.settings.logo_26, carousel: true %}
+            </div>
+          </a>
+        </div>
+      {% endif %}
+      {% if section.settings.logo_27 != blank and section.settings.logo_url_27 != blank %}
+        <div class="logo-carousel__slide w-[30%] desktop:w-[10%] px-20" js-carousel-slide>
+          <a class="logo-carousel__slide-link block" href="{{ section.settings.logo_url_27 }}">
+            <div class="logo-carousel__slide-img">
+              {% render 'lazy-image', image: section.settings.logo_27, carousel: true %}
+            </div>
+          </a>
+        </div>
+      {% endif %}
+      {% if section.settings.logo_28 != blank and section.settings.logo_url_28 != blank %}
+        <div class="logo-carousel__slide w-[30%] desktop:w-[10%] px-20" js-carousel-slide>
+          <a class="logo-carousel__slide-link block" href="{{ section.settings.logo_url_28 }}">
+            <div class="logo-carousel__slide-img">
+              {% render 'lazy-image', image: section.settings.logo_28, carousel: true %}
+            </div>
+          </a>
+        </div>
+      {% endif %}
+      {% if section.settings.logo_29 != blank and section.settings.logo_url_29 != blank %}
+        <div class="logo-carousel__slide w-[30%] desktop:w-[10%] px-20" js-carousel-slide>
+          <a class="logo-carousel__slide-link block" href="{{ section.settings.logo_url_29 }}">
+            <div class="logo-carousel__slide-img">
+              {% render 'lazy-image', image: section.settings.logo_29, carousel: true %}
+            </div>
+          </a>
+        </div>
+      {% endif %}
+      {% if section.settings.logo_30 != blank and section.settings.logo_url_30 != blank %}
+        <div class="logo-carousel__slide w-[30%] desktop:w-[10%] px-20" js-carousel-slide>
+          <a class="logo-carousel__slide-link block" href="{{ section.settings.logo_url_30 }}">
+            <div class="logo-carousel__slide-img">
+              {% render 'lazy-image', image: section.settings.logo_30, carousel: true %}
+            </div>
+          </a>
+        </div>
+      {% endif %}
+      {% if section.settings.logo_31 != blank and section.settings.logo_url_31 != blank %}
+        <div class="logo-carousel__slide w-[30%] desktop:w-[10%] px-20" js-carousel-slide>
+          <a class="logo-carousel__slide-link block" href="{{ section.settings.logo_url_31 }}">
+            <div class="logo-carousel__slide-img">
+              {% render 'lazy-image', image: section.settings.logo_31, carousel: true %}
+            </div>
+          </a>
+        </div>
+      {% endif %}
+      {% if section.settings.logo_32 != blank and section.settings.logo_url_32 != blank %}
+        <div class="logo-carousel__slide w-[30%] desktop:w-[10%] px-20" js-carousel-slide>
+          <a class="logo-carousel__slide-link block" href="{{ section.settings.logo_url_32 }}">
+            <div class="logo-carousel__slide-img">
+              {% render 'lazy-image', image: section.settings.logo_32, carousel: true %}
+            </div>
+          </a>
+        </div>
+      {% endif %}
+    </div>
+  </s-carousel>
+</section>
+
+{% schema %}
+  {
+    "name": "Logo Carousel",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Settings"
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_autoplay",
+        "label": "Enable Autplay",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "autoplay_speed",
+        "label": "Autoplay Speed",
+        "default": "7000",
+        "info": "Time in milliseconds"
+      },
+      {
+        "type": "header",
+        "content": "Logos"
+      },
+      {
+        "type": "image_picker",
+        "id": "logo_1",
+        "label": "Logo 1"
+      },
+      {
+        "type": "url",
+        "id": "logo_url_1",
+        "label": "URL 1"
+      },
+      {
+        "type": "image_picker",
+        "id": "logo_2",
+        "label": "Logo 2"
+      },
+      {
+        "type": "url",
+        "id": "logo_url_2",
+        "label": "URL 2"
+      },
+      {
+        "type": "image_picker",
+        "id": "logo_3",
+        "label": "Logo 3"
+      },
+      {
+        "type": "url",
+        "id": "logo_url_3",
+        "label": "URL 3"
+      },
+      {
+        "type": "image_picker",
+        "id": "logo_4",
+        "label": "Logo 4"
+      },
+      {
+        "type": "url",
+        "id": "logo_url_4",
+        "label": "URL 4"
+      },
+      {
+        "type": "image_picker",
+        "id": "logo_5",
+        "label": "Logo 5"
+      },
+      {
+        "type": "url",
+        "id": "logo_url_5",
+        "label": "URL 5"
+      },
+      {
+        "type": "image_picker",
+        "id": "logo_6",
+        "label": "Logo 6"
+      },
+      {
+        "type": "url",
+        "id": "logo_url_6",
+        "label": "URL 6"
+      },
+      {
+        "type": "image_picker",
+        "id": "logo_7",
+        "label": "Logo 7"
+      },
+      {
+        "type": "url",
+        "id": "logo_url_7",
+        "label": "URL 7"
+      },
+      {
+        "type": "image_picker",
+        "id": "logo_8",
+        "label": "Logo 8"
+      },
+      {
+        "type": "url",
+        "id": "logo_url_8",
+        "label": "URL 8"
+      },
+      {
+        "type": "image_picker",
+        "id": "logo_9",
+        "label": "Logo 9"
+      },
+      {
+        "type": "url",
+        "id": "logo_url_9",
+        "label": "URL 9"
+      },
+      {
+        "type": "image_picker",
+        "id": "logo_10",
+        "label": "Logo 10"
+      },
+      {
+        "type": "url",
+        "id": "logo_url_10",
+        "label": "URL 10"
+      },
+      {
+        "type": "image_picker",
+        "id": "logo_11",
+        "label": "Logo 11"
+      },
+      {
+        "type": "url",
+        "id": "logo_url_11",
+        "label": "URL 11"
+      },
+      {
+        "type": "image_picker",
+        "id": "logo_12",
+        "label": "Logo 12"
+      },
+      {
+        "type": "url",
+        "id": "logo_url_12",
+        "label": "URL 12"
+      },
+      {
+        "type": "image_picker",
+        "id": "logo_13",
+        "label": "Logo 13"
+      },
+      {
+        "type": "url",
+        "id": "logo_url_13",
+        "label": "URL 13"
+      },
+      {
+        "type": "image_picker",
+        "id": "logo_14",
+        "label": "Logo 14"
+      },
+      {
+        "type": "url",
+        "id": "logo_url_14",
+        "label": "URL 14"
+      },
+      {
+        "type": "image_picker",
+        "id": "logo_15",
+        "label": "Logo 15"
+      },
+      {
+        "type": "url",
+        "id": "logo_url_15",
+        "label": "URL 15"
+      },
+      {
+        "type": "image_picker",
+        "id": "logo_16",
+        "label": "Logo 16"
+      },
+      {
+        "type": "url",
+        "id": "logo_url_16",
+        "label": "URL 16"
+      },
+      {
+        "type": "image_picker",
+        "id": "logo_17",
+        "label": "Logo 17"
+      },
+      {
+        "type": "url",
+        "id": "logo_url_17",
+        "label": "URL 17"
+      },
+      {
+        "type": "image_picker",
+        "id": "logo_18",
+        "label": "Logo 18"
+      },
+      {
+        "type": "url",
+        "id": "logo_url_18",
+        "label": "URL 18"
+      },
+      {
+        "type": "image_picker",
+        "id": "logo_19",
+        "label": "Logo 19"
+      },
+      {
+        "type": "url",
+        "id": "logo_url_19",
+        "label": "URL 19"
+      },
+      {
+        "type": "image_picker",
+        "id": "logo_20",
+        "label": "Logo 20"
+      },
+      {
+        "type": "url",
+        "id": "logo_url_20",
+        "label": "URL 20"
+      },
+      {
+        "type": "image_picker",
+        "id": "logo_21",
+        "label": "Logo 21"
+      },
+      {
+        "type": "url",
+        "id": "logo_url_21",
+        "label": "URL 21"
+      },
+      {
+        "type": "image_picker",
+        "id": "logo_22",
+        "label": "Logo 22"
+      },
+      {
+        "type": "url",
+        "id": "logo_url_22",
+        "label": "URL 22"
+      },
+      {
+        "type": "image_picker",
+        "id": "logo_23",
+        "label": "Logo 23"
+      },
+      {
+        "type": "url",
+        "id": "logo_url_23",
+        "label": "URL 23"
+      },
+      {
+        "type": "image_picker",
+        "id": "logo_24",
+        "label": "Logo 24"
+      },
+      {
+        "type": "url",
+        "id": "logo_url_24",
+        "label": "URL 24"
+      },
+      {
+        "type": "image_picker",
+        "id": "logo_25",
+        "label": "Logo 25"
+      },
+      {
+        "type": "url",
+        "id": "logo_url_25",
+        "label": "URL 25"
+      },
+      {
+        "type": "image_picker",
+        "id": "logo_26",
+        "label": "Logo 26"
+      },
+      {
+        "type": "url",
+        "id": "logo_url_26",
+        "label": "URL 26"
+      },
+      {
+        "type": "image_picker",
+        "id": "logo_27",
+        "label": "Logo 27"
+      },
+      {
+        "type": "url",
+        "id": "logo_url_27",
+        "label": "URL 27"
+      },
+      {
+        "type": "image_picker",
+        "id": "logo_28",
+        "label": "Logo 28"
+      },
+      {
+        "type": "url",
+        "id": "logo_url_28",
+        "label": "URL 28"
+      },
+      {
+        "type": "image_picker",
+        "id": "logo_29",
+        "label": "Logo 29"
+      },
+      {
+        "type": "url",
+        "id": "logo_url_29",
+        "label": "URL 29"
+      },
+      {
+        "type": "image_picker",
+        "id": "logo_30",
+        "label": "Logo 30"
+      },
+      {
+        "type": "url",
+        "id": "logo_url_30",
+        "label": "URL 30"
+      },
+      {
+        "type": "image_picker",
+        "id": "logo_31",
+        "label": "Logo 31"
+      },
+      {
+        "type": "url",
+        "id": "logo_url_31",
+        "label": "URL 31"
+      },
+      {
+        "type": "image_picker",
+        "id": "logo_32",
+        "label": "Logo 32"
+      },
+      {
+        "type": "url",
+        "id": "logo_url_32",
+        "label": "URL 32"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Logo Carousel"
+      }
+    ]
+  }
+{% endschema %}

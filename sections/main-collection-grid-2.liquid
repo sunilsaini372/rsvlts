@@ -1,0 +1,320 @@
+{% comment %}
+Metafields
+{% endcomment %}
+{%- liquid
+  assign header_mobile_image = collection.metafields.seed.header_mobile_image.value
+  assign header_desktop_image = collection.metafields.seed.header_desktop_image.value
+  assign header_logo = collection.metafields.seed.header_logo.value
+  assign header_logo_width = collection.metafields.seed.header_logo_width
+  assign header_logo_mobile_width = collection.metafields.custom.header_logo_width_mobile
+  assign header_title = collection.metafields.seed.header_title | default: collection.title
+  assign header_title_color = collection.metafields.seed.header_title_color
+  assign header_image_legal = collection.metafields.seed.header_image_legal
+  assign editorial_image = collection.metafields.seed.editorial_desktop_image.value
+  assign editorial_image_mobile = collection.metafields.custom.editorial_image_mobile.value
+  assign editorial_logo = collection.metafields.seed.editorial_logo.value
+  assign editorial_logo_width = collection.metafields.seed.editorial_logo_width
+  assign editorial_header = collection.metafields.seed.editorial_header
+  assign editorial_url = collection.metafields.seed.editorial_url
+  assign editorial_url_text = collection.metafields.seed.editorial_url_text
+  assign editorial_text = collection.metafields.seed.editorial_text
+  assign promo_image = collection.metafields.seed.promotional_image | img_url:"master"
+  assign promo_image_url = collection.metafields.seed.promotional_image_url
+  assign featured_collection_handle = collection.metafields.seed.featured_collection
+  assign featured_collection_button = collection.metafields.seed.featured_collection_button
+  assign show_title = collection.metafields.seed.show_title
+  assign show_lower_title = collection.metafields.custom.show_lower_collection_title
+  assign sub_heading = collection.metafields.custom.sub_heading
+  assign sub_text = collection.metafields.custom.sub_text
+  assign show_sub_heading = collection.metafields.custom.sub_heading_display
+  assign show_sub_text = collection.metafields.custom.sub_text_display
+  assign show_gradient = collection.metafields.custom.show_gradient
+  assign product_alt_image = collection.metafields.seed.product_alt_image_checkbox
+-%}
+
+{%- liquid
+  assign sort_by = collection.sort_by | default: collection.default_sort_by
+  assign total_active_values = 0
+  assign terms = collection.terms | escape
+  assign results_url = '?q=' | append: terms | append: '&options%5Bprefix%5D=last&sort_by=' | append: sort_by
+-%}
+
+<header class="collection-header next-section-padding">
+  {%- liquid
+    assign type = 'object'
+
+    if collection.image != blank
+      assign mobile_image = collection.image
+      assign desktop_image = collection.image
+    else
+      if header_mobile_image != blank
+        assign mobile_image = header_mobile_image
+      endif
+      if header_desktop_image != blank
+        assign desktop_image = header_desktop_image
+      endif
+    endif
+
+    assign collection_title = collection.title
+    if show_title == false
+      assign collection_title = ''
+    endif
+
+    if header_logo != blank
+      assign logo_image = header_logo
+    endif
+  -%}
+
+  {% if collection.image != blank or header_mobile_image != blank or header_desktop_image != blank %}
+    {% render 'hero-collection'
+     , type: type,
+     image_mobile: mobile_image,
+     image_desktop: desktop_image,
+     gradient: show_gradient,
+     mobile_text_alignment: "text-center",
+     mobile_content_x_alignment: "items-center",
+     mobile_content_y_alignment: "justify-center",
+     desktop_text_alignment: "text-center",
+     desktop_content_x_alignment: "items-center",
+     desktop_content_y_alignment: "justify-center",
+     logo: logo_image,
+     logo_width: header_logo_width,
+     logo_width_mobile: header_logo_mobile_width,
+     title: header_title,
+     title_color: header_title_color,
+     image_legal: header_image_legal,
+     carousel: false,
+     show_title: show_title,
+     class: 'desktop:block' %}
+  {% endif %}
+
+  {% if show_lower_title == true or show_sub_heading == true or show_sub_text == true %}
+    <div class="collection-title w-full h-full block text-center px-32 py-20">
+      {% if show_lower_title %}
+        <h1 class="text-36">{{ header_title }}</h1>
+      {% endif %}
+      {% if show_sub_heading %}
+        <h1 class="leading-none mt-8 desktop:mt-24">{{ sub_heading }}</h1>
+      {% endif %}
+      {% if show_sub_text %}
+        <div class="text-14 mt-8 desktop:text-18 desktop:mt-24">{{ sub_text }}</div>
+      {% endif %}
+    </div>
+  {% endif %}
+</header>
+<spna class="cs-slider-title-custom" style="display:none;">{{ collection.metafields.custom.slider_title }}</spna>
+{% if collection.metafields.seed.show_signup_form == true and collection.metafields.seed.klaviyo_form_id != blank %}
+  <div class="collection__signup py-20">
+    <div class="collection__signup-content text-center mx-auto max-w-3/4">
+      {% if collection.metafields.seed.register_subtitle != blank %}
+        <h2 class="collection__signup-subtitle text-18 desktop:text-24">{{ collection.metafields.seed.register_subtitle }}</h2>
+      {% endif %}
+
+      <div class="collection__signup__form desktop:w-1/3 mx-auto">
+        <div class="klaviyo-form klaviyo-form-{{collection.metafields.seed.klaviyo_form_id}} my-8 max-w-[450px] mx-auto"></div>
+      </div>
+    </div>
+  </div>
+{% endif %}
+
+{% if template.suffix == 'product-circles' or template.suffix == 'product-circles-2' and section.settings.enable_category_collections %}
+  {% render 'collection-categories', collection: collection %}
+{% endif %}
+
+{% paginate collection.products by 48 %}
+  <main-collection
+    role="section"
+    class="collection-grid w-full h-auto block"
+    data-id="{{ section.id }}">
+    <div class="collection-menu flex justify-between landscape:justify-end items-baseline px-16 py-16 border-gray">
+      <p js-products-count class="text-16 mr-20">{{ collection.products_count }} results</p>
+      <div class="collection-menu relative flex justify-end items-baseline">
+        <button
+          type="button"
+          class="collection-button border-transparent outline-none flex justify-start items-baseline mr-20"
+          data-grid-size="grid--large"
+          js-products-grid-trigger>
+          <span class="flex desktop:hidden">
+            <div class="collection-button__grid-rect w-8 h-12 bg-black mr-4"></div>
+          </span>
+          <span class="hidden desktop:flex">
+            <div class="collection-button__grid-rect w-8 h-12 bg-black mr-4"></div>
+            <div class="collection-button__grid-rect w-8 h-12 bg-black mr-4"></div>
+            <div class="collection-button__grid-rect w-8 h-12 bg-black mr-4"></div>
+          </span>
+        </button>
+        <button
+          type="button"
+          class="collection-button border-transparent outline-none flex justify-start items-baseline active mr-20"
+          data-grid-size="grid--extra-large"
+          js-products-grid-trigger>
+          <span class="flex desktop:hidden">
+            <div class="collection-button__grid-rect w-8 h-12 bg-black mr-4"></div>
+            <div class="collection-button__grid-rect w-8 h-12 bg-black mr-4"></div>
+          </span>
+          <span class="hidden desktop:flex">
+            <div class="collection-button__grid-rect w-8 h-12 bg-black mr-4"></div>
+            <div class="collection-button__grid-rect w-8 h-12 bg-black mr-4"></div>
+            <div class="collection-button__grid-rect w-8 h-12 bg-black mr-4"></div>
+            <div class="collection-button__grid-rect w-8 h-12 bg-black mr-4"></div>
+          </span>
+        </button>
+        {% if section.settings.enable_filtering %}
+          <button
+            type="button"
+            js-filter-drawer-open
+            class="collection-button collection-filter-trigger bg-white border-0 flex justify-start items-baseline capitalize mr-20">
+            <span class="text-18 mr-12">Filter</span>
+            <span class="w-[19px] h-auto">{% render 'icon-filter' %}</span>
+          </button>
+        {% endif %}
+        {% render 'filter-sort'
+          results: collection,
+          enable_filtering: section.settings.enable_filtering,
+          enable_sorting: section.settings.enable_sorting
+        %}
+      </div>
+    </div>
+    <!-- collection-menu -->
+
+    {% if template contains 'collection.new' and section.settings.enable_category_collections %}
+      {% render 'collection-categories'
+       , collection: collection,
+       is_mobile: false %}
+    {% endif %}
+
+    <div class="collection-grid w-full h-full px-16">
+      <ul class="collection-grid__layout grid--extra-large grid grid-cols-2 gap-x-16 gap-y-36 py-40 auto-rows-min mx-auto w-full desktop:gap-x-32 desktop:gap-y-[60px]" js-products-grid>
+        {% if collection.products.size > 0 %}
+          {% for product in collection.products %}
+            <li class="collection-grid__grid-item" data-alt-image="{{ product_alt_image }}">
+              {% render 'product-card' product: product, section_id: section.id, quickadd: true, alt_image: product_alt_image %}
+            </li>
+          {% endfor %}
+
+          {% if editorial_image != blank %}
+            {% assign editorial_image = editorial_image %}
+          {% endif %}
+          {% if editorial_image_mobile != blank %}
+            {% assign editorial_image_mobile = editorial_image_mobile %}
+          {% endif %}
+          {% if editorial_logo != blank %}
+            {% assign editorial_logo = editorial_logo %}
+          {% endif %}
+
+          {% if collection.metafields.seed.editorial_desktop_image != blank %}
+            <li class="collection-grid__grid-item collection-grid__grid-item--editorial grid--large text-white" js-products-editorial>
+              {% if editorial_image_mobile != blank %}
+                {% render 'hero'
+                 , type: type,
+                 image_mobile: editorial_image_mobile,
+                 image_desktop: editorial_image
+                 gradient: true,
+                 mobile_text_alignment: "text-left",
+                 mobile_content_x_alignment: "items-start",
+                 mobile_content_y_alignment: "justify-end",
+                 desktop_text_alignment: "text-left",
+                 desktop_content_x_alignment: "items-start",
+                 desktop_content_y_alignment: "justify-end",
+                 logo: editorial_logo,
+                 logo_width: editorial_logo_width,
+                 title: editorial_header,
+                 cta_url: editorial_url,
+                 cta_text: editorial_url_text,
+                 text: editorial_text,
+                 title_color: "#FFFFFF",
+                 text_color: "#FFFFFF",
+                 cta_color: "#FFFFFF",
+                 carousel: false, %}
+              {% else %}
+                {% render 'hero'
+                 , type: type,
+                 image_mobile: editorial_image_mobile,
+                 image_desktop: editorial_image
+                 gradient: true,
+                 mobile_text_alignment: "text-left",
+                 mobile_content_x_alignment: "items-start",
+                 mobile_content_y_alignment: "justify-end",
+                 desktop_text_alignment: "text-left",
+                 desktop_content_x_alignment: "items-start",
+                 desktop_content_y_alignment: "justify-end",
+                 logo: editorial_logo,
+                 logo_width: editorial_logo_width,
+                 title: editorial_header,
+                 cta_url: editorial_url,
+                 cta_text: editorial_url_text,
+                 text: editorial_text,
+                 title_color: "#FFFFFF",
+                 text_color: "#FFFFFF",
+                 cta_color: "#FFFFFF",
+                 carousel: false,
+                 class: 'hidden desktop:block' %}
+              {% endif %}
+            </li>
+          {% endif %}
+          {% if collection.metafields.seed.promotional_image != blank %}
+            {% render 'collection-promo'
+             , promo_image: promo_image,
+             promo_image_url: promo_image_url %}
+          {% endif %}
+          {% if featured_collection_handle != blank %}
+            {% render 'collection-featured-collection'
+             , featured_collection_handle: featured_collection_handle,
+             featured_collection_button: featured_collection_button %}
+          {% endif %}
+        {% else %}
+          <h3>No Products Found</h3>
+        {% endif %}
+      </ul>
+    </div>
+    <!-- collection-grid -->
+
+    <div class="collection-pagination text-center mx-auto mb-40" js-pagination>
+      {%- if paginate.pages > 1 -%}
+        {% render 'pagination', paginate: paginate, anchor: '' %}
+      {%- endif -%}
+    </div>
+    <!-- collection-pagination -->
+
+  </main-collection>
+{% endpaginate %}
+
+
+{% schema %}
+  {
+    "name": "Product Grid",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Header"
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_header",
+        "default": true,
+        "label": "Enable collection header"
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_category_collections",
+        "label": "Enable Category Collections",
+        "default": true
+      },
+      {
+        "type": "header",
+        "content": "Filter & Sorting"
+      }, {
+        "type": "checkbox",
+        "id": "enable_filtering",
+        "default": true,
+        "label": "Enable Filtering",
+        "info": "Edit filters in /admin/menus"
+      }, {
+        "type": "checkbox",
+        "id": "enable_sorting",
+        "default": true,
+        "label": "Enable Sorting"
+      }
+    ]
+  }
+{% endschema %}

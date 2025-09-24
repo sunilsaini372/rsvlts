@@ -1,0 +1,85 @@
+<div class="about-banner relative">
+  {% for block in section.blocks %}
+    <section class="about-banner__section mask mask--secondary relative px-16 tabletp:px-32 py-64 tabletp:py-[120px] flex flex-col justify-center items-center w-full h-full" style="background-color: {{ block.settings.background_color }};">
+      {% if forloop.index == 1 %}
+      {% if block.settings.title != blank %}
+        <h2 class="about-banner__title leading-none normal-case ml-[18px] mb-8 flex items-center text-center text-48 tabletp:text-54" style="color: {{ block.settings.title_color }};">
+          {{ block.settings.title }}
+        </h2>
+      {% endif %}
+      {% else %}
+      {% if block.settings.title != blank %}
+        <h2 class="about-banner__title leading-none normal-case ml-[18px] mb-8 flex items-center text-center text-48 tabletp:text-54" style="color: {{ block.settings.title_color }};">
+          {{ block.settings.title }}
+        </h2>
+      {% endif %}
+      {% endif %}
+      {% if block.settings.text != blank %}
+        <p class="about-banner__text tabletp:text-18 tabletp:leading-snug !max-w-screen-tabletp !text-14 !leading-[1.71] mt-16 text-center min-h-[120px]" style="color: {{ block.settings.text_color }};">
+          {{ block.settings.text }}
+        </p>
+      {% endif %}
+    </section>
+  {% endfor %}
+  {% if section.settings.logo != blank %}
+    <div class="about-banner__logo absolute top-[calc(50%+30px)] tabletp:top-1/2 -translate-y-1/2 left-1/2 -translate-x-1/2 w-full tabletp:max-w-[calc(100vw*0.7)] desktop:max-w-[720px]">
+      {{ section.settings.logo }}
+    </div>
+  {% endif %}
+</div>
+  {% schema %}
+  {
+    "name": "About Banner",
+    "settings": [
+      {
+        "type": "html",
+        "id": "logo",
+        "label": "Logo"
+      }
+    ],
+    "blocks": [
+      {
+        "name": "Banner",
+        "type": "banner",
+        "settings": [
+          {
+            "type": "header",
+            "content": "Content"
+          },
+          {
+            "type": "color",
+            "id": "background_color",
+            "label": "Background Color"
+          },
+          {
+            "type": "text",
+            "id": "title",
+            "label": "Title"
+          },
+          {
+            "type": "color",
+            "id": "title_color",
+            "label": "Title Color",
+            "default": "#000000"
+          },
+          {
+            "type": "textarea",
+            "id": "text",
+            "label": "Text"
+          },
+          {
+            "type": "color",
+            "id": "text_color",
+            "label": "Text Color",
+            "default": "#000000"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "About Banner"
+      }
+    ]
+  }
+{% endschema %}

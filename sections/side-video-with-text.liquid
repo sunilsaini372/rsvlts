@@ -1,0 +1,114 @@
+<style>
+  .side-video-with-text-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+    padding: 25px;
+}
+  .side-video-with-text-inner .video-box iframe {
+    width: 100%;
+    min-height: 550px;
+}
+  .side-video-with-text-inner .button-box a {
+    display: inline-block;
+    border: 1px solid #161515;
+    margin-top: 20px;
+    padding: 12px 48px;
+    color: #161515;
+    min-width: 200px;
+    text-align: center;
+    text-transform: uppercase;
+    transition: all 0.5s ease;
+}
+  .side-video-with-text-inner .button-box a:hover {
+    background-color: #161515;
+    color: #fff;
+}
+  .side-video-with-text-inner .desc p {
+    font-size: 16px;
+}
+@media only screen and (max-width: 1440px) {
+  .side-video-with-text-inner .video-box iframe {
+    min-height: 350px;
+}
+}    
+  @media only screen and (max-width: 991px) {
+  .side-video-with-text-inner {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 25px;
+    align-items: center;
+    padding: 0;
+    text-align: center;
+}
+}
+@media only screen and (max-width: 574px) {
+  .side-video-with-text-inner .video-box iframe {
+    min-height: 230px;
+}
+}  
+</style>
+<div class="side-video-with-text-main px-16 py-32">
+  <div class="side-video-with-text-inner">
+    <div class="video-box">
+      {% assign url = section.settings.video %}
+    {% assign parts = url | split: '=' %}
+    {% assign videoId = parts[1] %}
+      <iframe  src="https://www.youtube.com/embed/{{ videoId }}?si=0roDoYidz6kEZtzd" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="text-box">
+      <div class="text-box-inner">
+        {% if section.settings.title != blank %}
+        <h2 class="title">{{ section.settings.title }}</h2>
+        {% endif %} 
+        {% if section.settings.desc != blank %}
+        <div class="desc">{{ section.settings.desc }}</div>
+        {% endif %}
+        {% if section.settings.btn_link != blank %}
+        <div class="button-box">
+          <a href="{{ section.settings.btn_link }}">{{ section.settings.btn_text }}</a>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Side video with text",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "video",
+      "label": "Youtube video link"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title"
+    },
+    {
+      "type": "richtext",
+      "id": "desc",
+      "label": "Description"
+    },
+    {
+      "type": "text",
+      "id": "btn_text",
+      "label": "Button text"
+    },
+    {
+      "type": "url",
+      "id": "btn_link",
+      "label": "Button link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Side video with text"
+    }
+  ]
+}
+{% endschema %}

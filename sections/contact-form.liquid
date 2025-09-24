@@ -1,0 +1,80 @@
+<div class="contact-form h-full px-32 py-40 max-w-[650px] mx-auto flex flex-col justify-start tabletp:justify-center">
+  <h1 class="contact-form__title text-36 mb-16 text-center">{{ page.title }}</h1>
+  {% if page.content != blank %}
+    <div class="contact-form__content text-center mb-8">{{ page.content }}</div>
+  {% endif %}
+
+  {%- form 'contact', id: 'ContactForm', class: 'contact-form__form w-full' -%}
+    {%- if form.posted_successfully? -%}
+      <div class="form__success mt-12" tabindex="-1" autofocus>Thanks for contacting us. We'll get back to you as soon as possible.</div>
+    {%- elsif form.errors -%}
+      <ul class="form__errors mt-12" role="list">
+        {% for field in form.errors %}
+          <li>
+            {% if field == 'form' %}
+              {{ form.errors.messages[field] }}
+            {% else %}
+              {{ form.errors.translated_fields[field] | capitalize }} - {{ form.errors.messages[field] }}
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    {%- endif -%}
+    <div class="contact-form__fields mt-24">
+      <div class="field mb-12">
+        <input class="form__element py-[14px] px-12" autocomplete="name" type="text" id="ContactForm-name" name="contact[Name]" value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}" placeholder="Name" required>
+        <label class="form__label visually-hidden" for="ContactForm-name">Name</label>
+      </div>
+      <div class="field mb-12">
+        <input
+          autocomplete="email"
+          type="email"
+          id="ContactForm-email"
+          class="form__element py-[14px] px-12"
+          name="contact[email]"
+          spellcheck="false"
+          autocapitalize="off"
+          value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}"
+          aria-required="true"
+          {% if form.errors contains 'email' %}
+            aria-invalid="true"
+            aria-describedby="ContactForm-email-error"
+          {% endif %}
+          placeholder="Email"
+          required
+        >
+        <label class="form__label visually-hidden" for="ContactForm-email">Email <span aria-hidden="true">*</span></label>
+      </div>
+    </div>
+    <div class="field">
+      <textarea
+        rows="10"
+        id="ContactForm-body"
+        class="text-area form__element py-[14px] px-12"
+        name="contact[Comment]"
+        placeholder="Comment"
+        required
+      >
+        {{- form.body -}}
+      </textarea>
+      <label class="form__label visually-hidden" for="ContactForm-body">Comment</label>
+    </div>
+    <div class="contact-form__button my-16 tabletp:mb-32">
+      <button type="submit" class="btn btn--black w-full">
+        SEND
+      </button>
+    </div>
+  {%- endform -%}
+</div>
+
+{% schema %}
+{
+  "name": "Contact Form",
+  "tag": "section",
+  "presets": [
+    {
+      "name": "Contact Form"
+    }
+  ]
+}
+{% endschema %}

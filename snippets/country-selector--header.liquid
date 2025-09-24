@@ -1,0 +1,47 @@
+{% if localization.available_countries.size > 1 %}
+  <localization-form>
+    {% form 'localization' %}
+      <div class="disclosure relative {% if mobile %} flex flex-col-reverse justify-center items-start{% endif %}">
+        <button type="button" class="disclosure__button flex !h-auto bg-white text-black items-center w-auto desktop:mx-0 justify-between" aria-expanded="false" aria-controls="{{ list_id }}">
+          {{ localization.country | image_url: width: 24 | image_tag }}
+          <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-caret w-[10px] ml-12" viewBox="0 0 10 6">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M9.354.646a.5.5 0 00-.708 0L5 4.293 1.354.646a.5.5 0 00-.708.708l4 4a.5.5 0 00.708 0l4-4a.5.5 0 000-.708z" fill="currentColor">
+          </svg>
+        </button>
+
+        <ul id="{{ list_id }}" role="list" class="disclosure__list bg-white text-black top-28 right-0 p-24 z-[1]{% unless mobile %} w-[336px] absolute{% else %} w-full{% endunless %}" hidden>
+	        <button type="button" class="w-12 h-auto absolute text-black z-[1] top-16 right-16 hover:text-red focus:text-red" js-close>
+	        	{% render 'icon-close' %}
+	        </button>
+
+        	<div class="mb-12">
+        		<div class="flex justify-center items-center mb-8">
+        			{{ localization.country | image_url: width: 48 | image_tag }}
+        		</div>
+        		<div class="w-[75%] mx-auto text-center">
+        			Currently shipping and billing to <strong class="selected-country">{{ localization.country.name }} ({{ localization.country.currency.symbol }}{{ localization.country.currency.iso_code }})</strong>
+        		</div>
+        	</div>
+
+          {% for country in localization.available_countries %}
+						{% unless localization.country.name == country.name %}
+							<li class="disclosure__item w-full py-4" tabindex="-1">
+								<a href="#" class="w-full flex justify-between items-center hover:text-red focus:text-red" {% if country.iso_code == localization.country.iso_code %} aria-current="true"{% endif %} data-value="{{ country.iso_code }}">
+									<div class="flex justify-start items-center gap-8">
+										{{ country | image_url: width: 24 | image_tag }}
+										{{ country.name }}
+									</div>
+									<div class="flex justify-end items-center gap-12">
+										{{ country.currency.iso_code }} 
+										{{ country.currency.symbol }}
+									</div>
+								</a>
+							</li>
+						{% endunless %}
+					{% endfor %}
+        </ul>
+        <input type="hidden" name="country_code" value="{{ localization.country.iso_code }}">
+      </div>
+    {% endform %}
+  </localization-form>
+{% endif %}

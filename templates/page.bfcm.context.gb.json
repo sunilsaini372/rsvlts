@@ -1,0 +1,76 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "page.bfcm.json",
+  "context": {
+    "market": "gb"
+  },
+  "sections": {
+    "67bc2be2-e747-45aa-bb42-b7ea12f3bbe8": {
+      "settings": {},
+      "blocks": {
+        "671d352c-5289-46c6-bd6b-0e5112667c10": {
+          "disabled": false,
+          "settings": {
+            "image": "shopify://shop_images/Fandom-Icons_Back-to-the-Future.png",
+            "collection": "back-to-the-future-black-friday"
+          }
+        },
+        "622e880c-ff96-4a0d-bef6-9802cacf32b2": {
+          "disabled": false,
+          "settings": {
+            "image": "shopify://shop_images/Fandom-Icons_Minions.png",
+            "collection": "minions-black-friday"
+          }
+        },
+        "802dab1b-9be4-408a-a817-5df2912a6ec0": {
+          "disabled": false,
+          "settings": {
+            "image": "shopify://shop_images/Fandom-Icons_Big-Lebowski.png",
+            "collection": "big-lebowski-black-friday"
+          }
+        }
+      }
+    },
+    "f7d93dc7-2d17-49b3-858d-e73ce8b0623b": {
+      "settings": {},
+      "blocks": {
+        "528eafdf-85c5-445a-8747-f5bee9204a4b": {
+          "settings": {
+            "image": "shopify://shop_images/Fandom-Icons_Back-to-the-Future.png",
+            "collection": "back-to-the-future-black-friday"
+          }
+        },
+        "497699f4-1c2c-452a-acc8-867e910f8a6d": {
+          "settings": {
+            "image": "shopify://shop_images/Fandom-Icons_Minions.png",
+            "collection": "minions-black-friday"
+          }
+        },
+        "1865ccf9-676d-491e-a3a9-0813b8e46f7c": {
+          "settings": {
+            "image": "shopify://shop_images/Fandom-Icons_Big-Lebowski.png",
+            "collection": "big-lebowski-black-friday"
+          }
+        }
+      }
+    },
+    "b2f06b50-a6ca-4c29-97b2-ffd10ce21af9": {
+      "settings": {},
+      "blocks": {
+        "2b946e75-ba67-4e9a-82e9-7c1e10d7571a": {
+          "settings": {
+            "title": "<a href=\"https://www.rsvlts.com/en-gb/pages/black-friday-cyber-monday-2023?banner\">👀 Doorbusters 👀</a>"
+          }
+        }
+      }
+    }
+  }
+}

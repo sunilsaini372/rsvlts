@@ -1,0 +1,93 @@
+<section class="download px-16 py-72 max-w-3xl mx-auto desktop:max-w-5xl desktop:px-24 grid desktop:gap-[100px] desktop:grid-cols-2">
+  <div class="download-information flex justify-center items-center">
+    <div class="download-information__inner">
+      {% if section.settings.title != blank %}
+        <h2 class="download-title text-48 text-center leading-[52.8px] desktop:text-[44px] desktop:text-left" style="color:{{section.settings.title_color}};">
+          {{ section.settings.title }}
+        </h2>
+      {% endif %}
+      {% if section.settings.text != blank %}
+        <p class="download-text mt-32 text-center leading-[28px] text-[22px] desktop:text-[20px] desktop:text-left" style="color:{{section.settings.text_color}};">
+          {{ section.settings.text }}
+        </p>
+      {% endif %}
+      {% if section.blocks.size > 0 %}
+        <div class="download-items grid grid-cols-2 gap-20 max-w-[300px] mx-auto mt-48 desktop:m-0 desktop:mt-48">
+          {% for block in section.blocks %}
+            <div class="download-items__item w-full">
+              <a class="download-items__item-link block focus:opacity-70 desktop:hover:opacity-70 transition-opacity" href="{{ block.settings.url }}">
+                <div class="download-items__item-img">
+                  {{ block.settings.image }}
+                </div>
+              </a>
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="download-image max-w-[328px] w-full h-auto mx-auto mt-48 desktop:mt-0">
+    {% render 'lazy-image', image: section.settings.image %}
+  </div>
+</section>
+
+{% schema %}
+  {
+    "name": "Download",
+    "class": "flex justify-center items-center",
+    "settings": [
+      {
+        "type": "text",
+        "id": "title",
+        "label": "Title"
+      },
+      {
+        "type": "color",
+        "id": "title_color",
+        "label": "Title Color",
+        "default": "#F84141"
+      },
+      {
+        "type": "textarea",
+        "id": "text",
+        "label": "Text"
+      },
+      {
+        "type": "color",
+        "id": "text_color",
+        "label": "Text Color",
+        "default": "#121212"
+      },
+      {
+        "type": "image_picker",
+        "id": "image",
+        "label": "Image"
+      }
+    ],
+    "blocks": [
+      {
+        "name": "App Store",
+        "type": "app_store",
+        "settings": [
+          {
+            "type": "html",
+            "id": "image",
+            "label": "SVG Image"
+          },
+          {
+            "type": "url",
+            "id": "url",
+            "label": "App Store URL"
+          }
+        ]
+      }
+    ],
+    "max_blocks": 2,
+    "presets": [
+      {
+        "name": "Download"
+      }
+    ]
+  }
+{% endschema %}

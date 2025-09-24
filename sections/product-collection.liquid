@@ -1,0 +1,53 @@
+{% assign product_vendor_handle = product.vendor | handleize %}
+{% assign product_alt_image = collection.metafields.seed.product_alt_image_checkbox %}
+
+{%- capture product_collection_carousel_options -%}
+{
+  "cellAlign": "left"
+}
+{%- endcapture -%}
+
+<div class="product-collection block max-w-[1700px] mx-auto relative">
+  <h2 class="product-collection__heading max-w-375 mx-auto text-blue text-center text-30 desktop:text-36">
+    {{ section.settings.heading | escape }}
+  </h2>
+  <s-carousel class="product-collection__carousel block mt-16 relative" data-options='{{product_collection_carousel_options}}'>
+    <div class="cs-collection-carousel w-full p-16 desktop:mt-32 desktop:p-24" js-carousel-old>
+      {% for product in collections[product_vendor_handle].products limit: 8 %}
+        <div class="product-collection__slide mr-16" js-carousel-slide>
+          {% render 'product-card', product: product,  alt_image: product_alt_image, quickadd:true  %}
+        </div>
+      {% endfor %}
+    </div>
+    {% comment %}
+    <div class="product-collection__dots w-full flex justify-center items-center" js-carousel-dots>
+      {% for product in collections[product_vendor_handle].products limit: 8 %}
+        <button class="product-collection__dot w-[10px] h-[10px] flex items-center justify-center text-center mx-4 rounded-full border border-blue-dark bg-transparent" 
+          data-index="{{forloop.index0}}"
+          aria-label="Go to slide {{ forloop.index }}"></button>
+      {% endfor %}
+    </div>
+    {% endcomment %}
+  </s-carousel>
+</div>
+
+{% schema %}
+  {
+    "name": "Product collection",
+    "tag": "section",
+    "class": "spaced-section py-24",
+    "settings": [
+      {
+        "type": "text",
+        "id": "heading",
+        "default": "More From This Collection",
+        "label": "Heading"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Product collection"
+      }
+    ]
+  }
+{% endschema %}

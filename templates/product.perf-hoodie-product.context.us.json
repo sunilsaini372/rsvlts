@@ -1,0 +1,31 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "product.perf-hoodie-product.json",
+  "context": {
+    "market": "us"
+  },
+  "sections": {
+    "164381865034868885": {
+      "disabled": false,
+      "settings": {},
+      "blocks": {}
+    }
+  },
+  "order": [
+    "main",
+    "1647024770711024c9",
+    "164381865034868885",
+    "product-collection",
+    "reviews",
+    "loox-product-reviews-app-section",
+    "4127ac98-a740-40cc-a757-f9d4090c0a6b"
+  ]
+}

@@ -1,0 +1,28 @@
+{% comment %}
+ * snippet: article-card.liquid
+ * ----------------------------
+ * Renders an article card.
+ * @param {Object} article 
+ * @usage: {% render 'article-card' article: article %}    
+{% endcomment %}
+
+<div class="article-card min-h-[calc((100vw-64px)*0.5*1.37)] tabletp:min-h-[calc((100vw-80px)/3*1.15)]">
+  <a class="article-card__link block group" href="{{ article.url }}">
+    <div class="article-card__img bg-cover bg-center absolute h-full w-full z-[-2] group-focus:scale-110 desktop:group-hover:scale-110 transition-transform" style="background-image: url('{{ article.image | img_url: 'master' }}');"></div>
+    <div class="article-card__info_wrapper absolute h-full w-full flex flex-col {% if tag != blank %}justify-between{% else %}justify-end{% endif %} p-8 tabletp:p-16">
+      {% if tag != blank %}
+        <span class="article-card__tag blog-article-tag p-4 min-w-[92px] tabletl:p-8 tabletl:min-w-[126px] max-w-max">
+          {{ tag }}
+        </span>
+      {% endif %}
+      <div class="article-card__info text-white">
+        <span class="article-card__date !text-12 tabletl:!text-14">
+          {{ article.published_at | date: "%m.%d.%y" }}
+        </span>
+        <p class="article-card__title !text-12 tabletl:!text-18 leading-[1.33] mt-4">
+          {{ article.title }}
+        </p>
+      </div>
+    </div>
+  </a>
+</div>

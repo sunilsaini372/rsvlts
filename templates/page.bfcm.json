@@ -1,0 +1,922 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "227c8d2e-9127-4495-8d60-aab861c982a8": {
+      "type": "hero",
+      "blocks": {
+        "76d0e85c-a6d4-43a7-97a8-a293fe502e87": {
+          "type": "slide",
+          "settings": {
+            "video": "",
+            "image_mobile": "shopify://shop_images/CM_Desktop.jpg",
+            "image_desktop": "shopify://shop_images/CM_Desktop.jpg",
+            "gradient": false,
+            "image_legal": "",
+            "mobile_content_x_alignment": "items-center",
+            "mobile_content_y_alignment": "justify-end",
+            "mobile_text_alignment": "text-right",
+            "desktop_content_x_alignment": "items-center",
+            "desktop_content_y_alignment": "justify-end",
+            "desktop_text_alignment": "text-right",
+            "title": "",
+            "title_color": "#ffffff",
+            "cta_url": "shopify://collections/rsvlts-black-friday-cyber-monday-sale-2024-doorbusters",
+            "cta_text": "SHOP DOORBUSTERS",
+            "cta_color": "#000000",
+            "cta_color_background": "#18ee08",
+            "cta_color_hover": "",
+            "cta_color_background_hover": "",
+            "cta_off_mobile": true,
+            "cta_off_desktop": false,
+            "text": "",
+            "text_color": "#000000"
+          }
+        }
+      },
+      "block_order": [
+        "76d0e85c-a6d4-43a7-97a8-a293fe502e87"
+      ],
+      "settings": {
+        "enable_autoplay": true,
+        "autoplay_speed": "7000"
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "hide_title": false
+      }
+    },
+    "b2f06b50-a6ca-4c29-97b2-ffd10ce21af9": {
+      "type": "collection-tabs",
+      "blocks": {
+        "2b946e75-ba67-4e9a-82e9-7c1e10d7571a": {
+          "type": "collection",
+          "settings": {
+            "collection": "rsvlts-black-friday-cyber-monday-sale-2024",
+            "title": "🔥 Trending",
+            "featured_product": "",
+            "cta_text": "find your deal",
+            "featured_collection": "rsvlts-black-friday-cyber-monday-sale-2024",
+            "featured_collection_image": "shopify://shop_images/CM_Mobile.jpg",
+            "enable_gradient": false,
+            "logo_svg": "",
+            "featured_collection_header": "",
+            "featured_collection_text": "",
+            "featured_collection_cta_text": "SHOP Cyber Monday 🔥"
+          }
+        }
+      },
+      "block_order": [
+        "2b946e75-ba67-4e9a-82e9-7c1e10d7571a"
+      ],
+      "settings": {
+        "title": "Our Biggest Sale of The Year",
+        "title_color": "#161515",
+        "subtitle": "",
+        "subtitle_color": "#161515",
+        "hide_featured": true
+      }
+    },
+    "7f213353-06ca-4cb4-a51f-d3ec55f8b0ee": {
+      "type": "instagram",
+      "disabled": true,
+      "settings": {
+        "title": "SALE ENDS IN...",
+        "embed": "<div align=\"center\">\n       <img src=\"https://gifcdn.com/d9m6opjib9i6oo38chm.gif\" alt=\"mailtimers.com\">\n    </div>"
+      }
+    },
+    "image_with_text_blocks_qXcgK9": {
+      "type": "Image-with-text-blocks",
+      "blocks": {
+        "image_kFrHT6": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/CM_SHORT_SLEEVE.jpg",
+            "badge": "",
+            "collection": "rsvlts-black-friday-cyber-monday-sale-2024-shortsleeveshirts",
+            "sub_title": "Short Sleeve<br> Shirts"
+          }
+        },
+        "image_nQeYgM": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/CM_ALL-DAY_POLOS.jpg",
+            "badge": "",
+            "collection": "rsvlts-black-friday-cyber-monday-sale-2024-golf",
+            "sub_title": "Golf"
+          }
+        },
+        "image_Emdc4N": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/CM_HOODIES.jpg",
+            "badge": "",
+            "collection": "rsvlts-black-friday-cyber-monday-sale-2024-hoodies",
+            "sub_title": "Hoodies"
+          }
+        },
+        "image_nx9d8E": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/CM_JACKETS.jpg",
+            "badge": "",
+            "collection": "rsvlts-black-friday-cyber-monday-sale-2024-jacket",
+            "sub_title": "Jackets"
+          }
+        },
+        "image_TyehKc": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/CM_LONG_SLEEVE.jpg",
+            "badge": "",
+            "collection": "rsvlts-black-friday-cyber-monday-sale-2024-longsleeveshirts",
+            "sub_title": "Long Sleeve <br> Shirts"
+          }
+        },
+        "image_AwKJJE": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/CM_T-SHIRTS.jpg",
+            "badge": "",
+            "collection": "rsvlts-black-friday-cyber-monday-sale-2024-t-shirts",
+            "sub_title": "Tees"
+          }
+        },
+        "image_WtEeU6": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/CM_SHORTS.jpg",
+            "badge": "",
+            "collection": "rsvlts-black-friday-cyber-monday-sale-2024-shorts",
+            "sub_title": "Shorts"
+          }
+        },
+        "image_gKXxtf": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/CM_ACCESSORIES_a99cb58a-518b-47b4-9214-3e292d1cd831.jpg",
+            "badge": "",
+            "collection": "rsvlts-black-friday-cyber-monday-sale-2024-accessories",
+            "sub_title": "Accessories"
+          }
+        }
+      },
+      "block_order": [
+        "image_kFrHT6",
+        "image_nQeYgM",
+        "image_Emdc4N",
+        "image_nx9d8E",
+        "image_TyehKc",
+        "image_AwKJJE",
+        "image_WtEeU6",
+        "image_gKXxtf"
+      ],
+      "settings": {
+        "title": "SHOP BY Category"
+      }
+    },
+    "image_with_text_blocks_mobile_hwNWy7": {
+      "type": "image-with-text-blocks-mobile",
+      "blocks": {
+        "image_iyTftr": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/CM_SHORT_SLEEVE.jpg",
+            "badge": "",
+            "collection": "rsvlts-black-friday-cyber-monday-sale-2024-shortsleeveshirts",
+            "sub_title": "Short Sleeve<br> Shirts"
+          }
+        },
+        "image_mLwxtP": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/CM_ALL-DAY_POLOS.jpg",
+            "badge": "",
+            "collection": "rsvlts-black-friday-cyber-monday-sale-2024-all-day-polo",
+            "sub_title": "Polos"
+          }
+        },
+        "image_kiqCVP": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/CM_HOODIES.jpg",
+            "badge": "",
+            "collection": "rsvlts-black-friday-cyber-monday-sale-2024-hoodies",
+            "sub_title": "Hoodies"
+          }
+        },
+        "image_p6RQED": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/CM_JACKETS.jpg",
+            "badge": "",
+            "collection": "rsvlts-black-friday-cyber-monday-sale-2024-jacket",
+            "sub_title": "Jackets"
+          }
+        },
+        "image_cRB7Q3": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/CM_LONG_SLEEVE.jpg",
+            "badge": "",
+            "collection": "rsvlts-black-friday-cyber-monday-sale-2024-longsleeveshirts",
+            "sub_title": "Long Sleeve <br>Shirts"
+          }
+        },
+        "image_d8CFAg": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/CM_T-SHIRTS.jpg",
+            "badge": "",
+            "collection": "rsvlts-black-friday-cyber-monday-sale-2024-t-shirts",
+            "sub_title": "Tees"
+          }
+        },
+        "image_W9RXaC": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/CM_SHORTS.jpg",
+            "badge": "",
+            "collection": "rsvlts-black-friday-cyber-monday-sale-2024-shorts",
+            "sub_title": "Shorts"
+          }
+        },
+        "image_ipHFb6": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/CM_ACCESSORIES_a99cb58a-518b-47b4-9214-3e292d1cd831.jpg",
+            "badge": "",
+            "collection": "rsvlts-black-friday-cyber-monday-sale-2024-accessories",
+            "sub_title": "Accessories"
+          }
+        },
+        "image_KeNyrq": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/CM_GOLF.jpg",
+            "badge": "",
+            "collection": "rsvlts-black-friday-cyber-monday-sale-2024-golf-accessories",
+            "sub_title": "Golf Accessories"
+          }
+        }
+      },
+      "block_order": [
+        "image_iyTftr",
+        "image_mLwxtP",
+        "image_kiqCVP",
+        "image_p6RQED",
+        "image_cRB7Q3",
+        "image_d8CFAg",
+        "image_W9RXaC",
+        "image_ipHFb6",
+        "image_KeNyrq"
+      ],
+      "settings": {
+        "title": "SHOP BY Category"
+      }
+    },
+    "9afe87a3-8aeb-4bac-8d4a-38bc634d5d5f": {
+      "type": "Image-with-text-blocks",
+      "blocks": {
+        "bcf0b20b-8fb1-4f64-8c9e-3ae754bb649f": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/CM_Discount_Block_Doorbusters_60.jpg",
+            "badge": "",
+            "collection": "rsvlts-black-friday-cyber-monday-sale-2024-doorbusters",
+            "sub_title": ""
+          }
+        },
+        "d47fbb47-f68f-4125-91f3-582d2bb3e00d": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/CM_Discount_Block_50.jpg",
+            "badge": "",
+            "collection": "rsvlts-black-friday-cyber-monday-sale-2024-50-off",
+            "sub_title": ""
+          }
+        },
+        "61bcba27-9f31-48cf-8153-61fb4d6c4a1b": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/CM_Discount_Block_40.jpg",
+            "badge": "",
+            "collection": "rsvlts-black-friday-cyber-monday-sale-2024-40-off",
+            "sub_title": ""
+          }
+        },
+        "d730a17a-6a0c-4fd1-afb8-548e2aad5a68": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/CM_Discount_Block_30.jpg",
+            "badge": "",
+            "collection": "rsvlts-black-friday-cyber-monday-sale-2024-30-off",
+            "sub_title": ""
+          }
+        },
+        "643bf9ce-fe91-484c-bbf9-ec7f01d800a9": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/CM_Discount_Block_20.jpg",
+            "badge": "",
+            "collection": "rsvlts-black-friday-cyber-monday-sale-2024-20-off",
+            "sub_title": ""
+          }
+        },
+        "bf9ff474-a54c-42e2-8edc-9a90188683f2": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/CM_Discount_Block_15.jpg",
+            "badge": "",
+            "collection": "rsvlts-black-friday-cyber-monday-sale-2024-15-off",
+            "sub_title": ""
+          }
+        },
+        "template--16328676835486__9afe87a3-8aeb-4bac-8d4a-38bc634d5d5f-image-2": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/CM_Discount_Block_10.jpg",
+            "badge": "",
+            "collection": "rsvlts-black-friday-cyber-monday-sale-2024-10-off",
+            "sub_title": ""
+          }
+        },
+        "template--16328676835486__9afe87a3-8aeb-4bac-8d4a-38bc634d5d5f-image-1": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/CM_Discount_Block_5.jpg",
+            "badge": "",
+            "collection": "rsvlts-black-friday-cyber-monday-sale-2024-5-off",
+            "sub_title": ""
+          }
+        }
+      },
+      "block_order": [
+        "bcf0b20b-8fb1-4f64-8c9e-3ae754bb649f",
+        "d47fbb47-f68f-4125-91f3-582d2bb3e00d",
+        "61bcba27-9f31-48cf-8153-61fb4d6c4a1b",
+        "d730a17a-6a0c-4fd1-afb8-548e2aad5a68",
+        "643bf9ce-fe91-484c-bbf9-ec7f01d800a9",
+        "bf9ff474-a54c-42e2-8edc-9a90188683f2",
+        "template--16328676835486__9afe87a3-8aeb-4bac-8d4a-38bc634d5d5f-image-2",
+        "template--16328676835486__9afe87a3-8aeb-4bac-8d4a-38bc634d5d5f-image-1"
+      ],
+      "custom_css": [],
+      "settings": {
+        "title": "SHOP BY DISCOUNT"
+      }
+    },
+    "c803e09b-47ee-4b80-80b5-534954248e90": {
+      "type": "instagram",
+      "disabled": true,
+      "settings": {
+        "title": "RSVLTS In The Wild",
+        "embed": "<script src=\"//foursixty.com/media/scripts/fs.slider.v2.5.js\" data-feed-id=\"rsvlts\" data-theme=\"slider_v2_5\" data-open-links-in-same-page=\"true\" data-connector-filter=\"31673\" data-cell-size=\"16.666%\"></script>\n<style>.fs-has-links { display:none; } .fs-wrapper { height:auto; } .fs-slider_v2_5  .fs-entry-container { height:0 !important;width:16.666%!important;padding-top:16.666%!important; } .fs-wrapper div.fs-text-container .fs-entry-title, div.fs-detail-title { font-family:Times New Roman, serif;font-style:normal;font-weight:normal;font-size:14px; } div.fs-text-container .fs-entry-date, div.fs-detail-container .fs-post-info, div.fs-wrapper div.fs-has-links::after, .fs-text-product, .fs-overlink-text { font-family:Helvetica Neue, Helvetica, Arial, sans-serif;font-style:normal;font-weight:normal;font-size:14px; } .fs-slider-next-button, .fs-slider-prev-button { opacity:1; } .fs-wrapper { margin:auto;width:calc(100% - 120px); } .fs-wrapper div.fs-text-container * { color:#ffffff; } .fs-wrapper div.fs-text-container { background-color:rgba(0,0,0,0.01);margin:0px; } div.fs-entry-date { display:none; } div.fs-service-icon { display:none; } div.fs-entry-title { display:none; } .fs-slider_v2_5 .fs-wrapper div.fs-timeline-entry { margin:1px; } </style>"
+      }
+    },
+    "013a03c8-0e90-49d2-b6f8-0b19470a77d7": {
+      "type": "image-with-text-blocks-mobile",
+      "blocks": {
+        "1d18fc4c-b1dd-45ee-ba13-295b975c21f1": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/CM_Discount_Block_Shop_All.jpg",
+            "badge": "",
+            "collection": "rsvlts-black-friday-cyber-monday-sale-2024-discounts",
+            "sub_title": ""
+          }
+        },
+        "562020c9-7c23-472b-bb6e-9d66c6c161ee": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/CM_Discount_Block_Doorbusters_60.jpg",
+            "badge": "",
+            "collection": "rsvlts-black-friday-cyber-monday-sale-2024-doorbusters",
+            "sub_title": ""
+          }
+        },
+        "d1581df9-914c-4147-bdf8-4db5ebdd724a": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/CM_Discount_Block_50.jpg",
+            "badge": "",
+            "collection": "rsvlts-black-friday-cyber-monday-sale-2024-50-off",
+            "sub_title": ""
+          }
+        },
+        "2ccea403-cf71-433b-99ad-ed9f85b02e09": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/CM_Discount_Block_40.jpg",
+            "badge": "",
+            "collection": "rsvlts-black-friday-cyber-monday-sale-2024-40-off",
+            "sub_title": ""
+          }
+        },
+        "ad1870b1-bb88-44a3-9577-ec5bdcd969f0": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/CM_Discount_Block_30.jpg",
+            "badge": "",
+            "collection": "rsvlts-black-friday-cyber-monday-sale-2024-30-off",
+            "sub_title": ""
+          }
+        },
+        "2ff55d16-c5c4-4327-ab5a-e6625adea52b": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/CM_Discount_Block_20.jpg",
+            "badge": "",
+            "collection": "rsvlts-black-friday-cyber-monday-sale-2024-20-off",
+            "sub_title": ""
+          }
+        },
+        "da03b5a8-be55-4c80-acd4-fbf4476bd04c": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/CM_Discount_Block_15.jpg",
+            "badge": "",
+            "collection": "rsvlts-black-friday-cyber-monday-sale-2024-15-off",
+            "sub_title": ""
+          }
+        },
+        "template--16328676835486__013a03c8-0e90-49d2-b6f8-0b19470a77d7-image-2": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/CM_Discount_Block_10.jpg",
+            "badge": "",
+            "collection": "rsvlts-black-friday-cyber-monday-sale-2024-10-off",
+            "sub_title": ""
+          }
+        },
+        "template--16328676835486__013a03c8-0e90-49d2-b6f8-0b19470a77d7-image-1": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/CM_Discount_Block_5.jpg",
+            "badge": "",
+            "collection": "rsvlts-black-friday-cyber-monday-sale-2024-5-off",
+            "sub_title": ""
+          }
+        }
+      },
+      "block_order": [
+        "1d18fc4c-b1dd-45ee-ba13-295b975c21f1",
+        "562020c9-7c23-472b-bb6e-9d66c6c161ee",
+        "d1581df9-914c-4147-bdf8-4db5ebdd724a",
+        "2ccea403-cf71-433b-99ad-ed9f85b02e09",
+        "ad1870b1-bb88-44a3-9577-ec5bdcd969f0",
+        "2ff55d16-c5c4-4327-ab5a-e6625adea52b",
+        "da03b5a8-be55-4c80-acd4-fbf4476bd04c",
+        "template--16328676835486__013a03c8-0e90-49d2-b6f8-0b19470a77d7-image-2",
+        "template--16328676835486__013a03c8-0e90-49d2-b6f8-0b19470a77d7-image-1"
+      ],
+      "settings": {
+        "title": "SHOP BY DISCOUNT"
+      }
+    },
+    "image_with_text_blocks_mobile_fihbYi": {
+      "type": "image-with-text-blocks-mobile",
+      "blocks": {
+        "image_e4nqAc": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/CM_Men_s.jpg",
+            "badge": "",
+            "collection": "rsvlts-black-friday-cyber-monday-sale-2024-mens",
+            "sub_title": ""
+          }
+        },
+        "image_NK3EKE": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/CM_Women_s.jpg",
+            "badge": "",
+            "collection": "rsvlts-black-friday-cyber-monday-sale-2024-womens",
+            "sub_title": ""
+          }
+        },
+        "image_dzARdh": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/CM_Kids.jpg",
+            "badge": "",
+            "collection": "rsvlts-black-friday-cyber-monday-sale-2024-kids",
+            "sub_title": ""
+          }
+        }
+      },
+      "block_order": [
+        "image_e4nqAc",
+        "image_NK3EKE",
+        "image_dzARdh"
+      ],
+      "settings": {
+        "title": "Find Your Deal"
+      }
+    },
+    "2df605d5-ee78-4560-90cc-32dbe9e0fddb": {
+      "type": "Square-image-blocks",
+      "blocks": {
+        "4b7d5db5-3bca-41ea-a0e1-d04a19183c55": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/BF_Men_s_376038af-0566-43e2-b737-8116c220e7d1.jpg",
+            "sub_title": "",
+            "link": "shopify://collections/rsvlts-black-friday-cyber-monday-sale-2024-mens"
+          }
+        },
+        "c7d26607-3d29-4f73-a6b0-e360fbc88ae7": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/BF_Women_s_af1f526c-09ce-4259-b61d-c6d78458e245.jpg",
+            "sub_title": "",
+            "link": "shopify://collections/rsvlts-black-friday-cyber-monday-sale-2024-womens"
+          }
+        },
+        "6fe5fe0e-b6a6-43d4-96a3-aa9d34aed135": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/BF_Kids_ac042320-557f-4d79-968b-f76e81100f94.jpg",
+            "sub_title": "",
+            "link": "shopify://collections/rsvlts-black-friday-cyber-monday-sale-2024-kids"
+          }
+        },
+        "8993842b-10e3-44c2-aba4-8bba17fff732": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/BF_Accessories_23875fba-3047-497a-ba0a-3476a56a8333.jpg",
+            "sub_title": "",
+            "link": "shopify://collections/rsvlts-black-friday-cyber-monday-sale-2024-accessories"
+          }
+        }
+      },
+      "block_order": [
+        "4b7d5db5-3bca-41ea-a0e1-d04a19183c55",
+        "c7d26607-3d29-4f73-a6b0-e360fbc88ae7",
+        "6fe5fe0e-b6a6-43d4-96a3-aa9d34aed135",
+        "8993842b-10e3-44c2-aba4-8bba17fff732"
+      ],
+      "disabled": true,
+      "settings": {
+        "title": "Find Your Deal"
+      }
+    },
+    "square_image_blocks_v1_wBEwdF": {
+      "type": "square-image-blocks-v1",
+      "blocks": {
+        "image_eDfdA4": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/CM_Men_s.jpg",
+            "sub_title": "",
+            "link": "shopify://collections/rsvlts-black-friday-cyber-monday-sale-2024-mens"
+          }
+        },
+        "image_NPhcaw": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/CM_Women_s.jpg",
+            "sub_title": "",
+            "link": "shopify://collections/rsvlts-black-friday-cyber-monday-sale-2024-womens"
+          }
+        },
+        "image_P3htFh": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/CM_Kids.jpg",
+            "sub_title": "",
+            "link": "shopify://collections/rsvlts-black-friday-cyber-monday-sale-2024-kids"
+          }
+        },
+        "image_qRL7cV": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/CM_Accessories_62aae1cb-19d9-4a09-9f7f-b82f70f1e11c.jpg",
+            "sub_title": "",
+            "link": "shopify://collections/rsvlts-black-friday-cyber-monday-sale-2024-accessories"
+          }
+        }
+      },
+      "block_order": [
+        "image_eDfdA4",
+        "image_NPhcaw",
+        "image_P3htFh",
+        "image_qRL7cV"
+      ],
+      "disabled": true,
+      "settings": {
+        "title": "Find Your Deal"
+      }
+    },
+    "67bc2be2-e747-45aa-bb42-b7ea12f3bbe8": {
+      "type": "Image-with-text-blocks",
+      "blocks": {
+        "cae260f8-62cb-437e-85d5-8a836d045b92": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/BFCM_disney.png",
+            "badge": "",
+            "collection": "disney-black-friday",
+            "sub_title": ""
+          }
+        },
+        "0477b580-c41b-4306-ab84-97b61b690ee4": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/BFCM_RSVLTS.png",
+            "badge": "",
+            "collection": "rsvlts-black-friday-cyber-monday-2024",
+            "sub_title": ""
+          }
+        },
+        "21cd97cc-d233-4eb7-91bd-20b01e1228bf": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/BFCM_star_wars.png",
+            "badge": "",
+            "collection": "star-wars-black-friday-cyber-monday-2024",
+            "sub_title": ""
+          }
+        },
+        "622e880c-ff96-4a0d-bef6-9802cacf32b2": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/BFCM_dc.png",
+            "badge": "",
+            "collection": "dc-black-friday-cyber-monday-2024",
+            "sub_title": ""
+          }
+        },
+        "fe495431-54fb-48cc-9a25-cb6fe82c13f4": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/BFCM_JP.png",
+            "badge": "",
+            "collection": "jurassic-park-black-friday-cyber-monday-2024",
+            "sub_title": ""
+          }
+        },
+        "fec6e5cf-bca7-4562-afc2-37765ceea806": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/BFCM_anime.png",
+            "badge": "",
+            "collection": "anime-black-friday-cyber-monday-2024",
+            "sub_title": ""
+          }
+        },
+        "802dab1b-9be4-408a-a817-5df2912a6ec0": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/BFCM_marvel.png",
+            "badge": "",
+            "collection": "marvel-black-friday-cyber-monday-2024",
+            "sub_title": ""
+          }
+        },
+        "671d352c-5289-46c6-bd6b-0e5112667c10": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/BFCM_bluey.png",
+            "badge": "",
+            "collection": "bluey-black-friday-cyber-monday-2024",
+            "sub_title": ""
+          }
+        }
+      },
+      "block_order": [
+        "cae260f8-62cb-437e-85d5-8a836d045b92",
+        "0477b580-c41b-4306-ab84-97b61b690ee4",
+        "21cd97cc-d233-4eb7-91bd-20b01e1228bf",
+        "622e880c-ff96-4a0d-bef6-9802cacf32b2",
+        "fe495431-54fb-48cc-9a25-cb6fe82c13f4",
+        "fec6e5cf-bca7-4562-afc2-37765ceea806",
+        "802dab1b-9be4-408a-a817-5df2912a6ec0",
+        "671d352c-5289-46c6-bd6b-0e5112667c10"
+      ],
+      "settings": {
+        "title": "SHOP SALE BY FANDOM"
+      }
+    },
+    "f7d93dc7-2d17-49b3-858d-e73ce8b0623b": {
+      "type": "image-with-text-blocks-mobile",
+      "blocks": {
+        "47c1496e-6716-4933-9f2b-fe0ca5c2cbc1": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/BFCM_disney.png",
+            "badge": "",
+            "collection": "disney-black-friday",
+            "sub_title": ""
+          }
+        },
+        "8fa757e4-7f29-4b95-a934-241b62ee1dcb": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/BFCM_RSVLTS.png",
+            "badge": "",
+            "collection": "rsvlts-black-friday-cyber-monday-2024",
+            "sub_title": ""
+          }
+        },
+        "b90050e9-0016-4668-8c76-7127cdceeb38": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/BFCM_star_wars.png",
+            "badge": "",
+            "collection": "star-wars-black-friday-cyber-monday-2024",
+            "sub_title": ""
+          }
+        },
+        "497699f4-1c2c-452a-acc8-867e910f8a6d": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/BFCM_dc.png",
+            "badge": "",
+            "collection": "dc-black-friday-cyber-monday-2024",
+            "sub_title": ""
+          }
+        },
+        "bfaeb3d1-f674-475a-b06e-08b8b9d2f3ce": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/BFCM_JP.png",
+            "badge": "",
+            "collection": "jurassic-park-black-friday-cyber-monday-2024",
+            "sub_title": ""
+          }
+        },
+        "6ca7fdaa-8ac5-4af5-8cc3-3297eb183fd6": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/BFCM_anime.png",
+            "badge": "",
+            "collection": "anime-black-friday-cyber-monday-2024",
+            "sub_title": ""
+          }
+        },
+        "5f421de4-4afc-4b3c-97c0-e8b8e2fc0f1b": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/BFCM_marvel.png",
+            "badge": "",
+            "collection": "marvel-black-friday-cyber-monday-2024",
+            "sub_title": ""
+          }
+        },
+        "528eafdf-85c5-445a-8747-f5bee9204a4b": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/BFCM_bluey.png",
+            "badge": "",
+            "collection": "bluey-black-friday-cyber-monday-2024",
+            "sub_title": ""
+          }
+        },
+        "1865ccf9-676d-491e-a3a9-0813b8e46f7c": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/BFCM_nickelodeon.png",
+            "badge": "",
+            "collection": "nickelodeon-black-friday-cyber-monday-2024",
+            "sub_title": ""
+          }
+        }
+      },
+      "block_order": [
+        "47c1496e-6716-4933-9f2b-fe0ca5c2cbc1",
+        "8fa757e4-7f29-4b95-a934-241b62ee1dcb",
+        "b90050e9-0016-4668-8c76-7127cdceeb38",
+        "497699f4-1c2c-452a-acc8-867e910f8a6d",
+        "bfaeb3d1-f674-475a-b06e-08b8b9d2f3ce",
+        "6ca7fdaa-8ac5-4af5-8cc3-3297eb183fd6",
+        "5f421de4-4afc-4b3c-97c0-e8b8e2fc0f1b",
+        "528eafdf-85c5-445a-8747-f5bee9204a4b",
+        "1865ccf9-676d-491e-a3a9-0813b8e46f7c"
+      ],
+      "settings": {
+        "title": "SHOP SALE BY FANDOM"
+      }
+    },
+    "30a34e66-76ef-460a-ace8-fb359948dbe9": {
+      "type": "banner",
+      "disabled": true,
+      "settings": {
+        "top_title": "",
+        "mobile_bg": false,
+        "video": "",
+        "image_mobile": "shopify://shop_images/RSVLTS_-_Holiday_2023_-_Last_Call_Desktop.jpg",
+        "image_desktop": "shopify://shop_images/RSVLTS_-_Holiday_2023_-_Last_Call_Desktop.jpg",
+        "gradient": false,
+        "image_legal": "",
+        "mobile_content_x_alignment": "items-center",
+        "mobile_content_y_alignment": "justify-center",
+        "mobile_text_alignment": "text-right",
+        "desktop_content_x_alignment": "items-center",
+        "desktop_content_y_alignment": "justify-center",
+        "desktop_text_alignment": "text-right",
+        "mask": false,
+        "secondary": false,
+        "background_color": "",
+        "title": "",
+        "title_color": "#000000",
+        "cta_url": "",
+        "cta_text": "",
+        "cta_color": "",
+        "cta_color_background": "",
+        "cta_color_hover": "",
+        "cta_color_background_hover": "",
+        "cta_off_mobile": false,
+        "cta_off_desktop": false,
+        "text": "",
+        "text_color": "#000000"
+      }
+    },
+    "50945475-21cd-499a-a7b0-61dde55924b3": {
+      "type": "banner",
+      "settings": {
+        "top_title": "",
+        "mobile_bg": false,
+        "video": "",
+        "image_mobile": "shopify://shop_images/Gift_Guide_-_Desktop.jpg",
+        "image_desktop": "shopify://shop_images/Gift_Guide_-_Desktop.jpg",
+        "gradient": false,
+        "image_legal": "",
+        "mobile_content_x_alignment": "items-center",
+        "mobile_content_y_alignment": "justify-end",
+        "mobile_text_alignment": "text-center",
+        "desktop_content_x_alignment": "items-center",
+        "desktop_content_y_alignment": "justify-end",
+        "desktop_text_alignment": "text-center",
+        "mask": true,
+        "secondary": false,
+        "background_color": "",
+        "title": "",
+        "title_color": "#000000",
+        "cta_url": "shopify://pages/gift-guide",
+        "cta_text": "SHOP THE GIFT GUIDE",
+        "cta_color": "#161515",
+        "cta_color_background": "#ffffff",
+        "cta_color_hover": "#ffffff",
+        "cta_color_background_hover": "#dd1d1d",
+        "cta_off_mobile": true,
+        "cta_off_desktop": false,
+        "text": "",
+        "text_color": "#ffffff"
+      }
+    },
+    "17316925973eb45ee2": {
+      "type": "apps",
+      "blocks": {
+        "loox_reviews_loox_carousel_section_i7kcm7": {
+          "type": "shopify://apps/loox-reviews/blocks/loox-carousel-section/5c3b337f-fd14-4df5-b1d6-80ec13e6e28e",
+          "settings": {
+            "max_width": 1920,
+            "text_color": "#000000",
+            "background_color": "#ffffff",
+            "arrows_color": "#000000",
+            "dots_color": "#000000",
+            "button_color": "#000000",
+            "show_more": true,
+            "only_photos": false,
+            "use_widget_font": true,
+            "product_handle": ""
+          }
+        }
+      },
+      "block_order": [
+        "loox_reviews_loox_carousel_section_i7kcm7"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "227c8d2e-9127-4495-8d60-aab861c982a8",
+    "main",
+    "b2f06b50-a6ca-4c29-97b2-ffd10ce21af9",
+    "7f213353-06ca-4cb4-a51f-d3ec55f8b0ee",
+    "image_with_text_blocks_qXcgK9",
+    "image_with_text_blocks_mobile_hwNWy7",
+    "9afe87a3-8aeb-4bac-8d4a-38bc634d5d5f",
+    "c803e09b-47ee-4b80-80b5-534954248e90",
+    "013a03c8-0e90-49d2-b6f8-0b19470a77d7",
+    "image_with_text_blocks_mobile_fihbYi",
+    "2df605d5-ee78-4560-90cc-32dbe9e0fddb",
+    "square_image_blocks_v1_wBEwdF",
+    "67bc2be2-e747-45aa-bb42-b7ea12f3bbe8",
+    "f7d93dc7-2d17-49b3-858d-e73ce8b0623b",
+    "30a34e66-76ef-460a-ace8-fb359948dbe9",
+    "50945475-21cd-499a-a7b0-61dde55924b3",
+    "17316925973eb45ee2"
+  ]
+}

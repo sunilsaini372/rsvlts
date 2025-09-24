@@ -1,0 +1,341 @@
+
+           {%- form 'product',
+            product,
+            id: product_form_id,
+            class: 'form form-default',
+            novalidate: 'novalidate',
+            js-product-form: true
+          -%}
+          
+            {% if template == 'product.gift-card-product' %}
+              <input
+                name="product_id_cs"
+                value="{{ product.variants.first.id }}"
+                type="hidden"
+                id="product-selected-id"
+              >
+            {% else %}
+              <input
+                name="product-selected-id"
+                value="{{ product.variants.first.id }}"
+                type="hidden"
+                id="product-selected-id"
+              >
+            {% endif %}
+
+            {% if product.tags contains 'matching-set-bundle'
+              and product.metafields.my_fields.matching_set_products != blank
+            %}
+              <div class="product__matching-sets grid gap-28 mt-28">
+                {% assign set_products = product.metafields.my_fields.matching_set_products.value %}
+                {% assign set_discount = product.metafields.my_fields.matching_set_discount %}
+
+                {% for set_product in set_products %}
+                  <product-bundle
+                    class="product-bundle__item flex flex-wrap border border-gray py-16 pr-16 pl-8"
+                    js-product-bundle
+                  >
+                    <div class="product-bundle__item-left w-1/2 pr-8">
+                      <div class="product-bundle__item-img">
+                        {% render 'lazy-image', image: set_product.featured_image %}
+                      </div>
+                    </div>
+                    <div class="product-bundle__item-right w-1/2 pl-8">
+                      <p class="product-bundle__item-title text-16 uppercase">
+                        {{ set_product.title }}
+                      </p>
+                      <div class="product-bundle__item-price mt-8 mb-16">
+                        {% capture discount_present %}{{ set_discount | json }}{% endcapture %}
+                        {% if discount_present contains '"' %}
+                          <s class="text-16 mr-8">{{ set_product.price | money_without_trailing_zeros }}</s>
+                          {% assign product_discount = set_product.price | divided_by: set_discount %}
+                          {% assign product_discount_price = set_product.price | minus: product_discount %}
+                          <span class="text-16 text-red">
+                            {{- product_discount_price | money_without_trailing_zeros -}}
+                          </span>
+                        {% else %}
+                          <span class="text-16">{{ set_product.price | money_without_trailing_zeros }}</span>
+                        {% endif %}
+                      </div>
+                      <div
+                        class="product-bundle__item-variants"
+                        data-discount="{{ set_discount }}"
+                        js-product-bundle-discount
+                      >
+                        <p class="product-bundle__item-variants-title text-12 uppercase leading-none">Select Size</p>
+                        <div class="product-bundle__variants grid grid-cols-3 gap-8 max-w-max my-8">
+                          {% for variant in set_product.variants %}
+                            <button
+                              class="product-bundle__item-swatch relative{% if set_product.has_only_default_variant or variant.title == 'One Size' %} w-max p-12{% else %} w-[56px] py-12{% endif %} border {% if variant.available %}border-gray-mediumDark focus:bg-black focus:border-black focus:text-white desktop:hover:bg-black desktop:hover:border-black desktop:hover:text-white transition{% else %}product-swatch__label--unavailable bg-gray text-gray-medium border-gray-medium pointer-events-none{% endif %}{% if set_product.has_only_default_variant or variant.title == 'One Size' %} selected{% endif %}"
+                              type="button"
+                              data-id="{{ variant.id }}"
+                              js-product-outfit-swatch
+                              js-product-bundle-swatch
+                            >
+                              {% if set_product.has_only_default_variant or variant.title == 'One Size' %}
+                                One Size
+                              {% else %}
+                                {{ variant.title }}
+                              {% endif %}
+                            </button>
+                          {% endfor %}
+                        </div>
+                      </div>
+                    </div>
+                  </product-bundle>
+                {% endfor %}
+              </div>
+            {% endif %}
+
+            {%- comment -%} Product Variant Master Select {%- endcomment -%}
+            {% render 'master-variant-select',
+              variants: product.variants,
+              id: master_select_id,
+              current_variant: current_variant
+            %}
+
+            {% unless product.has_only_default_variant %}
+              <product-options
+                class="no-js-hidden flex flex-col"
+                data-product="ProductJSON"
+                data-master-select-id="{{ master_select_id }}"
+                data-enable-history-state
+                data-disable-option-binding
+              >
+                {% if product.metafields.product.available_in.value %}
+                  <div ppage class="product-option product-color-option py-16">
+                    <div class="product-option__swatch product-swatch relative">
+                      <h4 class="product-swatch__header">Color: {{ currentcolor }}</h4>
+                      <div class="product-swatch__container product-color-swatch__container pt-8 desktop:pt-28 flex flex-wrap gap-y-8">
+                        {% assign products = product.metafields.product.available_in.value.products.value %}
+                        {% assign currentProduct = product %}
+                        {% for product in products %}
+                          <a
+                            href="{{ product.url }}"
+                            class="product-color-swatch product-swatch__group color-swatch pr-8 {% if currentProduct.handle ==product.handle %} active {% endif %}"
+                            data-swatch-color="{{ product.metafields.custom.product_color }}"
+                          >
+                            <img src="{{ product.featured_image | img_url }}" alt="{{ product.title }}">
+                          </a>
+                        {% endfor %}
+                      </div>
+                    </div>
+                  </div>
+                {% endif %}
+
+                {% comment %}
+                  {% if product_temp == 'kunuflex-product' %}
+                {% endcomment %}
+
+                {% for option in product.options_with_values %}
+                  {% render 'product-option-selector-k',
+                    option: option,
+                    type: 'swatch',
+                    section_id: section.id,
+                    product_id: product.id,
+                    presale: presale,
+                    size_guide: true
+                  %}
+                {% endfor %}
+
+                {% comment %}
+                  {% else %}
+
+                  {% for option in product.options_with_values %}
+
+                    {% render 'product-option-selector'
+                      option: option
+                      type: 'swatch'
+                      section_id: section.id
+                      product_id: product.id
+                      presale: presale
+                      size_guide: true
+                    %}
+
+                  {% endfor %}
+
+                  {% endif %}
+                {% endcomment %}
+              </product-options>
+            {% endunless %}
+            {% if template == 'product.gift-card-product' %}
+              <div class="property_box_main">
+                {% render 'gift-card-recipient-form', product: product, form: form, section: section %}
+                <div class="custom_add_to_cart_properties click_to_cart">ADD TO CART</div>
+              </div>
+
+              <style>
+                .btn-container {
+                  display: none;
+                }
+              </style>
+            {% endif %}
+
+            {% if atc_checkbox == true %}
+              <div class="btn-checkbox__container" js-checkbox-enabled>
+                <div class="hidden relative" js-warning>
+                  <div class="bg-gray-light drop-shadow-level-1 items-center p-12 inline-flex absolute top-[-40px] left-[-10px]">
+                    <div class="w-12 mr-4">{% render 'icon-exclamation' %}</div>
+                    <span class="text-12 leading-4 font-700">{{ atc_warning_label }}</span>
+                  </div>
+                  <div class="h-12 w-12 bg-gray-light absolute left-[0px] bottom-[-5px] rotate-45"></div>
+                </div>
+
+                <div class="flex justify-start items-center">
+                  <input type="checkbox" id="atc-checkbox" class="btn-checkbox scale-150 tabletl:scale-100" js-checkbox>
+                  <label for="atc-checkbox" class="btn-checkbox__label ml-8">
+                    {{ atc_checkbox_label }}
+                  </label>
+                </div>
+              </div>
+            {% endif %}
+            <div class="btn-container w-full relative">
+              {% if atc_checkbox == true %}
+                <!--
+                  <div class="btn-inner-container w-full bg-transparent h-full absolute left-0 top-0 z-10 cursor-not-allowed tabletl:cursor-default" js-warning-check>
+                  </div>
+                -->
+              {% endif %}
+              {% if template.suffix == 'buy-with-points' %}
+                {% render 'buy-with-points',
+                  product: product,
+                  variants: product.variants,
+                  id: master_select_id,
+                  current_variant: current_variant
+                %}
+              {% else %}
+                <button
+                  prdUrl="{% if product.tags contains 'One_cart' %}{{ product.id }}{% endif %}"
+                  {% if template == 'product.notify-new'
+                    or template == 'product.notify-new-2'
+                    or product.tags contains 'notify new 3'
+                  %}
+                    style="{% if current_variant.available  %} display: block; {% else %} display: none {% endif %}"
+                  {% endif %}
+                  id="AddToCart"
+                  class="product_atc relative btn btn--black w-full mt-28 mb-12"
+                  type="submit"
+                  {% if current_variant.available == false
+                    or product.tags contains 'matching-set-bundle'
+                    or atc_checkbox == true
+                    or presale == false
+                    and current_variant.inventory_quantity < 1
+                    and current_variant.available == true
+                  %}
+                    disabled
+                  {% endif %}
+                  onclick="dataLayer.push({ 'ecommerce': null });dataLayer.push({'event': 'add_to_cart','ecommerce': {'items': [{'item_id': '{{ product.id }}','item_name': '{{ product.title | remove: "'" | remove: '"' }}','item_brand': '{{ product.vendor | remove: "'" | remove: '"' }}','item_category': '{{ product.collections[0].title | remove: "'" | remove: '"' }}','item_variant': '{{ product.selected_variant.sku }}','currency': '{{ shop.currency }}','price': '{{ product.price | times: 0.01}}'}]}});"
+                  js-add-to-cart
+                >
+                  <loading-spinner style="--size: 3rem; --bg-opacity: 100%;"></loading-spinner>
+                  {% if current_variant.available %}
+                    {% if product.tags contains 'matching-set-bundle' %}
+                      Select Outfit Sizes
+                    {% else %}
+                      {% if current_variant.inventory_quantity > 0 %}
+                        Add To Cart
+                      {% else %}
+                        {% if current_variant.inventory_policy == 'continue' or presale %}
+                          Pre-Order
+                        {% else %}
+                          Sold Out
+                        {% endif %}
+                      {% endif %}
+                    {% endif %}
+                  {% else %}
+                    Sold Out
+                  {% endif %}
+                </button>
+              {% endif %}
+
+              {% unless product.tags contains 'notify new 3'
+                or product.tags contains 'notify new 4'
+                or product.tags contains 'notify_meta'
+              %}
+                {{ form | payment_button }}
+              {% endunless %}
+              {% if template == 'product.notify-new'
+                or template == 'product.notify-new-2'
+                or product.tags contains 'notify new 3'
+                or product.tags contains 'notify new 4'
+              %}
+                <style>
+                  a.button.klaviyo-bis-trigger {
+                        display: none !important;
+                    }
+                </style>
+                {% comment %}
+                  <div style="text-align: center;">
+                  <b>COMING SOON! BE THE FIRST TO KNOW 👇</b>
+                    </div>
+                {% endcomment %}
+                <div class="new-klaviyo-open-pop">COMING SOON - SIGN UP FOR FIRST ACCESS</div>
+              {% elsif product.tags contains 'notify_meta' and product.metafields.custom.notify_me_form != blank %}
+                <style>
+                  a.button.klaviyo-bis-trigger {
+                        display: none !important;
+                    }
+                </style>
+                <div class="new-klaviyo-open-pop">COMING SOON - SIGN UP FOR FIRST ACCESS</div>
+              {% else %}
+                <div class="klaviyo-bis-trigger__container">
+                  <a class="klaviyo-bis-trigger" href="#">
+                    {%- if product.tags contains 'notify_meta' %}
+                      COMING SOON - SIGN UP FOR FIRST ACCESS
+                    {% else -%}
+                      Notify Me When Available
+                    {%- endif -%}
+                  </a>
+                </div>
+              {% endif %}
+            </div>
+
+            {% if presale and product.metafields.seed.preorder_date != blank %}
+              <div
+                class="text-center mb-12 flex justify-center items-center {% unless current_variant.available and current_variant.inventory_quantity < 1 %}hidden{% endunless %}"
+                js-presale-estimated-shipping
+              >
+                <span>Estimated Shipping: {{ product.metafields.seed.preorder_date }} </span>
+                <a
+                  href="https://www.rsvlts.com/blogs/news/how-rsvlts-presale-works"
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  class="ml-[6px] flex justify-center items-center w-16 h-16 mt-[1px] rounded-full border border-black text-12 leading-none"
+                  >?</a
+                >
+              </div>
+            {% endif %}
+
+            <input type="hidden" value="{{product.vendor}}" name="properties[_tag]">
+            {% if presale %}
+              <input
+                type="hidden"
+                value="Pre-Order"
+                name="properties[Product]"
+                {% unless current_variant.available and current_variant.inventory_quantity < 1 %}
+                  disabled
+                {% endunless %}
+                js-presale-item-property
+              >
+              {% if product.metafields.seed.preorder_date != blank %}
+                <input
+                  type="hidden"
+                  value="{{ product.metafields.seed.preorder_date }}"
+                  name="properties[Estimated Shipping]"
+                  {% unless current_variant.available and current_variant.inventory_quantity < 1 %}
+                    disabled
+                  {% endunless %}
+                  js-presale-item-property
+                >
+              {% endif %}
+            {% endif %}
+
+            {% if product.tags contains 'POD Message' %}
+              <p class="font-700">
+                This is a made-to-order item and will ship separately from the rest of your order in 5-10 business days.
+                This item is not eligible for return or exchange. All Crewneck Tee sales are final. Please refer to
+                sizing chart before ordering.
+              </p>
+            {% endif %}
+             
+          {% endform %}

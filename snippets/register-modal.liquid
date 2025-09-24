@@ -1,0 +1,94 @@
+<s-modal id="RegisterModal" class="" open="[js-open-register-modal]" close="[js-close-register-modal]" js-register-modal>
+  <div class="flex">
+    <div class="flex items-center p-16">
+      {%- form 'create_customer', id: 'createModal', class: 'account-create__form w-full', novalidate: 'novalidate' -%}
+        <h2 class="account__title text-center text-24">JOIN NOW</h2>
+        {%- if form.errors -%}
+          <ul class="form__errors">
+            {% for field in form.errors %}
+              <li class="">
+                {% if field == 'form' %}
+                  {{ form.errors.messages[field] }}
+                {% else %}
+                  {{ form.errors.translated_fields[field] | capitalize }} - {{ form.errors.messages[field] }}
+                {% endif %}
+              </li>
+            {% endfor %}
+          </ul>
+        {%- endif -%}
+  
+        <div class="relative mt-16 flex">
+          <label for="RegisterForm-FirstNameModal" class="form__label visually-hidden">First Name</label>     
+          <input
+            type="text"
+            name="customer[first_name]"
+            id="RegisterForm-FirstNameModal"
+            class="form__element mr-4"
+            {% if form.first_name %}value="{{ form.first_name }}"{% endif %}
+            autocomplete="given-name"
+            placeholder="First Name"
+          >
+  
+          <label for="RegisterForm-LastNameModal" class="form__label visually-hidden">Last Name</label>
+          <input
+            type="text"
+            name="customer[last_name]"
+            id="RegisterForm-LastNameModal"
+            class="form__element ml-4"
+            {% if form.last_name %}value="{{ form.last_name }}"{% endif %}
+            autocomplete="family-name"
+            placeholder="Last Name"
+          >
+        </div>
+  
+        <div class="relative mt-8"> 
+          <label for="RegisterForm-emailModal" class="form__label visually-hidden">Email Address</label>     
+          <input
+            type="email"
+            name="customer[email]"
+            id="RegisterForm-emailModal"
+            class="form__element"
+            {% if form.email %} value="{{ form.email }}"{% endif %}
+            spellcheck="false"
+            autocapitalize="off"
+            autocomplete="email"
+            aria-required="true"
+            {% if form.errors contains 'email' %}
+              aria-invalid="true"
+              aria-describedby="RegisterForm-email-error"
+            {% endif %}
+            placeholder="Email Address"
+          >
+        </div>
+  
+        <show-password>
+          <div class="relative mt-8">
+            <label for="RegisterForm-passwordModal" class="form__label visually-hidden">Password</label>  
+            <input
+              type="password"
+              name="customer[password]"
+              id="RegisterForm-passwordModal"
+              class="form__element"
+              aria-required="true"
+              {% if form.errors contains 'password' %}
+                aria-invalid="true"
+                aria-describedby="RegisterForm-password-error"
+              {% endif %}
+              placeholder="Password"
+              js-password-input
+            >
+          </div>
+  
+          <div class="account-create__create-buttons mt-12">
+            <div class="flex items-center"><input type="checkbox" id="ShowRegisterPasswordDesktop" js-show-password><label for="ShowRegisterPasswordDesktop" class="ml-8">Show Password</label></div>
+            <button class="btn w-full btn--black my-16">LET'S GO</button>
+            <p class="text-12 text-center max-w-[300px] mx-auto">By clicking LET'S GO I accept all marketing emails.</p>
+            <p class="text-center mt-16">Already have an account? <a href="#" class="underline font-700 focus:no-underline hover:no-underline" js-login-desktop>Sign In</a></p>
+          </div>
+        </show-password>
+        
+      {%- endform -%}
+      <button class="hidden" js-close-register-modal>Cancel</button>
+    </div>
+  </div>  
+</s-modal>

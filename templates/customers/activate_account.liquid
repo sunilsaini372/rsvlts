@@ -1,0 +1,56 @@
+<div class="account account--activate w-full max-w-480 mx-auto px-32 py-40 self-center grid grid-cols-1 mb-[152px]">
+  <h1 class="account__title text-36 text-center">ACTIVATE ACCOUNT</h1>
+  <p class="text-center text-12">Create your password to activate your account.</p>
+  {%- form 'activate_customer_password' -%}
+    {%- if form.errors -%}
+      <ul class="form__errors mt-24 desktop:mt-16">
+        {% for field in form.errors %}
+          <li class="">
+            {% if field == 'form' %}
+              {{ form.errors.messages[field] }}
+            {% else %}
+              {{ form.errors.translated_fields[field] | capitalize }} - {{ form.errors.messages[field] }}
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    {%- endif -%}
+
+    <div class="relative mt-32 desktop:mt-16"> 
+      <label for="password" class="form__label visually-hidden">Password</label>    
+      <input
+        type="password"
+        name="customer[password]"
+        id="password"
+        class="form__element py-[14px]"
+        autocomplete="new-password"
+        placeholder="{{ 'customer.activate_account.password' | t }}"
+        {% if form.errors contains 'password' %}
+          aria-invalid="true"
+          aria-describedby="password-error"
+        {% endif %}
+      >
+    </div>
+
+    <div class="relative mt-28 desktop:mt-8"> 
+      <label for="password_confirmation" class="form__label visually-hidden">Confirm Password</label>    
+      <input
+        type="password"
+        name="customer[password_confirmation]"
+        id="password_confirmation"
+        class="form__element py-[14px]"
+        autocomplete="new-password"
+        placeholder="{{ 'customer.activate_account.password_confirm' | t }}"
+        {% if form.errors contains 'password' %}
+          aria-invalid="true"
+          aria-describedby="password_confirmation-error"
+        {% endif %}
+      >
+    </div>
+
+    <div class="flex justify-between items-center mt-16">
+      <button class="btn btn--black w-full mr-16">Activate Account</button>
+      <button name="decline" class="btn btn--white w-full">Decline invitation</button>
+    </div>
+  {%- endform -%}
+</div>

@@ -1,0 +1,186 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "rewards-page",
+      "blocks": {
+        "2232f4db-79e8-45fb-ac14-79c9a6aaed42": {
+          "type": "earn",
+          "settings": {
+            "earn_img": "shopify://shop_images/rsvlts_icon_b308ee52-fa1f-4e6f-9652-6a020202896d.jpg",
+            "earn_text": "<p>GET <strong>500 POINTS</strong> FOR SIGNING UP</p>"
+          }
+        },
+        "6c895caf-6671-4891-93d0-006d63267ebd": {
+          "type": "earn",
+          "settings": {
+            "earn_img": "shopify://shop_images/rsvlts_icon4.jpg",
+            "earn_text": "<p>GET <strong>10 POINTS </strong>FOR EVERY DOLLAR SPENT</p>"
+          }
+        },
+        "05d2e6e9-b2d7-4bb2-8645-aedeb0350863": {
+          "type": "earn",
+          "settings": {
+            "earn_img": "shopify://shop_images/rsvlts_icon2.jpg",
+            "earn_text": "<p><a href=\"https://www.instagram.com/rsvlts\" target=\"_blank\" title=\"https://www.instagram.com/rsvlts\">FOLLOW US</a> ON INSTAGRAM AND GET <strong>200 POINTS</strong></p>"
+          }
+        },
+        "7b2e1025-4202-4131-89f0-587da3c58473": {
+          "type": "earn",
+          "disabled": true,
+          "settings": {
+            "earn_img": "shopify://shop_images/rsvlts_icon3.jpg",
+            "earn_text": "<p>SHARE US ON FACEBOOK AND GET <strong>200 POINTS</strong></p>"
+          }
+        },
+        "82edc85e-48ff-4896-a8d5-c1bde11d1ea1": {
+          "type": "earn",
+          "settings": {
+            "earn_img": "shopify://shop_images/rsvlts_icon5.jpg",
+            "earn_text": "<p>GET <strong>1000 POINTS</strong> JUST BECAUSE IT'S YOUR BIRTHDAY!</p>"
+          }
+        },
+        "1a70ae8e-0068-42bf-afbd-c3af50096c49": {
+          "type": "spend",
+          "settings": {
+            "spend_img": "shopify://shop_images/rsvlts_icon6.jpg",
+            "spend_text": "<p>GET FREE SHIPPING FOR <br/><strong>750 POINTS</strong></p>"
+          }
+        },
+        "b31cf3ab-50fb-4372-9246-aae4abea8d2d": {
+          "type": "spend",
+          "settings": {
+            "spend_img": "shopify://shop_images/rsvlts_icon7.jpg",
+            "spend_text": "<p>$10 OFF COUPON WORTH <strong>1000 POINTS</strong></p>"
+          }
+        },
+        "33295a62-190f-4b06-9636-e4f069d6056d": {
+          "type": "spend",
+          "settings": {
+            "spend_img": "shopify://shop_images/rsvlts_icon8.jpg",
+            "spend_text": "<p>$15 OFF COUPON WORTH <strong>1500 POINTS</strong></p>"
+          }
+        },
+        "233a5b16-7152-4926-b08c-3a5f2a9c4dc4": {
+          "type": "spend",
+          "settings": {
+            "spend_img": "shopify://shop_images/rsvlts_icon9.jpg",
+            "spend_text": "<p>$20 OFF COUPON WORTH <strong>2000 POINTS</strong></p>"
+          }
+        }
+      },
+      "block_order": [
+        "2232f4db-79e8-45fb-ac14-79c9a6aaed42",
+        "6c895caf-6671-4891-93d0-006d63267ebd",
+        "05d2e6e9-b2d7-4bb2-8645-aedeb0350863",
+        "7b2e1025-4202-4131-89f0-587da3c58473",
+        "82edc85e-48ff-4896-a8d5-c1bde11d1ea1",
+        "1a70ae8e-0068-42bf-afbd-c3af50096c49",
+        "b31cf3ab-50fb-4372-9246-aae4abea8d2d",
+        "33295a62-190f-4b06-9636-e4f069d6056d",
+        "233a5b16-7152-4926-b08c-3a5f2a9c4dc4"
+      ],
+      "settings": {
+        "hero_banner_img": "shopify://shop_images/rsvlts-rewards_28b5c0c6-0d80-4150-860a-8a793b0fae31.jpg",
+        "hero_banner_heading": "Look, we’re not going to sit here and tell you what to do with your life.",
+        "hero_banner_subheading": "But, in a much more real sense, that’s exactly what we’re going to do.",
+        "info_heading": "Join the RSVLTS Rewards Program and start earning points to spend on future purchases.",
+        "earn_heading": "WAYS TO Earn YOUR POINTS",
+        "earn_grid": 4,
+        "spend_heading": "WAYS TO SPEND YOUR POINTS",
+        "spend_grid": 4,
+        "refer_img": "shopify://shop_images/RSVLTS_Topographic_Pattern_-_RGB_-_Navy_0ff3c852-036a-4331-9c99-4cf4a56ade53.jpg",
+        "refer_heading": "THAT'S RIGHT, 500 POINTS JUST FOR SIGNING UP<br>AND 1000 JUST FOR BEING BORN",
+        "refer_content": "",
+        "refer_cta_link": "/pages/rewards",
+        "refer_cta_text": "WHAT A STEAL",
+        "join_heading": ""
+      }
+    },
+    "preview": {
+      "type": "shop-collection",
+      "blocks": {
+        "a5fb9faf-ad2f-4d63-8674-2f6242d580fd": {
+          "type": "collection",
+          "settings": {
+            "collection": "short-sleeve-shirts-best-sellers",
+            "image": "shopify://shop_images/best_seller.jpg",
+            "collection_title": "BEST SELLERS",
+            "collection_cta_text": "SHOP NOW"
+          }
+        },
+        "17bea4b4-a9c8-4cfe-bb61-1e4c51ac712d": {
+          "type": "collection",
+          "settings": {
+            "collection": "hybrid-shorts",
+            "image": "shopify://shop_images/hybrid_shorts.jpg",
+            "collection_title": "HYBRID SHORTS",
+            "collection_cta_text": "SHOP NOW"
+          }
+        },
+        "21b94814-90e7-45d5-87cf-ea60bf5e0175": {
+          "type": "collection",
+          "settings": {
+            "collection": "crewneck-t-shirts",
+            "image": "shopify://shop_images/tees.jpg",
+            "collection_title": "TEES",
+            "collection_cta_text": "SHOP NOW"
+          }
+        },
+        "8cec18f2-a97c-4cc8-ba65-3e46fb3e9c87": {
+          "type": "collection",
+          "settings": {
+            "collection": "womens-short-sleeve-shirt",
+            "image": "shopify://shop_images/womens_kunu.jpg",
+            "collection_title": "WOMEN'S SHIRTS",
+            "collection_cta_text": "Shop Now"
+          }
+        },
+        "5f214642-5c7b-483d-b830-88036f6a2a65": {
+          "type": "collection",
+          "settings": {
+            "collection": "hats-headwear",
+            "image": "shopify://shop_images/hats.jpg",
+            "collection_title": "HATS",
+            "collection_cta_text": "Shop Now"
+          }
+        },
+        "cc5b1f08-376c-4e00-88b1-51f4eb3dc8fb": {
+          "type": "collection",
+          "settings": {
+            "collection": "kids",
+            "image": "shopify://shop_images/kids_08cd2987-58d1-47a2-a275-1ad3987cad7f.jpg",
+            "collection_title": "KIDS",
+            "collection_cta_text": "Shop Now"
+          }
+        }
+      },
+      "block_order": [
+        "a5fb9faf-ad2f-4d63-8674-2f6242d580fd",
+        "17bea4b4-a9c8-4cfe-bb61-1e4c51ac712d",
+        "21b94814-90e7-45d5-87cf-ea60bf5e0175",
+        "8cec18f2-a97c-4cc8-ba65-3e46fb3e9c87",
+        "5f214642-5c7b-483d-b830-88036f6a2a65",
+        "cc5b1f08-376c-4e00-88b1-51f4eb3dc8fb"
+      ],
+      "settings": {
+        "title": "<h3 style=\"text-align:center; line-height:1.1\">GET STARTED ON THE PERFECT SOMETHING </h3> <br>",
+        "title_color": "#1c2e36",
+        "subtitle": "",
+        "subtitle_color": "#161515"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "preview"
+  ]
+}

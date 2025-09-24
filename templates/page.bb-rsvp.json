@@ -1,0 +1,67 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "title_with_text_BFpFeQ": {
+      "type": "title_with_text",
+      "settings": {
+        "title": "Breakfast Balls Invitational",
+        "title_color": "#1c2e36",
+        "desc": "<p>The golf apparel brand Breakfast Balls® is hosting an official after-party for fans of the brand at Grayhawk Golf Course in Scottsdale, AZ. This private, VIP event will include an open bar with tons of food and each attendee will receive an exclusive Polo and Ball Marker to commemorate the event! The RSVLTS crew will be in attendance along with a few of our content partners so join us and lets close out this years Waste Management Open with a bang!</p>",
+        "desc_color": "#161515"
+      }
+    },
+    "78c1257d-423e-4fb1-98a2-225c6220b3bd": {
+      "type": "instagram",
+      "settings": {
+        "title": "RSVP HERE",
+        "embed": "<div class=\"klaviyo-form-RnqEss\"></div>"
+      }
+    },
+    "banner_bfkkHG": {
+      "type": "banner",
+      "settings": {
+        "top_title": "",
+        "mobile_bg": false,
+        "video": "",
+        "image_mobile": "shopify://shop_images/BRKFST_-_WM_Meetup_25_-_Flyer_-_v2.jpg",
+        "image_desktop": "shopify://shop_images/BRKFST_-_WM_Meetup_25_-_event_brite_-_v2_4cccc166-074a-4280-90c4-9ce4de2432ba.jpg",
+        "gradient": false,
+        "image_legal": "",
+        "mobile_content_x_alignment": "items-center",
+        "mobile_content_y_alignment": "justify-center",
+        "mobile_text_alignment": "text-right",
+        "desktop_content_x_alignment": "items-center",
+        "desktop_content_y_alignment": "justify-center",
+        "desktop_text_alignment": "text-right",
+        "mask": true,
+        "secondary": false,
+        "background_color": "",
+        "title": "",
+        "title_color": "#000000",
+        "cta_url": "",
+        "cta_text": "",
+        "cta_color": "",
+        "cta_color_background": "",
+        "cta_color_hover": "",
+        "cta_color_background_hover": "",
+        "cta_off_mobile": false,
+        "cta_off_desktop": false,
+        "text": "",
+        "text_color": "#000000"
+      }
+    }
+  },
+  "order": [
+    "title_with_text_BFpFeQ",
+    "78c1257d-423e-4fb1-98a2-225c6220b3bd",
+    "banner_bfkkHG"
+  ]
+}

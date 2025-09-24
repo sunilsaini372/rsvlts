@@ -1,0 +1,119 @@
+<div id="{{ section.settings.title }}" class="image-with-text-blocks landscape:px-16 py-32 px-16">
+  <div class="title-box">
+    <h2 class="text-36 text-center mb-0 leading-none">
+      {{ section.settings.title }}
+    </h2>
+    <div class="image-with-text-blocks-inner">
+      {% for block in section.blocks %}
+        {% assign collectionLink = collections[block.settings.collection] %}
+        <div class="image-with-text-block-single">
+          <div class="image-box">
+            {% if block.settings.collection != blank %}
+              <a href="{{ collectionLink.url }}">
+            {% endif %}
+            {% assign collection_image = collectionLink.metafields.seed.mega_menu_image.value %}
+            <img
+              src="{{ block.settings.image | img_url: 'large' }}"
+              alt="{{ block.settings.image.alt }}"
+              loading="lazy"
+            >
+            {% if block.settings.collection != blank %}
+              </a>
+            {% endif %}
+            {% if block.settings.badge != blank %}
+              <div class="badge-label">
+                {{ block.settings.badge }}
+              </div>
+            {% endif %}
+          </div>
+          {% if block.settings.sub_title != blank %}
+            <div class="subtitle-box">
+              <h5>
+                {{ block.settings.sub_title }}
+              </h5>
+            </div>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+    {% if section.settings.button_text != blank %}
+    <div class="landscape:block mt-32">
+      <a
+        class="btn btn--current block max-w-max mx-auto text-blue focus:bg-blue focus:border-blue focus:text-white desktop:hover:bg-blue desktop:hover:border-blue desktop:hover:text-white"
+        href="{{ section.settings.button_link }}"
+      >
+        {{ section.settings.button_text }}
+      </a>
+    </div>
+      {% endif %}
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Image with text blocks",
+  "tag": "section",
+  "class": "image-with-text-blocks-main",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title"
+    },
+     {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text"
+    },
+      {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    }
+  ],
+  "max_blocks": 50,
+  "blocks": [
+     {
+       "name": "image",
+       "type": "image",
+       "settings": [
+         {
+           "type": "image_picker",
+           "id": "image",
+           "label": "Image"
+         },
+         {
+           "type": "text",
+           "id": "badge",
+           "label": "Badge text"
+         },
+         {
+           "type": "collection",
+           "id": "collection",
+           "label": "Collection"
+         },
+         {
+           "type": "text",
+           "id": "sub_title",
+           "label": "Subtitle"
+         }
+       ]
+     }
+  ],
+  "presets": [
+    {
+      "name": "Image with text blocks",
+      "settings": {
+        "title": "Title"
+      },
+      "blocks": [
+        {
+          "type": "image"
+        },
+        {
+          "type": "image"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

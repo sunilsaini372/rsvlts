@@ -1,0 +1,7 @@
+<s-drawer id="SearchDrawer" class="search-drawer flex items-start p-16 h-screen" position='top' open="[js-open-search]" close="[js-close-search]">
+    <div class="search-drawer-container flex flex-row-reverse justify-between items-start h-auto mt-8">
+        <button class="search-drawer-close w-24 mt-[10px]" js-close-search>{% render 'icon-close' %}</button>
+
+        {% render 'predictive-search' %}
+    </div>
+</s-drawer>

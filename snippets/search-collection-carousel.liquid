@@ -1,0 +1,55 @@
+{%- capture carousel_options -%}
+  {
+    "cellAlign": "left",
+    "wrapAround": true,
+    "selectedAttraction": 0.2,
+    "friction": 0.8,
+    "lazyLoad": true {% if autoplay %},
+    "autoPlay": true{% endif %}
+  }
+{%- endcapture -%}
+
+<s-carousel class="collection-carsousel__container block pl-8 landscape:px-8 py-32" data-options='{{carousel_options}}'>
+  {% if title != blank %}
+    <h2 class="collection-carousel__title text-36 text-center mb-0 leading-none"{% if title_color != blank %} style="color: {{ title_color }};"{% endif %}>
+      {{ title }}
+    </h2>
+  {% endif %}
+  {% if subtitle != blank %}
+    <h2 class="collection-carousel__subtitle text-18 font-tradeGothicNext font-700 normal-case text-center" style="color: {{ subtitle_color }};">
+      {{ subtitle }}
+    </h2>
+  {% endif %}
+
+  <div class="collection-carousel mt-24 landscape:px-44 relative"{% if collection_text_color != blank %} style="color: {{ collection_text_color }};"{% endif %} js-carousel>
+    {% assign collection = collections[collection] %}
+    {% for product in collection.products limit:products_shown %}
+      
+      <div class="collection-carousel__slide w-[70%] landscape:w-1/4 px-8" js-carousel-slide >
+        {% render 'product-card', product: product, collection_title: collection.title, section_id: section.id, quickadd:false  %}
+      </div>
+    {% endfor %}
+    {% comment %}
+    {% if collection.products.size > 4 %}
+      <button class="collection-carousel__btn prev hidden landscape:block w-[34px] absolute top-[37%] left-0 -rotate-90 z-[1] transition focus:text-gray desktop:hover:text-gray" disabled="disabled" js-prev-button>
+        {% render 'icon-caret' %}
+      </button>
+      <button class="collection-carousel__btn next hidden landscape:block w-[34px] absolute top-[37%] right-0 rotate-90 z-[1] transition focus:text-gray desktop:hover:text-gray" js-next-button>
+        {% render 'icon-caret' %}
+      </button>
+    {% endif %}
+    {% endcomment %}
+  </div>
+  <div class="product-collection__dots search-product-collection__dots w-full flex justify-center items-center" js-carousel-dots>
+      {% for product in collection.products limit:products_shown %}
+        <button class="product-collection__dot w-[10px] h-[10px] flex items-center justify-center text-center mx-4 rounded-full border border-blue-dark bg-transparent" 
+          data-index="{{forloop.index0}}"
+          aria-label="Go to slide {{ forloop.index }}"></button>
+      {% endfor %}
+    </div>
+  {% if collection_cta == true %}
+    <div class="collection-carousel__cta-container w-100 text-center pt-40">
+      <a href="{{ collection.url }}" class="btn collection-carousel__cta"> View all products </a>
+    </div>
+  {% endif %}
+</s-carousel>

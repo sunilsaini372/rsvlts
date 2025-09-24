@@ -1,0 +1,419 @@
+{%- capture carousel_options -%}
+{
+  "slidesToShow": 1,
+  "slidesToScroll": 1,
+  "dots": {% if section.blocks.size > 1 %}true{% else %}false{% endif %},
+  "arrows": false,
+  "infinite": true,
+  "adaptiveHeight": false,
+  "lazyLoad": "ondemand"
+  {%- if section.settings.enable_autoplay -%}
+  ,"autoplay": true,
+  "autoplaySpeed": {{ section.settings.autoplay_speed }}000
+  {%- endif -%}
+}
+{%- endcapture -%}
+
+<div class="hero-section relative">
+  <div class="hero-carousel js-hero-carousel" data-slick='{{ carousel_options }}'>
+    {% for block in section.blocks %}
+      <div class="hero-carousel__slide w-full" js-carousel-slide>
+        {% render 'hero',
+           video: block.settings.video,
+           image_mobile: block.settings.image_mobile,
+           image_desktop: block.settings.image_desktop,
+           gradient: block.settings.gradient,
+           image_legal: block.settings.image_legal,
+           mobile_text_alignment: block.settings.mobile_text_alignment,
+           mobile_content_x_alignment: block.settings.mobile_content_x_alignment,
+           mobile_content_y_alignment: block.settings.mobile_content_y_alignment,
+           desktop_text_alignment: block.settings.desktop_text_alignment,
+           desktop_content_x_alignment: block.settings.desktop_content_x_alignment,
+           desktop_content_y_alignment: block.settings.desktop_content_y_alignment,
+           logo: block.settings.logo,
+           logo_mobile: block.settings.logo_mobile,
+           logo_width: block.settings.logo_width,
+           title: block.settings.title,
+           title_color: block.settings.title_color,
+           cta_url: block.settings.cta_url,
+           cta_text: block.settings.cta_text,
+           cta_color: block.settings.cta_color,
+           cta_color_background: block.settings.cta_color_background,
+           cta_color_hover: block.settings.cta_color_hover,
+           cta_color_background_hover: block.settings.cta_color_background_hover,
+           cta_off_m: block.settings.cta_off_mobile,
+           cta_off_d: block.settings.cta_off_desktop,
+           text: block.settings.text,
+           text_color: block.settings.text_color,
+           carousel: true,
+           block_id: block.id
+        %}
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  if (typeof $ === 'undefined') {
+    console.warn('jQuery is required for the hero slider');
+    return;
+  }
+  
+  const heroCarousel = document.querySelector('.js-hero-carousel');
+  if (heroCarousel) {
+    try {
+      // Get all slides except the first one
+      const nonFirstSlides = Array.from(heroCarousel.querySelectorAll('.hero-carousel__slide:not(:first-child)'));
+      
+      // Hide non-first slides initially
+      nonFirstSlides.forEach(slide => {
+        slide.style.display = 'none';
+      });
+      
+      // Initialize slider with only the first slide visible
+      const options = JSON.parse(heroCarousel.getAttribute('data-slick'));
+      
+      // Add initial configuration to only show first slide
+      const initialOptions = {
+        ...options,
+        initialSlide: 0,
+        slidesToShow: 1,
+        slidesToScroll: 1,
+        dots: false,
+        arrows: false,
+        infinite: false,
+        autoplay: false,
+        swipe: false,
+        draggable: false
+      };
+      
+      // Initialize with first slide only
+      $(heroCarousel).slick(initialOptions);
+      
+      // After 3 seconds, load and show all slides
+      setTimeout(() => {
+        // Destroy initial slider
+        $(heroCarousel).slick('unslick');
+        
+        // Show all slides
+        nonFirstSlides.forEach(slide => {
+          slide.style.display = 'block';
+        });
+        
+        // Re-initialize with all original options
+        $(heroCarousel).slick(options);
+        
+        // Handle CTA hover effects
+        const ctaButtons = document.querySelectorAll('.hero-button');
+        ctaButtons.forEach(button => {
+          const originalColor = button.style.color;
+          const originalBg = button.style.backgroundColor;
+          
+          button.addEventListener('mouseenter', function() {
+            const hoverColor = this.dataset.hoverColor;
+            const hoverBg = this.dataset.hoverBg;
+            if (hoverColor) this.style.color = hoverColor;
+            if (hoverBg) this.style.backgroundColor = hoverBg;
+          });
+          
+          button.addEventListener('mouseleave', function() {
+            this.style.color = originalColor;
+            this.style.backgroundColor = originalBg;
+          });
+        });
+      }, 3000); // 3 seconds delay
+      
+    } catch (error) {
+      console.error('Error initializing hero slider:', error);
+    }
+  }
+});
+</script>
+
+{% schema %}
+{
+  "name": "Hero Slider",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_autoplay",
+      "label": "Enable Autplay",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "autoplay_speed",
+      "label": "Autoplay Speed",
+      "default": 7,
+      "min": 1,
+      "max": 10,
+      "step": 1,
+      "info": "Time in seconds"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "Hero Slide",
+      "type": "slide",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Video"
+        },
+        {
+          "type": "textarea",
+          "id": "video",
+          "label": "Video URL",
+          "info": "If Video URL is entered, no image settings below will render"
+        },
+        {
+          "type": "header",
+          "content": "Image"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_mobile",
+          "label": "Image (Mobile)"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_desktop",
+          "label": "Image (Desktop)"
+        },
+        {
+          "type": "checkbox",
+          "id": "gradient",
+          "label": "Add Background Gradient",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "image_legal",
+          "label": "Image Legal Line"
+        },
+        {
+          "type": "header",
+          "content": "Content Alignment Options"
+        },
+        {
+          "type": "select",
+          "id": "mobile_content_x_alignment",
+          "label": "Mobile Content Horizontal Alignment",
+          "options": [
+            {
+              "value": "items-start",
+              "label": "Left"
+            },
+            {
+              "value": "items-center",
+              "label": "Center"
+            },
+            {
+              "value": "items-end",
+              "label": "Right"
+            }
+          ],
+          "default": "items-center"
+        },
+        {
+          "type": "select",
+          "id": "mobile_content_y_alignment",
+          "label": "Mobile Content Vertical Alignment",
+          "options": [
+            {
+              "value": "justify-start",
+              "label": "Top"
+            },
+            {
+              "value": "justify-center",
+              "label": "Center"
+            },
+            {
+              "value": "justify-end",
+              "label": "Bottom"
+            }
+          ],
+          "default": "justify-center"
+        },
+        {
+          "type": "select",
+          "id": "mobile_text_alignment",
+          "label": "Mobile Content Text Alignment",
+          "options": [
+            {
+              "value": "text-left",
+              "label": "Left"
+            },
+            {
+              "value": "text-center",
+              "label": "Center"
+            },
+            {
+              "value": "text-right",
+              "label": "Right"
+            }
+          ],
+          "default": "text-right"
+        },
+        {
+          "type": "select",
+          "id": "desktop_content_x_alignment",
+          "label": "Desktop Content Horizontal Alignment",
+          "options": [
+            {
+              "value": "items-start",
+              "label": "Left"
+            },
+            {
+              "value": "items-center",
+              "label": "Center"
+            },
+            {
+              "value": "items-end",
+              "label": "Right"
+            }
+          ],
+          "default": "items-center"
+        },
+        {
+          "type": "select",
+          "id": "desktop_content_y_alignment",
+          "label": "Desktop Content Vertical Alignment",
+          "options": [
+            {
+              "value": "justify-start",
+              "label": "Top"
+            },
+            {
+              "value": "justify-center",
+              "label": "Center"
+            },
+            {
+              "value": "justify-end",
+              "label": "Bottom"
+            }
+          ],
+          "default": "justify-center"
+        },
+        {
+          "type": "select",
+          "id": "desktop_text_alignment",
+          "label": "Desktop Content Text Alignment",
+          "options": [
+            {
+              "value": "text-left",
+              "label": "Left"
+            },
+            {
+              "value": "text-center",
+              "label": "Center"
+            },
+            {
+              "value": "text-right",
+              "label": "Right"
+            }
+          ],
+          "default": "text-right"
+        },
+        {
+          "type": "header",
+          "content": "Content"
+        },
+        {
+          "type": "image_picker",
+          "id": "logo",
+          "label": "Logo"
+        },
+        {
+          "type": "image_picker",
+          "id": "logo_mobile",
+          "label": "Logo - Mobile"
+        },
+        {
+          "type": "number",
+          "id": "logo_width",
+          "label": "Logo Width (px)"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "color",
+          "id": "title_color",
+          "label": "Title Color",
+          "default": "#000000"
+        },
+        {
+          "type": "url",
+          "id": "cta_url",
+          "label": "CTA Target"
+        },
+        {
+          "type": "text",
+          "id": "cta_text",
+          "label": "CTA Text"
+        },
+        {
+          "type": "color",
+          "id": "cta_color",
+          "label": "CTA Color",
+          "info": "Keep blank if intending to use white button color"
+        },
+        {
+          "type": "color",
+          "id": "cta_color_background",
+          "label": "CTA Color Background",
+          "info": "Keep blank if intending to use transparent button background color"
+        },
+        {
+          "type": "color",
+          "id": "cta_color_hover",
+          "label": "CTA Color Hover",
+          "info": "Keep blank if intending to use white button color"
+        },
+        {
+          "type": "color",
+          "id": "cta_color_background_hover",
+          "label": "CTA Color Background Hover",
+          "info": "Keep blank if intending to use transparent button background color"
+        },
+        {
+          "type": "checkbox",
+          "id": "cta_off_mobile",
+          "label": "CTA Off on Mobile",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "cta_off_desktop",
+          "label": "CTA Off on Desktop",
+          "default": false
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Text Color",
+          "default": "#000000"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Slider"
+    }
+  ]
+}
+{% endschema %}

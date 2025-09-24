@@ -1,0 +1,94 @@
+<div class="template-search py-32 px-24 {% unless search.performed and search.results.size > 0 %} template-search--empty{% endunless %}">
+  <div class="template-search__layout text-center">
+    {%- if search.performed -%}
+      <h1 class="h2">{{ 'templates.search.title' | t }}</h1>
+    {%- else -%}
+      <h1 class="h2">{{ 'general.search.search' | t }}</h1>
+      
+    {%- endif -%}
+    <div class="template-search__search">
+      <form action="{{ routes.search_url }}" method="get" role="search" class="search">
+        <div class="field flex items-center justify-center my-16">
+          <input
+            class="search__input field__input bg-gray-light p-12 text-blue"
+            id="Search-In-Template"
+            type="search"
+            name="q"
+            value="{{ search.terms | escape }}"
+            {% if search.performed %}autofocus{% endif %}
+            placeholder="{{ 'general.search.search' | t }}"
+          >
+          <label class="field__label hidden" for="Search-In-Template" aria-hidden="true">{{ 'general.search.search' | t }}</label>
+          <input name="options[prefix]" type="hidden" value="last">
+          <button type="submit" class="search__button w-24 ml-8 focus:text-red desktop:hover:text-red" aria-label="{{ 'general.search.search' | t }}">
+            {% render 'icon-search' %}
+          </button>
+        </div>
+      </form>
+    </div>
+    {%- if search.performed -%}
+      {%- if search.results_count == 0 -%}
+      <p class="element-margin no_result_found" role="status">
+           NOTHING MATCHES YOUR SEARCH
+          {% comment %}
+          {{ 'templates.search.no_results' | t: terms: search.terms }}
+          {% endcomment %}
+      </p>
+      <p class="dont-give-up-no-result">But don't give up - check the spelling or try less specific search terms</p>
+        {%- else -%}
+        <p class="search-count">
+          {{ 'templates.search.results_with_count' | t: terms: search.terms, count: search.results_count }}
+        </p>
+        {%- endif -%}
+
+      <div class="cs-search-filters">
+		{% render 'cs-search-filter' %}
+		</div>
+    {%- endif -%}
+  </div>
+  {%- if search.performed and search.results.size > 0 -%}
+    {% paginate search.results by 16 %}
+      <div class="template-search__results ">
+        <ul class="template-search__results-grid grid grid-cols-2 desktop:grid-cols-4 gap-16 mt-32" role="list">
+          {%- for item in search.results -%}
+            <li class="grid__item{% unless item.object_type == 'product' %} grid__item--small{% endunless %}">
+              {%- case item.object_type -%}
+                {%- when 'product' -%}
+                  {% render 'product-card', product: item, section_id: section.id, quickadd:true %}
+                
+                  
+                
+                {%- when 'article' -%}
+                  <a href="{{ item.url }}" class="search-card">
+                    <div class="search-card__inner">
+                      <div class="search-card__img">
+                        {% render 'lazy-image', image: item.image %}
+                      </div>
+                      <div class="search-card__content"><p class="search-card__heading text-16 font-700">{{ item.title | truncate: 50 | escape }}</p></div>
+                    </div>
+                  </a>
+                {%- when 'page' -%}
+                  <a href="{{ item.url }}" class="search-card">
+                    <div class="search-card__inner">
+                      <div class="search-card__content"><p class="search-card__heading text-16 font-700">{{ item.title | truncate: 50 | escape }}</p></div>
+                    </div>
+                  </a>
+                
+              {%- endcase -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+        {%- if paginate.pages > 1 -%}
+          {% render 'pagination', paginate: paginate, class: 'pagination-wrapper-small' %}
+        {%- endif -%}
+      </div>
+    {% endpaginate %}
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Search Results",
+  "tag": "section"
+}
+{% endschema %}

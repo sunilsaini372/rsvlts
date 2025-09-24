@@ -1,0 +1,108 @@
+<section class="cta-container px-16 py-32">
+  {% if section.settings.title != blank %}
+    <h1 class="cta-title text-36 text-center" style="color: {{ section.settings.title_color }};">
+      {{ section.settings.title }}
+    </h1>
+  {% endif %}
+  {% if section.settings.subtitle != blank %}
+    <h2 class="cta-subtitle text-18 font-tradeGothicNext font-700 normal-case text-center" style="color: {{ section.settings.subtitle_color }};">
+      {{ section.settings.subtitle }}
+    </h2>
+  {% endif %}
+
+  <div class="cta-grid grid landscape:grid-cols-2 gap-16{% if section.settings.title != blank %} mt-24{% endif %}">
+    {% for article in blogs[section.settings.blog].articles limit:2 %}
+      {% assign tag = '' %}
+      {% for tag in article.tags %}
+        {% assign tag = tag %}
+        {% break %}
+      {% endfor %}
+      {% render 'cta-item',
+         cta_type: "field-notes",
+         cta_image: article.image,
+         cta_tag: tag,
+         cta_text: article.title,
+         cta_text_type: section.settings.cta_text_type,
+         cta_link: article.url,
+         cta_link_text: section.settings.cta_link_text,
+         cta_link_type: section.settings.cta_link_type
+      %}
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+  {
+    "name": "Field Notes CTA",
+    "settings": [
+      {
+        "type": "text",
+        "id": "title",
+        "label": "Title"
+      },
+      {
+        "type": "color",
+        "id": "title_color",
+        "label": "Title Color",
+        "default": "#1C2E36"
+      },
+      {
+        "type": "text",
+        "id": "subtitle",
+        "label": "Subtitle"
+      },
+      {
+        "type": "color",
+        "id": "subtitle_color",
+        "label": "Subtitle Color",
+        "default": "#161515"
+      },
+      {
+        "type": "blog",
+        "id": "blog",
+        "label": "Blog"
+      },
+      {
+        "type": "text",
+        "id": "cta_link_text",
+        "label": "CTA Link Text",
+        "default": "Read More"
+      },
+      {
+        "type": "select",
+        "id": "cta_text_type",
+        "label": "CTA Text Type",
+        "options": [
+          {
+            "value": "title",
+            "label": "Title"
+          },
+          {
+            "value": "text",
+            "label": "Text"
+          }
+        ]
+      },
+      {
+        "type": "select",
+        "id": "cta_link_type",
+        "label": "CTA Link Type",
+        "options": [
+          {
+            "value": "button",
+            "label": "Button"
+          },
+          {
+            "value": "text",
+            "label": "Text"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Field Notes CTA"
+      }
+    ]
+  }
+{% endschema %}

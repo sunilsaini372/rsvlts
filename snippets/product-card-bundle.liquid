@@ -1,0 +1,134 @@
+{%- liquid
+  if product.title contains '—'
+    assign title = product.title | split: '—' | first
+    assign subtitle = product.title | split: '—' | last
+  elsif product.title contains '–'
+    assign title = product.title | split: '–' | first
+    assign subtitle = product.title | split: '–' | last
+  else
+    assign title = product.title | split: '-' | first
+    assign subtitle = product.title | split: '-' | last
+  endif
+
+  assign title = title | truncate: 25
+-%}
+
+<product-card
+  class="product-card relative block bundle-product-card product-card__bundle"
+>
+  <div
+    class="product-card__image collection-button active relative block"
+  >
+    <div class="relative card-image">
+      <div
+        class="product-card__image-featured"
+        data-alt-image="{{ product.metafields.seed.product_alt_image }}"
+        js-product-info=""
+        onclick="imageClickAddBundle()"
+      >
+        <div class="carousel js-flickity" data-flickity='{ "pageDots": true, "prevNextButtons": false }'>
+          {% for image in product.images %}
+            {% render 'lazy-image', image: image, carousel: true %}
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="product-card__info-wrapper">
+    <div class="product-card__info text-16 mt-8">
+      <div class="product-card__info_title-wrapper">
+        <p class="product-card__title font-700 desktop:text-16 pb-4 desktop:pb-5">
+          <span class="block">{{ title }}</span>
+          <span class="block text-14">{{ subtitle }}</span>
+        </p>
+        <p class="product-card__vendor desktop:text-14 text-14 pb-4 desktop:pb-8">
+          <span class="block">{{ product.vendor }}</span>
+        </p>
+      </div>
+      <div class="product-card__price flex float-left desktop:text-16 text-16">
+        <div class="price__regular ">
+        <dd class="price__last">
+          <span class="price-item price-item--regular text-black">
+          {{ product.selected_or_first_available_variant.price | money_without_trailing_zeros }}
+          </span>
+        </dd>
+      </div>
+      </div>
+    </div>
+
+    <ajax-cart-product-form>
+      {%- form 'product',
+        product,
+        id: product_form_id,
+        class: 'form bundle-form',
+        novalidate: 'novalidate',
+        data-type: dataType,
+        data-cart-submit: cartSubmit
+      -%}
+       <div class="actions bundle-card-footer" columns="2">
+  {%- comment -%} Variant select {%- endcomment -%}
+  {% assign variants_available = false %}
+  {% assign all_variants_sold_out = true %}
+
+  {%- for variant in product.variants -%}
+    {% if variant.available %}
+      {% assign all_variants_sold_out = false %}
+    {% endif %}
+    {% if product.variants.size > 1 %}
+      {% assign variants_available = true %}
+    {% endif %}
+  {% endfor %}
+
+  <div class="variant-wrapper {% if variants_available != true %}variants-not-available{% endif %}">
+    {% for option in product.options_with_values %}
+      {% assign option_index = forloop.index0 %}
+      <div class="select">
+        <label for="Option{{ option_index }}-{{ product.id }}">{{ option.name }}</label>
+        <select
+          id="Option{{ option_index }}-{{ product.id }}"
+          name="options[{{ option.name }}]"
+          class="productSelect"
+        >
+          {% for value in option.values %}
+            {% assign sold_out = true %}
+            {% assign variant_id = nil %}
+
+            {% for variant in product.variants %}
+              {% assign variant_value = variant.options[option_index] %}
+              {% if variant_value == value %}
+                {% assign variant_id = variant.id %}
+                {% if variant.available %}
+                  {% assign sold_out = false %}
+                  {% break %}
+                {% endif %}
+              {% endif %}
+            {% endfor %}
+
+            <option value="{{ value }}" {% if sold_out %}disabled{% endif %}>{{ value }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    {% endfor %}
+  </div>
+
+  {%- comment -%} Form button {%- endcomment -%}
+  <div class="button-wrapper" {% if product.variants.size == 1 %}span="row"{% endif %}>
+    <button
+      class="is-primary"
+      type="button"
+      onclick="addProductInSlot()"
+      {% if all_variants_sold_out %}disabled{% endif %}
+    >
+      <span class="cartPriceAdd">
+        <div class="clipper">{% if all_variants_sold_out %}SOLD OUT{% else %}ADD{% endif %}</div>
+      </span>
+      <span class="cartLoader">Adding to Cart</span>
+    </button>
+  </div>
+</div>
+
+      {%- endform -%}
+    </ajax-cart-product-form>
+    <!-- .product-card__info -->
+  </div>
+</product-card>

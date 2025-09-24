@@ -1,0 +1,384 @@
+<span style="display: none;" id="customerPoints" data-lion-points></span>
+{% if customer %}
+  <p
+    id="total_Point_Check"
+    style="
+      display: flex
+      ;
+          gap: 10px;
+          color: #CB464D;
+          font-size: 16px;
+          align-items: center;
+          line-height: normal;
+          margin-top: 10px;
+    "
+  ></p>
+{% endif %}
+{% if customer %}
+  <button
+    prdUrl="{% if product.tags contains 'One_cart' %}{{ product.id }}{% endif %}"
+    {% if template == 'product.notify-new'
+      or template == 'product.notify-new-2'
+      or product.tags contains 'notify new 3'
+    %}
+      style="{% if current_variant.available  %} display: block; {% else %} display: none {% endif %}"
+    {% endif %}
+    id="AddToCart"
+    class="product_atc relative btn btn--black w-full mt-28 mb-12 opacity-50 cursor-not-allowed"
+    type="submit"
+    {% if current_variant.available == false
+      or product.tags contains 'matching-set-bundle'
+      or atc_checkbox == true
+      or presale == false
+      and current_variant.inventory_quantity < 1
+      and current_variant.available == true
+    %}
+      disabled
+    {% endif %}
+    {% unless customer %}
+      disabled
+    {% endunless %}
+    disabled
+    js-add-to-cart
+    data-reward-id="{{product.metafields.product.loyaltylion_reward_id}}"
+    data-product-id="{{ product.id }}"
+    data-customer-id="{{ customer.id }}"
+  >
+    {% if current_variant.available %}
+      {% if product.tags contains 'matching-set-bundle' %}
+        Select Outfit Sizes
+      {% else %}
+        {% if current_variant.inventory_quantity > 0 %}
+          UNLOCK WITH {{ product.metafields.product.loyaltylion_points }} POINTS
+        {% else %}
+          {% if current_variant.inventory_policy == 'continue' or presale %}
+            Pre-Order
+          {% else %}
+            Sold Out
+          {% endif %}
+        {% endif %}
+      {% endif %}
+    {% else %}
+      Sold Out
+    {% endif %}
+  </button>
+  <a href="#" id="EarnMoreBtn" class="btn earn-more-btn" style="display: none;">EARN MORE POINTS</a>
+{% else %}
+  <a
+    href="/account/register"
+    style="
+      width: 100%;
+      background: black;
+      display: block;
+      text-align: center;
+      border-color: black;
+    "
+    id="EarnMoreBtn"
+    class="btn earn-more-btn"
+    >BECOME A MEMBER TO UNLOCK</a
+  >
+{% endif %}
+<style>
+      .shopify-payment-button{
+        display:none!important;
+      }
+      button#AddToCart {
+        height: 50px;
+    }
+    a#EarnMoreBtn {
+      justify-content: center;
+      background: #DC3848;
+      color: #F7FCFF;
+      border-color: #DC3848;
+  }
+</style>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const totalPointCheck = document.getElementById('total_Point_Check');
+    const addToCartBtn = document.getElementById('AddToCart');
+    const earnMoreBtn = document.getElementById('EarnMoreBtn');
+    const claimPoints = parseInt("{{ product.metafields.product.loyaltylion_points }}") || 0;
+
+    let currentProductId = {{ product.id }}; // Storefront product ID for reward
+ let previousCartSnapshot = null;
+    function disableATCButton(text) {
+      if (addToCartBtn) {
+        addToCartBtn.textContent = text;
+        addToCartBtn.classList.add('opacity-50', 'cursor-not-allowed');
+        addToCartBtn.disabled = true;
+      }
+    }
+
+    function enableATCButton(text) {
+      if (addToCartBtn) {
+        addToCartBtn.disabled = false;
+        addToCartBtn.textContent = " UNLOCK WITH {{ product.metafields.product.loyaltylion_points}} POINTS";
+        addToCartBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+      }
+    }
+
+function checkCartAndPoints(customerPoints) {
+  fetch('/cart.js')
+    .then(res => res.json())
+    .then(cart => {
+      const selectedVariantId = document.querySelector('input[name^="swatch-size"]:checked')?.value;
+      const isRewardInCart = cart.items.some(item => item.product_id === currentProductId);
+      previousCartSnapshot = JSON.stringify(cart.items.map(item => item.key + ':' + item.quantity));
+      
+      const subtotalCents = cart.items_subtotal_price || 0;
+      const subtotalDollars = subtotalCents / 100;
+
+      if (isRewardInCart) {
+        totalPointCheck.style.display = 'none';
+        earnMoreBtn.style.display = 'none';
+        disableATCButton("REWARD IN CART");
+      } else if (subtotalDollars < 20) {
+        totalPointCheck.innerHTML = `
+          <img src="https://cdn.shopify.com/s/files/1/0580/9487/8929/files/error.png?v=1753997838">
+          Add items worth $20 or more to unlock this reward
+        `;
+        totalPointCheck.style.display = 'flex';
+        totalPointCheck.style.color = '#CB464D';
+        earnMoreBtn.style.display = 'none';
+        disableATCButton("Cart Too Low");
+      } else if (customerPoints < claimPoints) {
+        const remaining = claimPoints - customerPoints;
+        totalPointCheck.innerHTML = `
+          <img src="https://cdn.shopify.com/s/files/1/0580/9487/8929/files/error.png?v=1753997838">
+          You need ${remaining.toLocaleString()} more points
+        `;
+        totalPointCheck.style.display = 'flex';
+        totalPointCheck.style.color = '#CB464D';
+        earnMoreBtn.style.display = 'flex';
+        disableATCButton("Not Enough Points");
+      } else {
+        totalPointCheck.style.display = 'none';
+        earnMoreBtn.style.display = 'none';
+        enableATCButton();
+      }
+    })
+    .catch(err => {
+      console.error("❌ Error checking cart:", err);
+    });
+}
+
+    function waitForPoints(retries = 20) {
+      const customerPointsEl = document.getElementById('customerPoints');
+      if (!customerPointsEl) {
+        console.warn("❌ #customerPoints element not found.");
+        return;
+      }
+
+      const lionPointsRaw = customerPointsEl.getAttribute('data-lion-points') || customerPointsEl.innerText;
+
+      if (!lionPointsRaw || lionPointsRaw.trim() === "") {
+        if (retries <= 0) {
+          console.warn("❌ Gave up waiting for customer points.");
+          return;
+        }
+        console.log("⏳ Waiting for customer points...");
+        setTimeout(() => waitForPoints(retries - 1), 300);
+        return;
+      }
+
+      const customerPoints = parseInt(lionPointsRaw.replace(/,/g, '')) || 0;
+      console.log("✅ Customer Points:", customerPoints);
+      console.log("📌 Required Points:", claimPoints);
+
+      checkCartAndPoints(customerPoints);
+    }
+function watchCartChanges() {
+  setInterval(() => {
+    fetch('/cart.js')
+      .then(res => res.json())
+      .then(cart => {
+        const snapshot = JSON.stringify(cart.items.map(item => item.key + ':' + item.quantity));
+
+        if (snapshot !== previousCartSnapshot) {
+          console.log("🔁 Cart changed, rechecking reward logic...");
+          previousCartSnapshot = snapshot;
+          checkCartAndPoints(); // your custom logic
+
+ 
+        }
+
+        // 🧠 Calculate subtotal excluding reward items
+        const normalItems = cart.items.filter(item => {
+          return !(item.properties && item.properties.claimpoints === 'true');
+        });
+
+        const subtotal = normalItems.reduce((total, item) => {
+          return total + item.line_price;
+        }, 0) / 100;
+
+        console.log("🧾 Clean Subtotal (Excluding Reward Items):", subtotal);
+
+        // 🚫 If subtotal is too low, remove reward items
+        if (subtotal <= 20) {
+          const rewardItems = cart.items.filter(item => {
+            return item.properties && item.properties.claimpoints === 'true';
+          });
+
+          rewardItems.forEach(item => {
+            fetch('/cart/change.js', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                id: item.key,
+                quantity: 0
+              })
+            })
+            .then(() => console.log(`❌ Removed reward item: ${item.title}`))
+            .catch(console.error);
+          });
+        }
+      })
+      .catch(console.error);
+  }, 2000);
+}
+
+    waitForPoints();
+watchCartChanges()
+
+    // Listen for variant (swatch) changes
+    const variantInputs = document.querySelectorAll('[js-product-option-selector]');
+ variantInputs.forEach(input => {
+  input.addEventListener('change', () => {
+    const selectedLabel = input.closest('.product-swatch__group')?.querySelector('label');
+
+    if (selectedLabel && selectedLabel.classList.contains('swatch__soldout')) {
+      disableATCButton("Sold Out");
+      totalPointCheck.style.display = 'none';
+      earnMoreBtn.style.display = 'none';
+      return;
+    }
+
+    // Recheck points after variant switch
+    waitForPoints();
+  });
+});
+
+  });
+</script>
+
+<script>
+  const atcButton = document.getElementById('AddToCart');
+
+  if (atcButton) {
+    atcButton.addEventListener('click', async function (e) {
+      e.preventDefault();
+
+      const originalHtml = atcButton.innerHTML;
+      atcButton.innerHTML = `<loading-spinner style="display:block;--size: 2rem; --bg-opacity: 100%;"></loading-spinner>`;
+      atcButton.disabled = true;
+
+      const variantID = document.getElementById('product-selected-id');
+      const selectedId = variantID ? variantID.value : null;
+
+      await redeemLoyaltyLionReward({
+        rewardId: parseInt(atcButton.dataset.rewardId),
+        productId: atcButton.dataset.productId,
+        variantId: selectedId,
+        customerMerchantId: atcButton.dataset.customerId,
+      });
+
+      atcButton.innerHTML = originalHtml;
+      atcButton.disabled = false;
+    });
+  }
+  async function getCartToken() {
+    try {
+      const res = await fetch('/cart.js');
+      const cart = await res.json();
+      return cart.token; // Use this as cartId
+    } catch (err) {
+      console.error('❌ Failed to get cart token:', err);
+      return '';
+    }
+  }
+  async function redeemLoyaltyLionReward({ rewardId, productId, variantId, customerMerchantId }) {
+    const cartId = await getCartToken();
+
+    const url = 'https://sdk.loyaltylion.net/customers/shopify_function_rewards/redeem';
+
+    const headers = {
+      accept: '*/*',
+      'content-type': 'application/json',
+      'x-auth-packet': window.loyaltylion.api.authPacket,
+      'x-sdk-version': '2023-11',
+      'x-site-token': window.loyaltylion.token,
+    };
+
+    const payload = {
+      rewardId: rewardId,
+      product: {
+        productId: productId,
+        variantId: variantId,
+      },
+      contextParams: {
+        action: 'free_product',
+        customerMerchantId: customerMerchantId,
+        productId: productId,
+        variantId: variantId,
+        cartId: cartId,
+      },
+      cartId: cartId,
+    };
+
+    try {
+      const response = await fetch(url, {
+        method: 'POST',
+        headers: headers,
+        body: JSON.stringify(payload),
+        mode: 'cors',
+        credentials: 'omit',
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        console.error('❌ Failed to redeem reward:', data);
+        alert('Failed to redeem reward.');
+        return;
+      }
+
+      const redeemedVariantId = data.claimedReward.redeemable.product.variant_id;
+      const contextCode = data.claimedReward.redeemable.shopify_cart_line_item_context;
+
+      // 🛒 Add to Shopify cart
+      const cartAddResponse = await fetch('/cart/add.js', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          items: [
+            {
+              id: redeemedVariantId,
+              quantity: 1,
+              properties: {
+                __lion_sfp_id: contextCode,
+                points: '{{ product.metafields.product.loyaltylion_points }}',
+                claimpoints: "true"
+              },
+            },
+          ],
+        }),
+      });
+
+      const cartData = await cartAddResponse.json();
+
+      if (cartAddResponse.ok) {
+        console.log('Cart updated:', cartData);
+        window.location.href = '/cart';
+      } else {
+        console.error('❌ Failed to add to cart:', cartData);
+        alert('Reward claimed, but failed to add to cart.');
+      }
+    } catch (error) {
+      console.error('⚠️ Error during reward redemption:', error);
+      alert('An error occurred while redeeming your reward.');
+    }
+  }
+</script>

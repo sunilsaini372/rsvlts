@@ -1,0 +1,128 @@
+<section class="shop-collection py-32 px-8">
+  {% if section.settings.title != blank %}
+    <h2 class="shop-collection__title text-36 text-center mb-24 leading-none" style="color: {{ section.settings.title_color }};">
+      {{ section.settings.title }}
+    </h2>
+  {% endif %}
+  {% if section.settings.subtitle != blank %}
+    <h2 class="shop-collection__subtitle text-18 font-tradeGothicNext font-700 normal-case text-center" style="color: {{ section.settings.subtitle_color }};">
+      {{ section.settings.subtitle }}
+    </h2>
+  {% endif %}
+  
+  {%- capture carousel_options -%}
+    {
+      "cellAlign": "left",
+      "wrapAround": true,
+      "selectedAttraction": 0.2,
+      "friction": 0.8
+    }
+  {%- endcapture -%}
+  
+  <s-carousel data-options='{{carousel_options}}' data-init="belowTablet">
+    <div class="shop-collection__list block landscape:flex landscape:flex-wrap" js-carousel>
+      {% for block in section.blocks %}
+        {% if block.settings.collection != blank %}
+          {% assign collection = collections[block.settings.collection] %}
+          <div class="shop-collection__item w-[70%] p-8 {% if forloop.length == 2 %}landscape:w-1/2{% else %}landscape:w-1/3{% endif %}" js-carousel-slide>
+            <a class="shop-collection__item-link block group focus:text-blue-light desktop:hover:text-blue-light" href="{{ collection.url }}">
+              <div class="shop-collection__item-img h-[calc((100vw-32px)*0.7-16px)] {% if forloop.length == 2 %}landscape:h-[calc((100vw-32px)/2-16px)]{% else %}landscape:h-[calc((100vw-32px)/3-16px)]{% endif %} group-focus:opacity-80 desktop:group-hover:opacity-80">
+                {% assign image = '' %}
+                {% if block.settings.image != blank %}
+                  {% assign image = block.settings.image %}
+                {% elsif collection.image != blank %}
+                  {% assign image = collection.image %}
+                {% endif %}
+                {% if image != blank %}
+                  
+                  <div {% render 'lazy-background-image', image: image, alt: collection.title, img_classes: 'w-full h-full bg-center bg-cover' %}></div>
+                {% endif %}
+              </div>
+              <p class="shop-collection__item-title font-700 mt-12 text-16">
+                {% if block.settings.collection_title != blank %}
+                  {{ block.settings.collection_title }}
+                {% else %}
+                  {{ collection.title }}
+                {% endif %}
+              </p>
+              <p class="shop-collection__item-btn flex items-center text-16 mt-4 leading-[16px]">
+                {{ block.settings.collection_cta_text }}
+                <span class="shop-collection__item-btn--icon-container block w-20 pt-[4px]">
+                  <span class="shop-collection__item-btn--icon block rotate-90">
+                    {% render 'icon-chevron' %}
+                  </span>
+                </span>
+              </p>
+            </a>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </s-carousel>
+</section>
+
+{% schema %}
+  {
+    "name": "Shop Collection",
+    "settings": [
+      {
+        "type": "text",
+        "id": "title",
+        "label": "Title"
+      },
+      {
+        "type": "color",
+        "id": "title_color",
+        "label": "Title Color",
+        "default": "#1C2E36"
+      },
+      {
+        "type": "text",
+        "id": "subtitle",
+        "label": "Subtitle"
+      },
+      {
+        "type": "color",
+        "id": "subtitle_color",
+        "label": "Subtitle Color",
+        "default": "#161515"
+      }  
+    ],
+    "blocks": [
+      {
+        "name": "Collection",
+        "type": "collection",
+        "settings": [
+          {
+            "type": "collection",
+            "id": "collection",
+            "label": "Collection"
+          },
+          {
+            "type": "image_picker",
+            "id": "image",
+            "label": "Collection Image",
+            "info": "If no image selected, collection image will display by default"
+          },
+          {
+            "type": "text",
+            "id": "collection_title",
+            "label": "Collection Title",
+            "info": "If no title is entered, the default collection title will be displayed"
+          },
+          {
+            "type": "text",
+            "id": "collection_cta_text",
+            "label": "Collection CTA Text",
+            "default": "Shop Now"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Shop Collection"
+      }
+    ]
+  }
+{% endschema %}

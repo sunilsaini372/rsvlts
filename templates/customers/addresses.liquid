@@ -1,0 +1,81 @@
+<customer-account>
+  <customer-addresses js-customer-addresses>
+    <div class="account account--addresses w-full px-16 py-20 text-black tabletl:py-28 tabletl:flex max-w-screen-widescreen mx-auto">
+      <div class="account-menu__wrapper tabletl:w-[200px]">
+        {% render 'account-menu' %}
+      </div>
+      <div class="account__sections-wrapper tabletl:flex-1 tabletl:ml-32">
+        {% render 'account-newaddress' %}
+        {% render 'account-addresses' %}
+      </div>
+
+      <s-modal id="editAddressModal" class="min-w-[375px] p-16" open="[js-open-edit-address]" close="[js-close-edit-address]" js-edit-address-modal>
+        {% for address in customer.addresses %}
+          {% form 'customer_address', address, class: 'hidden', js-address-edit-form: '' %}
+            <div class="grid grid-cols-2 gap-12">
+              <div class="relative mb-12">
+                <label for="AddressFirstName_{{ form.id }}" class="form__label">FIRST NAME</label>
+                <input type="text" id="AddressFirstName_{{ form.id }}" class="form__element mt-4" name="address[first_name]" value="{{ form.first_name }}" autocomplete="given-name">
+              </div>
+              <div class="relative mb-12">
+                <label for="AddressLastName_{{ form.id }}" class="form__label">LAST NAME</label>
+                <input type="text" id="AddressLastName_{{ form.id }}" class="form__element mt-4" name="address[last_name]" value="{{ form.last_name }}" autocomplete="family-name">
+              </div>
+            </div>
+            <div class="relative mb-12">
+              <label for="AddressCompany_{{ form.id }}" class="form__label">COMPANY</label>
+              <input type="text" id="AddressCompany_{{ form.id }}" class="form__element mt-4" name="address[company]" value="{{ form.company }}" autocomplete="organization">
+            </div>
+            <div class="relative mb-12">
+              <label for="AddressAddress1_{{ form.id }}" class="form__label">ADDRESS 1</label>
+              <input type="text" id="AddressAddress1_{{ form.id }}" class="form__element mt-4" name="address[address1]" value="{{ form.address1 }}" autocomplete="address-line1">
+            </div>
+            <div class="relative mb-12">
+              <label for="AddressAddress2_{{ form.id }}" class="form__label">ADDRESS 2</label>
+              <input type="text" id="AddressAddress2_{{ form.id }}" class="form__element mt-4" name="address[address2]" value="{{ form.address2 }}" autocomplete="address-line2">
+            </div>
+            <div class="grid grid-cols-2 gap-12">
+              <div class="relative mb-12">
+                <label for="AddressCountry_{{ form.id }}" class="form__label">COUNTRY</label>
+                <select id="AddressCountry_{{ form.id }}" class="form__element form__select mt-4" name="address[country]" data-default="{{ form.country }}" autocomplete="country" data-form-id="{{ form.id }}" js-country-select>{{ all_country_option_tags }}</select>
+              </div>
+              <div id="AddressProvinceContainer_{{ form.id }}" class="relative mb-12">
+                <label for="AddressProvince_{{ form.id }}" class="form__label">STATE/PROVINCE</label>
+                <select id="AddressProvince_{{ form.id }}" class="form__element form__select mt-4" name="address[province]" data-default="{{ form.province }}" autocomplete="address-level1"></select>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-12">
+              <div class="relative mb-12">     
+                <label for="AddressCity_{{ form.id }}" class="form__label">CITY</label>     
+                <input type="text" id="AddressCity_{{ form.id }}" class="form__element mt-4" name="address[city]" value="{{ form.city }}" autocomplete="address-level2">
+              </div>
+              <div class="relative mb-12">
+                <label for="AddressZip_{{ form.id }}" class="form__label">ZIP</label>
+                <input type="text" id="AddressZip_{{ form.id }}" class="form__element mt-4" name="address[zip]" value="{{ form.zip }}" autocapitalize="characters" autocomplete="postal-code">
+              </div>
+            </div>
+            <div class="relative mb-12">
+              <label for="AddressPhone_{{ form.id }}" class="form__label">PHONE</label>
+              <input type="tel" id="AddressPhone_{{form.id}}" class="form__element mt-4" name="address[phone]" value="{{ form.phone }}" autocomplete="tel">
+            </div>
+            <div class="relative flex items-center justify-start">
+              {{ form.set_as_default_checkbox }}
+              <label for="address_default_address_{{form.id}}" class="ml-12">SET AS DEFAULT ADDRESS</label>
+            </div>
+            <div>
+              <button class="btn btn--black my-12">SAVE</button>
+            </div>
+          {% endform %}
+        {% endfor %}
+        <button js-close-edit-address class="underline desktop:hover:no-underline focus:no-underline">CANCEL</button>
+      </s-modal>
+    </div>
+  </customer-addresses>
+</customer-account>
+
+
+<script>
+  window.onload = () => {
+    typeof CustomerAddresses !== 'undefined' && new CustomerAddresses();
+  }
+</script>

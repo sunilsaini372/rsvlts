@@ -1,0 +1,249 @@
+<section class="performance-style py-32">
+  <div class="performace-style__top mask flex items-center justify-center px-16 py-72 desktop:py-[100px] bg-cover bg-center bg-no-repeat" style="{% if section.settings.background_image != blank %}background-image: url({{ section.settings.background_image | img_url }});{% endif %} {% if section.settings.background_color != blank %} background-color: {{ section.settings.background_color }};{% endif %}">
+    <div class="performance-style__top-content">
+      {% if section.settings.title != blank %}
+        <h2 class="performance-style__top-title text-white text-center mb-16 text-48 desktop:text-36 leading-none" style="color: {{ section.settings.title_color }};">
+          {{ section.settings.title }}
+        </h2>
+      {% endif %}
+      {% if section.settings.text != blank %}
+        <div class="performance-style__top-text max-w-[750px] mx-auto text-white leading-[1.63] text-16 text-center" style="color: {{ section.settings.text_color }};">
+          {{ section.settings.text }}
+        </div>
+      {% endif %}
+  
+      <div class="performance-style__top-items flex flex-wrap items-start justify-center max-w-[767px] mx-auto">
+        {% for block in section.blocks %}
+          {% if block.type == 'style' %}
+            <div class="performance-style__top-item w-1/3 desktop:w-[20%] mt-48">
+              {% if block.settings.icon != blank %}
+                <div class="performance-style__top-item--icon-container">
+                  <div class="performance-style__top-item--icon mx-auto" style="--var_dtWidth:{{block.settings.icon_width}}px; --var_mWidth:{{block.settings.icon_width_mobile}}px;">
+                    {% render 'lazy-image', image: block.settings.icon, alt: block.settings.text %}
+                  </div>
+                </div>
+              {% endif %}
+              {% if block.settings.text != blank %}
+                <p class="performance-style__top-item--text !text-12 desktop:!text-18 text-white uppercase text-center mt-28" style="color: {{ block.settings.text_color }};">
+                  {{ block.settings.text }}
+                </p>
+              {% endif %}
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  {% assign sub_block = 0 %}
+  {% for block in section.blocks %}
+    {% if block.type == 'sub_block' %}
+      {% assign sub_block = sub_block | plus: 1 %}
+    {% endif %}
+  {% endfor %}
+  <div class="performance-style__bottom mask mask--secondary text-center grid desktop:grid-cols-2 {% if sub_block == 2 %}block{% else %}hidden{% endif %}">
+    {% for block in section.blocks %}
+      {% if block.type == 'sub_block' %}
+        <div class="performance-style__bottom-item mask--secondary-child flex items-center px-16 bg-cover bg-center bg-no-repeat min-h-[calc(100vw*0.8)] desktop:min-h-[420px]" style="{% if block.settings.background_image != blank %}background-image: url({{ block.settings.background_image | img_url: '1000x' }});{% endif %}{% if block.settings.background_color != blank %} background-color: {{ block.settings.background_color }};{% endif %}">
+          <div class="performance-style__bottom-content flex flex-col justify-center items-center max-w-[320px] mx-auto">
+            {% if block.settings.title != blank %}
+              <h2 class="performance-style__bottom-item--title leading-none" style="color: {{ block.settings.title_color }};">
+                {{ block.settings.title }}
+              </h2>
+            {% endif %}
+            {% if block.settings.logo != blank %}
+              <div class="performance-style__bottom-item--logo mb-8" style="width: {{ block.settings.logo_width }}px;">
+                {% render 'lazy-image', image: block.settings.logo %}
+              </div>
+            {% endif %}
+            {% if block.settings.enable_stars %}
+              <div class="performance-style__bottom-item--stars mb-12">
+                {% render 'stars', stars: block.settings.stars %}
+              </div>
+            {% endif %}
+            {% if block.settings.text != blank %}
+              <div class="performance-style__bottom-item--text text-white leading-[1.71]" style="color: {{ block.settings.text_color }};">
+                {{ block.settings.text }}
+              </div>
+            {% endif %}
+            {% if block.settings.url != blank %}
+              <a class="performance-style__bottom-item--link text-white mt-48 transition focus:text-blue-light desktop:hover:text-blue-light" href="{{ block.settings.url }}">
+                {% if block.settings.url_text != blank %}
+                  <p class="performance-style__bottom-item--text" style="color: {{ block.settings.url_text_color }};">
+                    {{ block.settings.url_text }}
+                  </p>
+                {% endif %}
+                <div class="performance-style__bottom-item--icon w-[54px]">
+                  {% render 'icon-arrow' %}
+                </div>
+              </a>
+            {% endif %}
+          </div>
+        </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+  {
+    "name": "Performance Style",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "background_image",
+        "label": "Background Image"
+      },
+      {
+        "type": "color",
+        "id": "background_color",
+        "label": "Background Color"
+      },
+      {
+        "type": "text",
+        "id": "title",
+        "label": "Title"
+      },
+      {
+        "type": "color",
+        "id": "title_color",
+        "label": "Title Color",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "richtext",
+        "id": "text",
+        "label": "Text"
+      },
+      {
+        "type": "color",
+        "id": "text_color",
+        "label": "Text Color",
+        "default": "#FFFFFF"
+      }
+    ],
+    "blocks": [
+      {
+        "name": "Style",
+        "type": "style",
+        "settings": [
+          {
+            "type": "image_picker",
+            "id": "icon",
+            "label": "Icon"
+          },
+          {
+            "type": "text",
+            "id": "icon_width",
+            "label": "Icon Width",
+            "info": "Value in px",
+            "default": "56"
+          },
+          {
+            "type": "text",
+            "id": "icon_width_mobile",
+            "label": "Icon Width Mobile",
+            "info": "Value in px",
+            "default": "56"
+          },
+          {
+            "type": "text",
+            "id": "text",
+            "label": "Text"
+          },
+          {
+            "type": "color",
+            "id": "text_color",
+            "label": "Text Color",
+            "default": "#FFFFFF"
+          }
+        ]
+      },
+      {
+        "name": "Sub-Block",
+        "type": "sub_block",
+        "settings": [
+          {
+            "type": "image_picker",
+            "id": "background_image",
+            "label": "background Image"
+          },
+          {
+            "type": "color",
+            "id": "background_color",
+            "label": "Background Color"
+          },
+          {
+            "type": "text",
+            "id": "title",
+            "label": "Title"
+          },
+          {
+            "type": "color",
+            "id": "title_color",
+            "label": "Title Color",
+            "default": "#FFFFFF"
+          },
+          {
+            "type": "richtext",
+            "id": "text",
+            "label": "Text"
+          },
+          {
+            "type": "color",
+            "id": "text_color",
+            "label": "Text Color",
+            "default": "#FFFFFF"
+          },
+          {
+            "type": "image_picker",
+            "id": "logo",
+            "label": "Logo"
+          },
+          {
+            "type": "text",
+            "id": "logo_width",
+            "label": "Logo Width",
+            "info": "Value in px",
+            "default": "56"
+          },
+          {
+            "type": "checkbox",
+            "id": "enable_stars",
+            "label": "Enable Stars"
+          },
+          {
+            "type": "range",
+            "id": "stars",
+            "label": "Stars",
+            "min": 0,
+            "max": 5,
+            "step": 0.5,
+            "default": 5
+          },
+          {
+            "type": "url",
+            "id": "url",
+            "label": "Link"
+          },
+          {
+            "type": "text",
+            "id": "url_text",
+            "label": "Link Text"
+          },
+          {
+            "type": "color",
+            "id": "url_text_color",
+            "label": "Link Text Color",
+            "default": "#FFFFFF"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Performance Style"
+      }
+    ]
+  }
+{% endschema %}

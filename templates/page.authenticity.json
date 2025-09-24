@@ -1,0 +1,228 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "authenticity-page",
+      "settings": {
+        "hero_banner_bg": "shopify://shop_images/hero_3x_copy.png",
+        "hero_banner_bg_desktop": "shopify://shop_images/hero_3x_5a8c9718-db91-411e-a38f-eeb945d381d3.png",
+        "hero_banner_logo": "shopify://shop_images/1201767141953946.0W4SrT4o3H54JIJqqIGZ_height640.png",
+        "main_content_title": "CERTIFIED, AUTHENTIC RSVLTS",
+        "main_content": "<p>If you shop for RSVLTS anywhere other than our official website, RSVLTS App, or official retail partners there is a chance it's not authentic. <br/><br/>If you have any questions, be sure to send an email to <a href=\"mailto:store@rsvlts.com\" target=\"_blank\">store@rsvlts.com</a>.<br/><br/>Sources for certified authentic RSVLTS goods:<br/><a href=\"https://www.rsvlts.com/\" target=\"_blank\"><span style=\"text-decoration:underline\">RSVLTS.com</span></a> </p><p><a href=\"https://www.rsvlts.com/apps/store-locator\" target=\"_blank\"><span style=\"text-decoration:underline\">Featured retail locations</span></a></p><p><a href=\"https://shop.wwe.com/search?q=rsvlts&lang=en_US\" target=\"_blank\"><span style=\"text-decoration:underline\">WWE Store</span></a></p><p><a href=\"https://www.shopdisney.com/\" target=\"_blank\">shopDisney</a></p><p><a href=\"https://www.nbcstore.com/\" target=\"_blank\">NBC Store</a></p><p>Our official Buy Sell Trade group allows you to purchase RSVLTS from other customers, but please review group rules and B-S-T at your own risk.<br/><a href=\"https://www.facebook.com/groups/rsvlts.bst\" target=\"_blank\"><span style=\"text-decoration:underline\">RSVLTS BST Facebook Group</span></a></p>",
+        "cta_banner_logo": "shopify://shop_images/fb_2x_3c69fd7c-0688-4b64-93c5-65bb46d263ee.png",
+        "cta_banner_content": "<p>Our official Buy Sell Trade group allows you to purchase RSVLTS from other customers, but please review group rules and B-S-T at your own risk.</p>",
+        "cta_text": "BST GROUP",
+        "cta_link": "https://www.facebook.com/groups/rsvlts.bst"
+      }
+    },
+    "locations": {
+      "type": "authenticity-locations",
+      "blocks": {
+        "34104d18-29d5-4359-8034-955187321f0a": {
+          "type": "location",
+          "settings": {
+            "location_title": "Live Love Gameday",
+            "location_address": "<p>2633 McKinney Ave 130-11</p><p>Dallas, Texas 75204, United States</p>",
+            "location_phone": "555-573-2910"
+          }
+        },
+        "bf7ac60a-bdc2-40f7-8171-6f229493911f": {
+          "type": "location",
+          "settings": {
+            "location_title": "Live Love Gameday",
+            "location_address": "<p>2633 McKinney Ave 130-11</p><p>Dallas, Texas 75204, United States</p>",
+            "location_phone": "555-573-2910"
+          }
+        },
+        "82dd9ae1-f3b4-4414-965b-ca224424dd7c": {
+          "type": "location",
+          "settings": {
+            "location_title": "Live Love Gameday",
+            "location_address": "<p>2633 McKinney Ave 130-11</p><p>Dallas, Texas 75204, United States</p>",
+            "location_phone": "555-573-2910"
+          }
+        },
+        "f1496442-3ece-44a1-ac82-22366f87230f": {
+          "type": "location",
+          "settings": {
+            "location_title": "Live Love Gameday",
+            "location_address": "<p>2633 McKinney Ave 130-11</p><p>Dallas, Texas 75204, United States</p>",
+            "location_phone": "555-573-2910"
+          }
+        },
+        "d621f9d9-99d1-4277-a892-f38e4585025f": {
+          "type": "location",
+          "settings": {
+            "location_title": "Live Love Gameday",
+            "location_address": "<p>2633 McKinney Ave 130-11</p><p>Dallas, Texas 75204, United States</p>",
+            "location_phone": "555-573-2910"
+          }
+        },
+        "3999f53e-ed4e-4a97-8369-7631533b391c": {
+          "type": "location",
+          "settings": {
+            "location_title": "Live Love Gameday",
+            "location_address": "<p>2633 McKinney Ave 130-11</p><p>Dallas, Texas 75204, United States</p>",
+            "location_phone": "555-573-2910"
+          }
+        }
+      },
+      "block_order": [
+        "34104d18-29d5-4359-8034-955187321f0a",
+        "bf7ac60a-bdc2-40f7-8171-6f229493911f",
+        "82dd9ae1-f3b4-4414-965b-ca224424dd7c",
+        "f1496442-3ece-44a1-ac82-22366f87230f",
+        "d621f9d9-99d1-4277-a892-f38e4585025f",
+        "3999f53e-ed4e-4a97-8369-7631533b391c"
+      ],
+      "settings": {
+        "section_title": "FEATURED RETAIL LOCATIONS",
+        "region_title": "EAST"
+      }
+    },
+    "1642537638dbd53f74": {
+      "type": "authenticity-locations",
+      "blocks": {
+        "ff7396cb-46e8-4bec-a276-912a36466a4a": {
+          "type": "location",
+          "settings": {
+            "location_title": "Live Love Gameday",
+            "location_address": "<p>2633 McKinney Ave 130-11</p><p>Dallas, Texas 75204, United States</p>",
+            "location_phone": "555-573-2910"
+          }
+        },
+        "42292ce3-9780-4a9c-86c2-f0e47a0f5908": {
+          "type": "location",
+          "settings": {
+            "location_title": "Live Love Gameday",
+            "location_address": "<p>2633 McKinney Ave 130-11</p><p>Dallas, Texas 75204, United States</p>",
+            "location_phone": "555-573-2910"
+          }
+        },
+        "54061026-130b-4532-9abc-f151ba09e3b8": {
+          "type": "location",
+          "settings": {
+            "location_title": "Live Love Gameday",
+            "location_address": "<p>2633 McKinney Ave 130-11</p><p>Dallas, Texas 75204, United States</p>",
+            "location_phone": "555-573-2910"
+          }
+        },
+        "cb71682d-677d-41f8-be6d-0b71a6e2b02d": {
+          "type": "location",
+          "settings": {
+            "location_title": "Live Love Gameday",
+            "location_address": "<p>2633 McKinney Ave 130-11</p><p>Dallas, Texas 75204, United States</p>",
+            "location_phone": "555-573-2910"
+          }
+        },
+        "e5186e2a-d492-432c-a9e1-64a1213da827": {
+          "type": "location",
+          "settings": {
+            "location_title": "Live Love Gameday",
+            "location_address": "<p>2633 McKinney Ave 130-11</p><p>Dallas, Texas 75204, United States</p>",
+            "location_phone": "555-573-2910"
+          }
+        },
+        "b0074651-f509-4037-9b0b-24039abe58ac": {
+          "type": "location",
+          "settings": {
+            "location_title": "Live Love Gameday",
+            "location_address": "<p>2633 McKinney Ave 130-11</p><p>Dallas, Texas 75204, United States</p>",
+            "location_phone": "555-573-2910"
+          }
+        }
+      },
+      "block_order": [
+        "ff7396cb-46e8-4bec-a276-912a36466a4a",
+        "42292ce3-9780-4a9c-86c2-f0e47a0f5908",
+        "54061026-130b-4532-9abc-f151ba09e3b8",
+        "cb71682d-677d-41f8-be6d-0b71a6e2b02d",
+        "e5186e2a-d492-432c-a9e1-64a1213da827",
+        "b0074651-f509-4037-9b0b-24039abe58ac"
+      ],
+      "settings": {
+        "section_title": "",
+        "region_title": "CENTRAL"
+      }
+    },
+    "164253774228f73699": {
+      "type": "authenticity-locations",
+      "blocks": {
+        "9cdca3d6-f0e8-41ee-97fc-5ef7ea16d0f5": {
+          "type": "location",
+          "settings": {
+            "location_title": "Live Love Gameday",
+            "location_address": "<p>2633 McKinney Ave 130-11</p><p>Dallas, Texas 75204, United States</p>",
+            "location_phone": "555-573-2910"
+          }
+        },
+        "a3427709-8c9c-4620-a1a2-b95d60caa480": {
+          "type": "location",
+          "settings": {
+            "location_title": "Live Love Gameday",
+            "location_address": "<p>2633 McKinney Ave 130-11</p><p>Dallas, Texas 75204, United States</p>",
+            "location_phone": "555-573-2910"
+          }
+        },
+        "cdc697e1-677f-4a67-b456-8fc9caf8c713": {
+          "type": "location",
+          "settings": {
+            "location_title": "Live Love Gameday",
+            "location_address": "<p>2633 McKinney Ave 130-11</p><p>Dallas, Texas 75204, United States</p>",
+            "location_phone": "555-573-2910"
+          }
+        },
+        "96004c93-80bf-4d5d-9263-991561a572cd": {
+          "type": "location",
+          "settings": {
+            "location_title": "Live Love Gameday",
+            "location_address": "<p>2633 McKinney Ave 130-11</p><p>Dallas, Texas 75204, United States</p>",
+            "location_phone": "555-573-2910"
+          }
+        },
+        "c5226b22-4beb-4b66-b694-7f08eb2c672d": {
+          "type": "location",
+          "settings": {
+            "location_title": "Live Love Gameday",
+            "location_address": "<p>2633 McKinney Ave 130-11</p><p>Dallas, Texas 75204, United States</p>",
+            "location_phone": "555-573-2910"
+          }
+        },
+        "08ae130d-e48d-4baa-8af5-8bc3ac640912": {
+          "type": "location",
+          "settings": {
+            "location_title": "Live Love Gameday",
+            "location_address": "<p>2633 McKinney Ave 130-11</p><p>Dallas, Texas 75204, United States</p>",
+            "location_phone": "555-573-2910"
+          }
+        }
+      },
+      "block_order": [
+        "9cdca3d6-f0e8-41ee-97fc-5ef7ea16d0f5",
+        "a3427709-8c9c-4620-a1a2-b95d60caa480",
+        "cdc697e1-677f-4a67-b456-8fc9caf8c713",
+        "96004c93-80bf-4d5d-9263-991561a572cd",
+        "c5226b22-4beb-4b66-b694-7f08eb2c672d",
+        "08ae130d-e48d-4baa-8af5-8bc3ac640912"
+      ],
+      "settings": {
+        "section_title": "",
+        "region_title": "WEST"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "locations",
+    "1642537638dbd53f74",
+    "164253774228f73699"
+  ]
+}

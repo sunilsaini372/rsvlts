@@ -1,0 +1,18 @@
+<header class="article-header text-black">
+  {% if article.image != blank %}
+    <div {% render 'lazy-background-image', image: article.image, img_classes: 'article-header__image bg-cover bg-center min-h-[350px] h-[85vw] tabletp:max-h-[500px] tabletp:h-[40vw]' %}>
+    </div>
+  {% endif %}
+  <div class="article-header__content px-16 max-w-screen-tabletp mx-auto pt-32 tabletl:pt-40">
+    <h1 class="article-header__title h4 leading-[1.2] mb-8">{{ article.title }}</h1>
+    <span class="article-header__author !text-12 tabletl:!text-14">{{ article.author }} | </span>
+    <span class="article-header__date !text-12 tabletl:!text-14">{{ article.published_at | date: "%m.%d.%y" }}</span>
+  </div>
+</header>
+
+
+{% schema %}
+{
+  "name": "Article Header"
+}
+{% endschema %}

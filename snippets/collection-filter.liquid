@@ -1,0 +1,59 @@
+{% if enable_filtering %}
+  <div class="filter-sort__desktop block bg-white px-28 pb-[300px]">
+    <div class="filter-sort__filters-container">
+      {%- for filter in results.filters -%}
+        {% unless filter.label contains 'Popular Filter' %}
+          <s-accordion class="filter-desktop block {% unless forloop.last %}border-b border-gray{% endunless %}" data-manual-collapse js-accordion>
+            <div id="filter-desktop" class="" js-accordion-item>
+              <button 
+                class="filter-desktop__label collection-button active w-full text-16 lowercase py-24 cursor-pointer list-none flex justify-between items-center" 
+                aria-expanded="false" 
+                aria-controls="filter-desktop" 
+                type="button"
+                js-accordion-header>
+                <span class="relative w-full flex justify-between items-center uppercase">
+                  {% case filter.type %}
+                    {% when 'list' %}
+                      <span>{{ filter.label | escape }}</span>
+                    {% when 'price_range' %}
+                      <span class="capitalize">{{ filter.label | escape }} ($)</span>
+                  {% endcase %}
+                  <span class="filter-desktop__icon absolute top-1/2 right-0 -translate-y-1/2 w-12 h-12 text-black"></span>
+                </span>
+              </button>
+              <div class="filter-desktop__values-container hidden h-0 overflow-hidden" aria-hidden="true" js-accordion-content js-active-filters>
+                {% case filter.type %}
+                  {% when 'list' %}
+                    <ul class="filter-desktop__values mb-12 {% if filter.label == 'Size' %}grid grid-cols-2 gap-x-16{% endif %}" role="list">
+                      {%- for value in filter.values -%}
+                        {% unless value.count == 0 %}
+                          {% capture value_id %}FilterDesktop-{{ filter.label | escape }}-{{ forloop.index }}{% endcapture %}
+                          <li class="filter-desktop__value py-8">                      
+                            {% render 'filter--value' filter: filter, value: value, id: value_id %}
+                          </li>  
+                        {% endunless %}                        
+                      {%- endfor -%}
+                    </ul>
+                  {% when 'price_range' %}
+                    <div class="filter-desktop__values mb-12">
+                      {% render 'filter--range' filter: filter, value: value %}
+                    </div>
+                {% endcase %} 
+              </div>
+            </div>
+          </s-accordion>
+        {% endunless %}
+      {%- endfor -%}
+    </div>
+    {% if results.current_vendor or results.current_type %}
+      <input type="hidden" name="q" value="{{ results.current_vendor }}{{ results.current_type }}">
+    {% endif %}
+    <ul class="active-filters mt-32" role="list">
+      <li class="active-filters__clear-all clear-all">
+        <filter-remove>
+          <a class="btn btn--blue uppercase px-24 py-8 uppercase font-400 block mx-auto text-center" href="{{ results_url }}">Reset</a>
+        </filter-remove>
+      </li>
+    </ul>
+  </div>
+{%- endif -%}

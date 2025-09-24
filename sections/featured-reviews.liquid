@@ -1,0 +1,139 @@
+<section class="featured-reviews pl-8 landscape:px-8 py-32">
+  {% if section.settings.title != blank %}
+    <h1 class="featured-reviews__title text-center text-36" style="color: {{ section.settings.title_color }};">
+      {{ section.settings.title }}
+    </h1>
+  {% endif %}
+  {% if section.settings.subtitle != blank %}
+    <h2 class="featured-reviews__subtitle text-18 text-center font-tradeGothicNext font-700 normal-case" style="color: {{ section.settings.subtitle_color }};">
+      {{ section.settings.subtitle }}
+    </h2>
+  {% endif %}
+
+  {%- capture carousel_options -%}
+    {
+      "cellAlign": "left",
+      "wrapAround": false,
+      "selectedAttraction": 0.2,
+      "friction": 0.8,
+      "lazyLoad": true
+    }
+  {%- endcapture -%}
+  
+  <s-carousel class="featured-reviews__carousel-container block mt-24" data-options='{{carousel_options}}'>
+    <div class="featured-reviews__carousel block" js-carousel>
+      {% for block in section.blocks %}
+        <div class="featured-reviews__slide w-[45%] landscape:w-1/3 px-8" js-carousel-slide>
+          {% if block.settings.image != blank %}
+            <div class="featured-reviews__slide-img">
+              {% render 'lazy-image', image: block.settings.image, carousel: true %}
+            </div>
+          {% endif %}
+
+          <div class="featured-reviews__slide-content px-8 py-12 landscape:p-16">
+            {% if block.settings.name != blank %}
+              <p class="featured-reviews__slide-name landscape:font-700">
+                {{ block.settings.name }}
+              </p>
+            {% endif %}
+  
+            {% if block.settings.quote != blank %}
+              <div class="featured-reviews__slide-quote mt-8 !text-12 landscape:!text-14 leading-[1.71]">
+                {{ block.settings.quote }}
+              </div>
+            {% endif %}
+
+            {% render 'stars', stars: block.settings.stars %}
+  
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </s-carousel>
+
+  {% if section.settings.cta_link != blank and section.settings.cta_text != blank %}
+    <div class="featured-reviews__cta flex justify-center mt-32">
+      <a class="featured-reviews__cta-btn btn block" href="{{ section.settings.cta_link }}">
+        {{ section.settings.cta_text }}
+      </a>
+    </div>
+  {% endif %}
+</section>
+
+{% schema %}
+  {
+    "name": "Customer Reviews",
+    "settings": [
+      {
+        "type": "text",
+        "id": "title",
+        "label": "Title"
+      },
+      {
+        "type": "color",
+        "id": "title_color",
+        "label": "Title Color",
+        "default": "#1C2E36"
+      },
+      {
+        "type": "text",
+        "id": "subtitle",
+        "label": "Subtitle"
+      },
+      {
+        "type": "color",
+        "id": "subtitle_color",
+        "label": "Subtitle Color",
+        "default": "#161515"
+      },
+      {
+        "type": "url",
+        "id": "cta_link",
+        "label": "CTA Link"
+      },
+      {
+        "type": "text",
+        "id": "cta_text",
+        "label": "CTA Text"
+      }
+    ],
+    "blocks": [
+      {
+        "name": "Review",
+        "type": "Review",
+        "settings": [
+          {
+            "type": "image_picker",
+            "id": "image",
+            "label": "Image"
+          },
+          {
+            "type": "text",
+            "id": "name",
+            "label": "Name"
+          },
+          {
+            "type": "richtext",
+            "id": "quote",
+            "label": "Quote"
+          },
+          {
+            "type": "range",
+            "id": "stars",
+            "label": "Stars",
+            "min": 0,
+            "max": 5,
+            "step": 0.5,
+            "default": 5
+          }
+        ]
+      }
+    ],
+    "max_blocks": 8,
+    "presets": [
+      {
+        "name": "Featured Reviews"
+      }
+    ]
+  }
+{% endschema %}

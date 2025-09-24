@@ -1,0 +1,166 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {
+        "size_guide_url": "https://www.rsvlts.com/apps/help-center#hc-preschooler-tops-bottoms",
+        "specs_and_care": "<b>Materials:</b> 78% polyester, 18% Sorona® Polyester, 4% Spandex. This fabric has the light, textured feel of a traditional seersucker, but with more stretch. \n<br><br>\n<b>Colors:</b> We do our best to show you an exact representation, but as everyone views on a different device, it's possible that the colors of the product may differ slightly from what's seen on your screen.\n<br><br>\n<b>Care:</b> Machine wash cold in gentle cycle. Do not use fabric softener. Do not bleach. Air dry or tumble dry low. Warm iron if needed. Do not dry clean.\n<br><br>\nImported.",
+        "au_text": "Sign up to find out when this product is available to you",
+        "quote": "",
+        "quote_author": ""
+      }
+    },
+    "1647024770711024c9": {
+      "type": "performance-style",
+      "blocks": {
+        "9e23f802-e3bb-48ed-82aa-45bdfe4711a4": {
+          "type": "style",
+          "settings": {
+            "icon": "shopify://shop_images/breathable.svg",
+            "icon_width": "60",
+            "icon_width_mobile": "50",
+            "text": "Breathable",
+            "text_color": "#ffffff"
+          }
+        },
+        "7c1278a2-44ca-452b-99d6-e1ce74f3c3ac": {
+          "type": "style",
+          "settings": {
+            "icon": "shopify://shop_images/stretch.svg",
+            "icon_width": "60",
+            "icon_width_mobile": "50",
+            "text": "Stretchable",
+            "text_color": "#ffffff"
+          }
+        },
+        "db19c47e-6509-49ac-8ac4-c05a5110ba7b": {
+          "type": "style",
+          "settings": {
+            "icon": "shopify://shop_images/comfort.svg",
+            "icon_width": "60",
+            "icon_width_mobile": "50",
+            "text": "Comfort Fit",
+            "text_color": "#ffffff"
+          }
+        },
+        "2fad35f2-0c28-4fe3-a76e-1c64f891aa47": {
+          "type": "style",
+          "settings": {
+            "icon": "shopify://shop_images/moisture.svg",
+            "icon_width": "60",
+            "icon_width_mobile": "50",
+            "text": "Moisture Tech",
+            "text_color": "#ffffff"
+          }
+        },
+        "708fe5b2-55dd-429a-92ed-3d4f6311abae": {
+          "type": "style",
+          "settings": {
+            "icon": "shopify://shop_images/eco_friendly_1.svg",
+            "icon_width": "60",
+            "icon_width_mobile": "50",
+            "text": "Eco Friendly",
+            "text_color": "#ffffff"
+          }
+        },
+        "c7945bb2-4e95-4e46-a58a-976e49099421": {
+          "type": "sub_block",
+          "settings": {
+            "background_image": "shopify://shop_images/red-bg_ac0f1901-3765-4f37-bea0-e59b9a3e69c2.png",
+            "background_color": "",
+            "title": "GET YOUR GEAR, WORRY-FREE",
+            "title_color": "#1c2e36",
+            "text": "<p>Our \"Perfect Fit Guarantee\" means that if your purchase isn't perfect, we'll refund or exchange your item. Buyer does not need to beware here.</p>",
+            "text_color": "#ffffff",
+            "logo_width": "56",
+            "enable_stars": false,
+            "stars": 5,
+            "url": "",
+            "url_text": "",
+            "url_text_color": "#ffffff"
+          }
+        },
+        "744b0c74-5fb0-41fc-a3d8-e97c7b91d6e2": {
+          "type": "sub_block",
+          "settings": {
+            "background_color": "#2f9bca",
+            "title": "",
+            "title_color": "#ffffff",
+            "text": "<p>With over <a href=\"/pages/rsvlts-reviews\" title=\"Happy RSVLTS Customers\"><strong>25,000 5-star reviews</strong></a> on our products, you know that this stuff is legit. We are a happy customer factory.</p>",
+            "text_color": "#ffffff",
+            "logo": "shopify://shop_images/RSVLTS_Logo_-_Bolt_-_White_-_CMYK_copy_2_copy.png",
+            "logo_width": "90",
+            "enable_stars": true,
+            "stars": 5,
+            "url": "",
+            "url_text": "",
+            "url_text_color": "#ffffff"
+          }
+        }
+      },
+      "block_order": [
+        "9e23f802-e3bb-48ed-82aa-45bdfe4711a4",
+        "7c1278a2-44ca-452b-99d6-e1ce74f3c3ac",
+        "db19c47e-6509-49ac-8ac4-c05a5110ba7b",
+        "2fad35f2-0c28-4fe3-a76e-1c64f891aa47",
+        "708fe5b2-55dd-429a-92ed-3d4f6311abae",
+        "c7945bb2-4e95-4e46-a58a-976e49099421",
+        "744b0c74-5fb0-41fc-a3d8-e97c7b91d6e2"
+      ],
+      "settings": {
+        "background_image": "shopify://shop_images/desktop_95021a57-9f90-4f65-a7e5-bbcf5ffa986c.png",
+        "background_color": "",
+        "title": "Seersucker Shirts. Simply Seer-resistible.",
+        "title_color": "#ffffff",
+        "text": "<p>Our seersuckers are made from eco-friendly SORONA® fabric which is partly composed of renewable plant-based materials, as well as a bio-polymer that reduces energy use and cuts greenhouse gas emissions. This fabric has the light, textured feel of a traditional seersucker, but with even more stretch. They're incredibly soft, come in a variety of unique designs, and feature that traditional pinstripe style you know and love.</p>",
+        "text_color": "#ffffff"
+      }
+    },
+    "164381865034868885": {
+      "type": "product-recommendations",
+      "settings": {
+        "heading": "YOU MAY ALSO LIKE"
+      }
+    },
+    "product-collection": {
+      "type": "product-collection",
+      "settings": {
+        "heading": "More From This Collection"
+      }
+    },
+    "reviews": {
+      "type": "main-product-reviews",
+      "settings": {}
+    },
+    "7b3a3ecd-ece3-450a-9ce0-5f05d442f666": {
+      "type": "collection-carousel",
+      "settings": {
+        "title": "Newest Men's Shirts",
+        "title_color": "#1c2e36",
+        "subtitle": "",
+        "subtitle_color": "#161515",
+        "collection": "mens-new",
+        "collection_text_color": "#161515",
+        "number_of_products_shown": 12,
+        "collection_url_cta": true
+      }
+    }
+  },
+  "order": [
+    "main",
+    "1647024770711024c9",
+    "164381865034868885",
+    "product-collection",
+    "reviews",
+    "7b3a3ecd-ece3-450a-9ce0-5f05d442f666"
+  ]
+}

@@ -1,0 +1,821 @@
+<!doctype html>
+<html class="no-js" lang="{{ request.locale.iso_code }}">
+  <head>
+    <link rel="preconnect dns-prefetch" href="https://api.config-security.com/" crossorigin>
+    <link rel="preconnect dns-prefetch" href="https://conf.config-security.com/" crossorigin>
+    <link rel="preconnect dns-prefetch" href="https://whale.camera/" crossorigin>
+    <link href="https://your-cdn.com/fonts/boldstrom.css" rel="stylesheet">
+    <link href="https://cdn.shopify.com/s/files/1/0069/7692/files/Boldstrom.otf?v=1728483118">
+    <link rel="preconnect dns-prefetch" href="https://triplewhale-pixel.web.app/" crossorigin>
+    <script>
+      /* >> TriplePixel :: start*/
+      (window.TriplePixelData = {
+        TripleName: 'stadiumstreettees.myshopify.com',
+        ver: '2.12',
+        plat: 'SHOPIFY',
+        isHeadless: false,
+      }),
+        (function (W, H, A, L, E, _, B, N) {
+          function O(U, T, P, H, R) {
+            void 0 === R && (R = !1),
+              (H = new XMLHttpRequest()),
+              P ? (H.open('POST', U, !0), H.setRequestHeader('Content-Type', 'text/plain')) : H.open('GET', U, !0),
+              H.send(JSON.stringify(P || {})),
+              (H.onreadystatechange = function () {
+                4 === H.readyState && 200 === H.status
+                  ? ((R = H.responseText), U.includes('.txt') ? eval(R) : P || (N[B] = R))
+                  : (299 < H.status || H.status < 200) && T && !R && ((R = !0), O(U, T - 1, P));
+              });
+          }
+          if (((N = window), !N[H + 'sn'])) {
+            (N[H + 'sn'] = 1),
+              (L = function () {
+                return Date.now().toString(36) + '_' + Math.random().toString(36);
+              });
+            try {
+              A.setItem(H, 1 + (0 | A.getItem(H) || 0)),
+                (E = JSON.parse(A.getItem(H + 'U') || '[]')).push({
+                  u: location.href,
+                  r: document.referrer,
+                  t: Date.now(),
+                  id: L(),
+                }),
+                A.setItem(H + 'U', JSON.stringify(E));
+            } catch (e) {}
+            var i, m, p;
+            A.getItem('"!nC`') ||
+              ((_ = A),
+              (A = N),
+              A[H] ||
+                ((E = A[H] =
+                  function (t, e, a) {
+                    return (
+                      void 0 === a && (a = []),
+                      'State' == t ? E.s : ((W = L()), (E._q = E._q || []).push([W, t, e].concat(a)), W)
+                    );
+                  }),
+                (E.s = 'Installed'),
+                (E._q = []),
+                (E.ch = W),
+                (B = 'configSecurityConfModel'),
+                (N[B] = 1),
+                O('https://conf.config-security.com/model', 5),
+                (i = L()),
+                (m = A[atob('c2NyZWVu')]),
+                _.setItem('di_pmt_wt', i),
+                (p = {
+                  id: i,
+                  action: 'profile',
+                  avatar: _.getItem('auth-security_rand_salt_'),
+                  time: m[atob('d2lkdGg=')] + ':' + m[atob('aGVpZ2h0')],
+                  host: A.TriplePixelData.TripleName,
+                  plat: A.TriplePixelData.plat,
+                  url: window.location.href,
+                  ref: document.referrer,
+                  ver: A.TriplePixelData.ver,
+                }),
+                O('https://api.config-security.com/event', 5, p),
+                O('https://whale.camera/live/dot.txt', 5)));
+          }
+        })('', 'TriplePixel', localStorage);
+      /* << TriplePixel :: end*/
+    </script>
+    <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=DC-15719695"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'DC-15719695');
+</script>
+<!-- End of global snippet: Please do not remove -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick-theme.css">
+    {% if template contains 'index' %}
+      <link rel="stylesheet" href="{{ 'hero-improved.css' | asset_url }}">
+    {% endif %}
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="">
+
+    <link rel="canonical" href="{{ canonical_url }}">
+    <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
+    {% if settings.favicon != blank %}
+      <link rel="shortcut icon" href="{{ settings.favicon | img_url: '32x32' }}" type="image/png">
+    {% endif %}
+    {%- unless settings.type_header_font.system? -%}
+      <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
+    {%- endunless -%}
+    <title>{{ page_title }}</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+    {% if page_description %}
+      <meta name="description" content="{{ page_description | escape }}">
+    {% endif %}
+
+    {% render 'meta-tags-v2' %}
+
+    {%- comment -%} Redirect Cart Page {%- endcomment -%}
+    {% if template.name == 'cart' %}
+      <script>
+        location.href = '/?viewcart=true';
+      </script>
+    {% endif %}
+
+    <link rel="stylesheet" href="https://use.typekit.net/zqf2tyu.css">
+
+    {{ content_for_header }}
+
+    {{ 'vendor.css' | asset_url | stylesheet_tag }}
+    {{ 'theme.css' | asset_url | stylesheet_tag }}
+    {{ 'custom.css' | asset_url | stylesheet_tag }}
+    <script>
+      window.currency = {
+        symbol: '{{ cart.currency.symbol }}',
+        name: '{{ cart.currency.name }}',
+        code: '{{ cart.currency.iso_code }}',
+      };
+    </script>
+
+    <script>
+      document.documentElement.className = document.documentElement.className.replace('no-js', 'js');
+    </script>
+
+    {% if settings.app_wk_enabled %}
+      {% include 'appmate-wishlist-king' %}
+    {% endif %}
+
+    {% comment %} Tracking and Authentication {% endcomment %}
+    {% comment %} GOOGLE {% endcomment %}
+     
+    <meta name="google-site-verification" content="Q5tRmqq2k8AC_KsjKK36sEvNarOmwUVH15fhPsLcv-A">
+    <meta name="google-site-verification" content="GooGhywoiu9839t543j0s7543uw1. Please add iulian@rsvlts.com to GA account 62705906 - date 08/21/2025.">
+
+    {% render 'digismoothie-candyrack' %}
+    <!-- Twitter conversion tracking base code -->
+    <script>
+      !(function (e, t, n, s, u, a) {
+        e.twq ||
+          ((s = e.twq =
+            function () {
+              s.exe ? s.exe.apply(s, arguments) : s.queue.push(arguments);
+            }),
+          (s.version = '1.1'),
+          (s.queue = []),
+          (u = t.createElement(n)),
+          (u.async = !0),
+          (u.src = 'https://static.ads-twitter.com/uwt.js'),
+          (a = t.getElementsByTagName(n)[0]),
+          a.parentNode.insertBefore(u, a));
+      })(window, document, 'script');
+      twq('config', 'nzbj0');
+    </script>
+    <!-- End Twitter conversion tracking base code -->
+
+    {{ shop.metafields.loox.global_html_head }}
+
+    <!-- Snap Pixel Code -->
+    <script type="text/javascript">
+      (function (e, t, n) {
+        if (e.snaptr) return;
+        var a = (e.snaptr = function () {
+          a.handleRequest ? a.handleRequest.apply(a, arguments) : a.queue.push(arguments);
+        });
+        a.queue = [];
+        var s = 'script';
+        r = t.createElement(s);
+        r.async = !0;
+        r.src = n;
+        var u = t.getElementsByTagName(s)[0];
+        u.parentNode.insertBefore(r, u);
+      })(window, document, 'https://sc-static.net/scevent.min.js');
+
+      snaptr('init', '16a55c5e-711c-4517-885d-37eb665f7ead', {});
+
+      snaptr('track', 'PAGE_VIEW');
+    </script>
+    <!-- End Snap Pixel Code -->
+    <script type="text/javascript" src="//script.crazyegg.com/pages/scripts/0116/8486.js" async="async"></script>
+  </head>
+
+  <body data-template="{{ template }}" data-optionsize="{{ product.options.size }}">
+    {% if page.handle == 'military-discount' %}
+      <h1 style="display:none;">Military Discount</h1>
+    {% endif %}
+    {% if page.handle == 'breakfast-balls-golf' %}
+      <h1 style="display:none;">Breakfast Balls Golf</h1>
+    {% endif %}
+    {% if request.path contains 'store-locator' %}
+      <h1 style="display:none;">Store Locator</h1>
+    {% endif %}
+    {% if page.handle == 'about-us' %}
+      <h1 style="display:none;">About Us | {{ shop.name }}</h1>
+    {% endif %}
+    {% if page.handle == 'rewards' %}
+      <h1 style="display:none;">Join Our Rewards Program | {{ shop.name }}</h1>
+    {% endif %}
+
+    <a class="skip-to-content-link button visually-hidden" href="#MainContent">
+      {{ 'accessibility.skip_to_text' | t }}
+    </a>
+    {% if template.name contains 'index' %}
+      <h1 style="display:none;">
+        <b>Nostalgic Apparel & Official Collabs for Pop Culture Enthusiasts | RSVLTS®️ Official Store</b>
+      </h1>
+    {% endif %}
+    <account-flow>
+      {% section 'header' %}
+
+      {% render 'login-modal' %}
+      {% render 'register-modal' %}
+      {% render 'account-drawer' %}
+    </account-flow>
+
+    {% render 'mobile-nav-drawer' %}
+    {% render 'search-drawer' %}
+    {% render 'cart-drawer' %}
+    {% if settings.enable_quickadd %}
+      {% render 'mobile-quickadd-drawer' %}
+    {% endif %}
+
+    <main
+      prdpassword="{{ product.metafields.custom.product_password }}"
+      id="MainContent"
+      class="main {% if template == 'product.product-password' %}product_password{% endif %} drawer-background modal-background grid min-h-header tablet:min-h-header-footer template--{{ template.name }}-{{ template.suffix }}"
+      role="main"
+    >
+      {% if template == 'product.product-password' %}
+        {% render 'prdpassword' %}
+      {% endif %}
+      {% unless template.name == 'product' %}
+        {% render 'mobile-search' %}
+      {% endunless %}
+      {{ content_for_layout }}
+    </main>
+
+    {% render 'scroll-to-top' %}
+    {% if template contains 'product' %}
+      <div style="display: none;">
+        {% section 'recently_view' %}
+      </div>
+    {% endif %}
+    {% section 'footer' %}
+
+    <ul hidden>
+      <li id="a11y-refresh-page-message">{{ 'accessibility.refresh_page' | t }}</li>
+    </ul>
+
+    {% render 'smile-initializer' %}
+
+    <script>
+      window.routes = {
+        cart_add_url: '{{ routes.cart_add_url }}',
+        cart_change_url: '{{ routes.cart_change_url }}',
+        cart_update_url: '{{ routes.cart_update_url }}',
+        predictive_search_url: '{{ routes.predictive_search_url }}',
+      };
+    </script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.js"></script>
+    <script src="{{ 'vendor.js' | asset_url }}" defer="defer"></script>
+    <script src="{{ 'theme.js' | asset_url }}" defer="defer"></script>
+    <script src="{{ 'custom.js' | asset_url }}" defer="defer"></script>
+    <script src="{{ 'recently.js' | asset_url }}" defer="defer"></script>
+    <script type="application/json" id="ProductJSON">
+      {{ product | json }}
+    </script>
+
+    <script>
+      $(document).ready(function () {
+        // Target the input box with a specific ID
+
+        $('body').on('click', '.cs-btn-primary', function () {
+          var isMobile = window.innerWidth <= 768;
+          if (!isMobile) {
+            // Desktop
+            var b = $('.desktop-search-input').val();
+            if (b !== '') {
+              window.location.href = '/search?q=' + b;
+            }
+          } else {
+            // Mobile
+            var a = $('.mobile-search-input').val();
+            if (a !== '') {
+              window.location.href = '/search?q=' + a;
+            }
+          }
+        });
+        $('#desktop-search').on('input keypress', function (event) {
+          // Check if the key pressed is the "Enter" key (key code 13)
+          var a = $(this).val();
+          setTimeout(function () {
+            //$('.cs-btn-primary').attr('href', '');
+            // $('.cs-btn-primary').attr('href', '/search?q=' + a);
+
+            const storefrontAccessToken = '3d09f5c025e6999af0d6970dbc1c0ca2'; // Replace with your actual Storefront token
+            const storeDomain = 'stadiumstreettees.myshopify.com'; // Replace with your actual store URL
+            const searchQuery = a; // Replace with your search query
+
+            if (!searchQuery) {
+              //alert('Please enter a search term.');
+            } else {
+              $.ajax({
+                url: `https://${storeDomain}/api/2023-10/graphql.json`,
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json',
+                  'X-Shopify-Storefront-Access-Token': storefrontAccessToken,
+                },
+                data: JSON.stringify({
+                  query: `
+          {
+          search(query: "${searchQuery}", first: 1) {
+            totalCount
+          }
+          }
+          `,
+                }),
+                success: function (response) {
+                  const totalCount = response.data.search.totalCount;
+                  //alert(`Shopify Search Count for "${searchQuery}": ${totalCount} results`);
+                  $('.cs-serch-count').text('(' + totalCount + ')');
+                },
+                error: function (xhr, status, error) {
+                  //console.error('Error:', error);
+                  //alert('Error getting search count. Check token and permissions.');
+                },
+              });
+            }
+          }, 1000);
+          if (event.which == 13) {
+            // alert("Enter key was pressed!");
+            $('#MobileQuickAddDrawer').remove();
+
+            $('quick-add').remove();
+            $('.cs-cs-search-desktop').trigger('click');
+            event.preventDefault();
+          }
+        });
+        $('.mobile-search-input').on('input keypress', function (event) {
+          // Check if the key pressed is the "Enter" key (key code 13)
+          var a = $(this).val();
+          setTimeout(function () {
+            //$('.cs-btn-primary').attr('href', '');
+            //$('.cs-btn-primary').attr('href', '/search?q=' + a);
+          }, 800);
+          if (event.which == 13) {
+            //alert("Enter key was pressed!");
+            $('#MobileQuickAddDrawer').remove();
+            $('quick-add').remove();
+            $('#mobile-search .cs-cs-search').trigger('click');
+            event.preventDefault();
+          }
+        });
+      });
+      // Parse the JSON from the script tag
+      let productData = JSON.parse(document.getElementById('ProductJSON').textContent);
+
+      // Delete the tags property
+      delete productData.tags;
+
+      // Convert back to JSON and update the script tag's content
+      document.getElementById('ProductJSON').textContent = JSON.stringify(productData);
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/@loophq/onstore-sdk@latest/dist/loop-onstore-sdk.min.js"></script>
+    <script>
+      LoopOnstore.init({
+        key: '146cb5320cdcdeff39c29d551ea0c349fd88f25b',
+        attach: '.ajaxcart__checkout',
+      });
+    </script>
+
+    {{ shop.metafields.loox.global_html_body }}
+
+    {% if template == 'product.notify-new' %}
+      {% render 'klaviyo-new-popup' %}
+    {% endif %}
+    {% if template == 'product.notify-new-2' %}
+      {% render 'klaviyo-new-popup-2' %}
+    {% endif %}
+    {% comment %}
+      {% if template == 'product.notify-new-3' %}
+        {% render 'klaviyo-new-popup-3' %}
+      {% endif %}
+    {% endcomment %}
+    {% if product.tags contains 'notify new 3' %}
+      {% render 'klaviyo-new-popup-3' %}
+    {% endif %}
+    {% if product.tags contains 'notify new 4' %}
+      {% render 'klaviyo-new-popup-4' %}
+    {% endif %}
+
+    {% if product.tags contains 'notify_meta' %}
+      {% render 'klaviyo-new-meta' %}
+    {% endif %}
+
+    {% if template contains 'collection' %}
+      {% for product in collection.products %}
+        {% if product.tags contains 'notify_meta' and product.metafields.custom.notify_me_form != blank %}
+          {% render 'klaviyo-new-meta', product: product %}
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+
+    {% for product in collection.products %}
+      {% if product.tags contains 'notify new 3' %}
+        {% render 'klaviyo-new-popup-3', product: product %}
+      {% endif %}
+    {% endfor %}
+    {% if template contains 'collection' %}
+      {% for product in collection.products %}
+        {% if product.tags contains 'notify new 4' %}
+          {% render 'klaviyo-new-popup-4', product: product %}
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+    {% render 'breadcrumb-js' %}
+    {% render 'slick-slider-script-css' %}
+    {% render 'rsvlts-mobile-wish-list' %}
+
+    <script>
+      // Function to update quantity in .cart-item-code
+      function updateCartItemCodeQuantity() {
+        fetch('/cart.js')
+          .then((res) => res.json())
+          .then((cart) => {
+            const totalQuantity = cart.item_count;
+            document.querySelectorAll('.cart-item-code').forEach((el) => {
+              el.textContent = totalQuantity;
+            });
+          });
+      }
+
+      // Run on initial page load
+      document.addEventListener('DOMContentLoaded', () => {
+        updateCartItemCodeQuantity();
+        observeCartChanges();
+      });
+
+      // Use a MutationObserver to detect DOM changes in cart (useful for drawers too!)
+      function observeCartChanges() {
+        const target = document.querySelector('.ajaxcart, .ajaxcart__main, .ajaxcart__products'); // adjust to your theme
+
+        if (!target) return;
+
+        const observer = new MutationObserver(() => {
+          setTimeout(updateCartItemCodeQuantity, 300); // slight delay for DOM updates
+        });
+
+        observer.observe(target, {
+          childList: true,
+          subtree: true,
+        });
+      }
+
+      // Optional: manual refresh event hook
+      document.addEventListener('cart:refresh', () => {
+        updateCartItemCodeQuantity();
+      });
+    </script>
+
+    {% comment %} LoyaltyLion Landing Page – Rewards Products {% endcomment %}
+    <script>
+      // Small delay helper
+      const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+      // Wait for LoyaltyLion to expose its token so we don't race the SDK
+      async function waitForLLToken(timeoutMs = 12000, intervalMs = 150) {
+        const start = Date.now();
+        while (!window.loyaltylion?.token) {
+          if (Date.now() - start > timeoutMs) return null;
+          await sleep(intervalMs);
+        }
+        return window.loyaltylion.token;
+      }
+
+      // Fetch with retry/backoff
+      async function fetchJSONWithRetry(url, opts = {}, tries = 3) {
+        let lastErr;
+        for (let i = 0; i < tries; i++) {
+          try {
+            const res = await fetch(url, opts);
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            return await res.json();
+          } catch (e) {
+            lastErr = e;
+            await sleep(300 * (i + 1));
+          }
+        }
+        console.error('[ERROR] Rewards fetch failed after retries:', lastErr);
+        return null;
+      }
+
+      // Pull product-type rewards from LoyaltyLion, keeping the product handle & art
+      async function fetchProductCartRewards() {
+        const token = await waitForLLToken();
+        console.log('[DEBUG] LoyaltyLion token:', token);
+        if (!token) {
+          console.warn('[WARN] LoyaltyLion token did not appear in time.');
+          return [];
+        }
+
+        // Cache-bust with Date.now()
+        const url = `https://sdk.loyaltylion.net/sdk/2023-11/config/${token}?t=${Date.now()}`;
+        console.log('[DEBUG] Fetching rewards from URL:', url);
+
+        const data = await fetchJSONWithRetry(url, { method: 'GET', mode: 'cors', credentials: 'omit' }, 3);
+        if (!data) return [];
+
+        const rewards = data.program?.rewards || [];
+        console.log('[DEBUG] Total rewards found:', rewards.length);
+
+        // Keep only rewards that target at least one product
+        const productRewards = rewards.filter((r) =>
+          (r.kind === 'product_cart' || r.kind === 'product') &&
+          Array.isArray(r.target_products) &&
+          r.target_products.length > 0
+        );
+
+        // Normalize the minimal fields we need for rendering + linking
+        const normalized = productRewards.map((r) => {
+          const tp = r.target_products?.[0] || {};
+          return {
+            title: r.title,
+            points: r.point_cost,
+            // Prefer the reward content image, fall back to product image, then to a generic icon
+            image:
+              r.content?.featured_image_url ||
+              tp.image_url ||
+              'https://sdk-static.loyaltylion.net/static/2/themes/modern/86f7643/img/icons/rewards/free-product.svg',
+            handle: tp.handle,                 // <<— use handle directly from LL
+            productId: tp.id,                  // optional (kept for debugging/analytics)
+          };
+        }).filter((n) => !!n.handle); // ensure we have a handle
+
+        console.log('[DEBUG] Normalized product rewards:', normalized);
+        return normalized;
+      }
+
+      function renderRewardsToContainer(rewards) {
+        console.log('[DEBUG] Waiting for #freeproductscustom container...');
+        const checkInterval = setInterval(() => {
+          const container = document.getElementById('freeproductscustom');
+          if (!container) return;
+
+          clearInterval(checkInterval);
+          console.log('[DEBUG] Container found. Rendering...');
+
+          if (!rewards.length) {
+            container.innerHTML = '<p>No free product rewards found.</p>';
+            return;
+          }
+
+          const cardsHtml = rewards.map((r, i) => {
+            console.log(`[DEBUG] Reward #${i + 1}:`, r.title, r.handle);
+            return `
+              <div class="reward-card" data-handle="${r.handle}">
+                <img src="${r.image}" alt="${r.title}" style="width:100%;" />
+                <p style="margin-top:10px;margin-bottom:5px;font-weight:bold;font-size:14px;">${r.title}</p>
+                <p style="color:#777;font-size:14px;margin-top:0;margin-bottom:5px;" class="reward-points">
+                  ${Number(r.points || 0).toLocaleString()} points
+                </p>
+              </div>
+            `;
+          }).join('');
+
+          container.innerHTML = `
+            <div style="width:100%;text-align:center;">
+              <h3 class="reward-heading">Points for products</h3>
+            </div>
+            <div class="reward-card-wrapper">
+              ${cardsHtml}
+            </div>
+          `;
+
+          // Link directly via handle — no Storefront API needed
+          container.querySelectorAll('.reward-card').forEach((card) => {
+            const handle = card.getAttribute('data-handle');
+            card.addEventListener('click', () => {
+              console.log('[DEBUG] Card clicked. Handle:', handle);
+              if (handle) window.location.href = `/products/${handle}`;
+            });
+          });
+
+          console.log('[DEBUG] Rewards rendered and click events attached.');
+        }, 100);
+      }
+
+      function isRewardsPage() {
+        return location.pathname.replace(/\/+$/, '') === '/pages/rewards';
+      }
+
+      window.addEventListener('DOMContentLoaded', async () => {
+        console.log('[DEBUG] Current path:', window.location.pathname);
+        if (!isRewardsPage()) {
+          console.log('[INFO] Not on the rewards page. Skipping reward rendering.');
+          return;
+        }
+        console.log('[INFO] On rewards page. Loading rewards...');
+        const rewards = await fetchProductCartRewards();
+        renderRewardsToContainer(rewards);
+      });
+    </script>
+
+    <script>
+      async function validateCart() {
+        // Check if the AJAX cart container exists and has products
+        const ajaxCartEl = document.querySelector('.ajaxcart__products');
+
+        if (!ajaxCartEl || ajaxCartEl.children.length === 0) {
+          //console.log('No items in cart DOM — skipping validation.');
+          return;
+        }
+        try {
+          const response = await fetch('/cart.json');
+          if (!response.ok) throw new Error('Failed to fetch cart');
+
+          const cart = await response.json();
+          const items = cart.items || [];
+
+          let hasPointProduct = false;
+          let hasPaidItemOver20 = false;
+
+          for (const item of items) {
+            const isPointProduct = item.properties?.claimpoints === 'true';
+            const price = item.discounted_price ?? item.price;
+
+            if (isPointProduct) {
+              hasPointProduct = true;
+            } else if (price > 2000) {
+              hasPaidItemOver20 = true;
+            }
+          }
+
+          if (hasPointProduct && !hasPaidItemOver20) {
+            // If invalid combo, clear the cart
+            await clearCart();
+            console.log('Cart cleared due to invalid point product usage.');
+            window.location = '/?viewcart=true';
+          } else {
+            console.log('Cart is valid.');
+          }
+        } catch (error) {
+          console.error('Cart validation error:', error);
+        }
+      }
+
+      async function clearCart() {
+        const response = await fetch('/cart/clear.js', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+        });
+
+        if (!response.ok) {
+          console.error('Failed to clear cart');
+        }
+      }
+      // Example: Hook into Shopify theme's cart updates
+      document.addEventListener('DOMContentLoaded', () => {
+        validateCart(); // initial check
+
+        // Shopify's default event hook (if theme supports it)
+        if (typeof Shopify !== 'undefined' && Shopify.onCartUpdate) {
+          const originalOnCartUpdate = Shopify.onCartUpdate;
+          Shopify.onCartUpdate = function (cart) {
+            validateCart();
+            originalOnCartUpdate(cart);
+          };
+        } else {
+          // Fallback: poll cart every 10 seconds
+          setInterval(validateCart, 200);
+        }
+      });
+    </script>
+    <style>
+      div#freeproductscustom {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .reward-card-wrapper {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* up to 4+ across */
+        gap: 24px;
+        align-items: start;
+        margin-inline: auto;
+        padding-inline: clamp(16px, 6vw, 20px);
+        margin-bottom: 2rem;
+      }
+
+      .reward-card {
+        box-shadow: 0 1px 6px rgba(0,0,0,.06);
+        cursor: pointer;
+        text-align: center;
+        transition: transform .15s ease, box-shadow .15s ease;
+      }
+
+      .reward-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(0,0,0,.12);
+      }
+
+      .reward-heading {
+        text-align: center;
+        font-family: var(--lion-section-heading-font);
+        font-size: var(--lion-section-heading-font-size);
+        color: var(--lion-section-heading-text-color);
+        margin: 0;
+        margin-bottom: 2.5rem;
+        display: inline-block;
+        position: relative;
+      }
+
+      .reward-heading::before,.reward-heading::after {
+        content: "";
+        position: absolute;
+        top: 51%;
+        height: var(--lion-section-heading-line-size);
+        width: 400px;
+        background: var(--lion-section-heading-line-color);
+      }
+
+      .reward-heading:after {
+        left: 100%;
+        margin-left: 20px;
+      }
+
+      .reward-heading:before {
+          right: 100%;
+          margin-right: 20px;
+      }
+
+      .lion-reward-item:has(.lion-reward-item__terms-url) {
+        display: none !important;
+      }
+
+      h3.reward-heading {
+        color: white !important;
+        font-family: bebas-neue, sans-serif;
+        text-transform: uppercase;
+        font-size: 2.25rem !important;
+        margin-bottom: 2rem;
+      }
+
+      .reward-card p {
+        color: white !important;
+      }
+      div#freeproductscustom {
+        color: white !important;
+      }
+
+      #loyaltylion .lion-integrated-page--authenticated .lion-header {
+        padding: 91px 0 0 0;
+        justify-content: center;
+        font-size: 40px;
+      }
+
+      #loyaltylion .lion-header__pending-points {
+        font-size: 24px !important;
+      }
+
+      #loyaltylion .lion-header__nav {
+        justify-content: space-evenly;
+      }
+
+      @media(max-width: 768px) {
+        .lion-header__your-points span {
+          font-size: 25px !important;
+        }
+
+        #loyaltylion .lion-header__nav-link {
+          padding: 5px 10px;
+          font-size: 16px !important;
+        }
+
+        #loyaltylion .lion-integrated-page--authenticated .lion-header {
+          padding: 50px 0 0 0;
+        }
+
+        #loyaltylion .lion-header__nav {
+          bottom: 13%;
+        }
+      }
+
+      @media(max-width: 400px) {
+        #loyaltylion .lion-header__nav {
+          bottom: 8%;
+        }
+      }
+
+      @media(max-width: 375px) {
+        #loyaltylion .lion-header__nav {
+          bottom: 6%;
+        }
+      }
+    </style>
+  </body>
+</html>

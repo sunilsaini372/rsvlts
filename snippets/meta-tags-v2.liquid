@@ -1,0 +1,269 @@
+{%- liquid
+  assign page_type = request.page_type
+  assign title = page_title | default: shop.name
+  assign description = page_description
+  assign image = 'https://www.rsvlts.com/cdn/shop/files/RSVLTS_Logo_-_Color_-_RGB_6e5539e5-ec4d-4361-a3d7-df5a4591ca28_600x600.png?v=1646799096'
+  assign url = canonical_url | default: shop.url
+
+  if page_type == 'product'
+    assign title = product.title
+    assign description = product.description | strip_html | truncate: 160 |json
+    assign image = product.featured_image.src
+    assign url = product.url
+  endif
+
+  if page_type == 'collection'
+    assign title = collection.metafields.global.title_tag | default: collection.title
+    assign description = collection.metafields.global.description_tag | default: collection.description | strip_html | truncate: 160
+    
+    
+  assign image_src = collection.products.first.featured_image.src | image_url: width: 1200 
+  if image_src
+    assign image = "https:" | append: image_src
+  endif
+
+
+
+    assign url = collection.url
+  endif
+-%}
+
+
+<link rel="canonical" href="{{ url }}">
+
+<!-- Open Graph Meta Tags -->
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:image" content="{{ image }}">
+<meta property="og:url" content="{{ url }}">
+<meta property="og:type" content="{% if page_type == 'product' %}product{% elsif page_type == 'collection' %}website{% else %}website{% endif %}">
+
+<script type="application/ld+json">
+{
+   "@context": "http://schema.org",
+   "@type": "WebSite",
+   
+   "name" : "RSVLTS® (The Roosevelts)",
+   
+   "url": "{{ shop.url }}",
+   "potentialAction": {
+     "@type": "SearchAction",
+     "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "{{ shop.url }}/search?q={search_term_string}"
+      },
+     "query-input": "required name=search_term_string"
+   }
+}
+
+
+
+</script>
+
+
+<script type="application/ld+json">
+{
+	"@context": "http://schema.org",
+	"@type": "Organization",
+    
+    "name" : "RSVLTS® (The Roosevelts)",
+    
+	"url": "{{ shop.url }}","logo": "https://sb.secomapp.com/images/artwork/sb_logo_98199.png","address": {
+      "@type": "PostalAddress",
+      "streetAddress": "300 Observer Highway",
+      "addressLocality": "Hoboken",
+      "addressCountry":  "US",
+      "addressRegion": "New Jersey",
+      "postalCode": "07030"
+    }
+, "sameAs" : [
+
+"https://rsvlts.com", 
+    
+"https://www.youtube.com/@RSVLTS", 
+    
+"https://www.instagram.com/rsvlts/", 
+    
+"https://x.com/RSVLTS", 
+    
+"https://www.facebook.com/rsvlts"
+    
+]}
+
+</script>
+
+
+
+
+<script type="application/ld+json">
+{
+  "@context": "http://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "item": {
+        "@type": "Website",
+        "@id": "{{ shop.url }}",
+        "name": "{{ shop.name }}"
+      }
+    }
+    {%- if page_type == 'collection' -%}
+    ,{
+      "@type": "ListItem",
+      "position": 2,
+      "item": {
+        "@type": "CollectionPage",
+        "@id": "https://www.rsvlts.com/{{ collection.url }}",
+        "name": "{{ collection.title | escape }}"
+      }
+    }
+   
+    {%- elsif page_type == 'blog' -%}
+    ,{
+      "@type": "ListItem",
+      "position": 2,
+      "item": {
+        "@type": "Blog",
+        "@id": "{{ blog.url }}",
+        "name": "{{ blog.title | escape }}"
+      }
+    }
+    {%- elsif page_type == 'article' -%}
+    ,{
+      "@type": "ListItem",
+      "position": 2,
+      "item": {
+        "@type": "Blog",
+        "@id": "{{ article.blog.url }}",
+        "name": "{{ article.blog.title | escape }}"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "item": {
+        "@type": "Article",
+        "@id": "{{ article.url }}",
+        "name": "{{ article.title | escape }}"
+      }
+    }
+    {%- else -%}
+    ,{
+      "@type": "ListItem",
+      "position": 2,
+      "item": {
+        "@type": "WebPage",
+        "@id": "{{ url }}",
+        "name": "{{ title | escape }}"
+      }
+    }
+    {%- endif -%}
+  ]
+}
+</script>
+
+{%- if page_type == 'product' -%}
+<script type="application/ld+json">
+{
+  "@context": "http://schema.org",
+  "@type": "Product",
+  "name": "{{ product.title | escape }}",
+  "image": [
+    {% for image in product.images %}
+      "https:{{ image.src | image_url: width: 1200 }}"{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  ],
+  "description": "{{ product.description | escape }}",
+  "sku": "{{ product.variants.first.sku }}",
+  "mpn": "{{ product.variants.first.barcode | default: product.id }}",
+  "brand": {
+    "@type": "Brand",
+    "name": "{{ product.vendor | escape }}"
+  },
+  "category": "{{ product.product_type | escape }}",
+  "review": {
+    "@type": "Review",
+    "reviewRating": {
+      "@type": "Rating",
+      "ratingValue": "4",
+      "bestRating": "5"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Happy Customer"
+    }
+  },
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.5",
+    "reviewCount": "27"
+  }
+}
+</script>
+{%- endif -%}
+
+{%- if page_type == 'collection' -%}
+  {% if collection.image %}
+    {% assign collection_image = collection.image %}
+  {% elsif collection.products.first.featured_image %}
+    {% assign collection_image = collection.products.first.featured_image %}
+  {% else %}
+    {% assign collection_image = settings.social_share_image %}
+  {% endif %}
+<script type="application/ld+json">
+{
+  "@context": "http://schema.org",
+  "@type": "CollectionPage",
+  "name": "{{ title | escape }}",
+  "url": "https://www.rsvlts.com/{{ url | escape }}",
+  "description": "{{ description | escape }}",
+  "image": "https:{{ collection_image | image_url: width: 1200  }}"
+}
+</script>
+
+{% if template contains 'collection' and collection.products.size > 0 %}
+<script type="application/ld+json">
+[
+  {% for product in collection.products limit: 3 %}
+    {
+      "@context": "https://schema.org/",
+      "@type": "Product",
+      "name": "{{ product.title | escape }}",
+      "image": [
+        {% for image in product.images limit: 1 %}
+          "https:{{ image | image_url: width: 800 }}"
+        {% endfor %}
+      ],
+      "url": "{{ shop.url }}{{ product.url }}",
+      "offers": {
+        "@type": "Offer",
+        "priceCurrency": "{{ shop.currency }}",
+        "price": "{{ product.price | divided_by: 100.0 }}",
+        "availability": "https://schema.org/{% if product.available %}InStock{% else %}OutOfStock{% endif %}"
+      }
+    }{% unless forloop.last %},{% endunless %}
+  {% endfor %}
+]
+</script>
+{% endif %}
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "itemListElement": [
+    {%- for product in collection.products -%}
+    {
+      "@type": "ListItem",
+      "position": {{ forloop.index }},
+      "name": "{{ product.title | escape }}",
+      "image": "https:{{ product.featured_image.src | image_url: width: 1200  }}",
+      "url": "https://www.rsvlts.com/{{ product.url | escape }}"
+    }{%- if forloop.last == false %},{%- endif %}
+    {%- endfor -%}
+  ]
+}
+</script>
+{%- endif -%}

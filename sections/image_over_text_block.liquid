@@ -1,0 +1,148 @@
+<style>
+  .image_over_text_block {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+  .image_over_text_block .image_over_text_block_single {
+    position: relative;
+}
+  .image_over_text_block .image_over_text_block_single .text_box {
+    position: absolute;
+    top: 0;
+    background: rgb(0 0 0 / 50%);
+    height: 100%;
+    width: 100%;
+    padding: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+.image_over_text_block .image_over_text_block_single .text_box h2.title_box {
+    color: #fff;
+}
+ .image_over_text_block .image_over_text_block_single .text_box .desc_box {
+    color: #fff;
+    font-size: 16px;
+}
+   .image_over_text_block .button-box a {
+    display: inline-block;
+    border: 1px solid #fff;
+    margin-top: 20px;
+    padding: 12px 48px;
+    color: #fff;
+    min-width: 200px;
+    text-align: center;
+    text-transform: uppercase;
+    transition: all 0.5s ease;
+}
+   .image_over_text_block .button-box a:hover {
+    background-color: #fff;
+    color: #000;
+}
+  .image_over_text_block .image_box {
+    display: flex;
+    height: 100%;
+}
+  .image_over_text_block .image_box img {
+       width: 100%;
+       object-fit: cover;
+       object-position: top;
+     }
+  @media only screen and (max-width: 767px) {
+    .image_over_text_block {
+    grid-template-columns: 1fr;
+}
+  }
+   @media only screen and (max-width: 574px) {
+     .image_over_text_block .image_box {
+    min-height: 600px;
+    display: flex;
+}
+     
+   }
+</style>
+<div class="image_over_text_block_main px-16 py-32">
+  <div class="image_over_text_block">
+    {% for block in section.blocks %}
+    <div class="image_over_text_block_single">
+      <div class="image_box">
+        <img src="{{ block.settings.image | img_url: 'master' }}">
+      </div>
+      <div class="text_box">
+        <div class="text_box_inner">
+          {% if block.settings.title != blank %}
+          <h2 class="title_box">{{ block.settings.title }}</h2>
+          {% endif %}
+          {% if block.settings.desc != blank %}
+          <div class="desc_box">
+            {{ block.settings.desc }}
+          </div>
+          {% endif %}
+          {% if block.settings.btn_link != blank %}
+        <div class="button-box">
+          <a href="{{ block.settings.btn_link }}">{{ block.settings.btn_text }}</a>
+        </div>
+        {% endif %} 
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Image over text block",
+  "tag": "section",
+  "settings": [
+  ],
+  "max_blocks": 4,
+  "blocks": [
+     {
+       "name": "image",
+       "type": "image",
+       "settings": [
+         {
+           "type": "image_picker",
+           "id": "image",
+           "label": "Image"
+         },
+         {
+           "type": "text",
+           "id": "title",
+           "label": "Title"
+         },
+         {
+           "type": "richtext",
+           "id": "desc",
+           "label": "Description"
+         },
+         {
+           "type": "text",
+           "id": "btn_text",
+           "label": "Button text"
+         },
+         {
+           "type": "url",
+           "id": "btn_link",
+           "label": "Button link"
+         }
+       ]
+     }
+  ],
+  "presets": [
+    {
+      "name": "Image over text block",
+      "blocks": [
+        {
+          "type": "image"
+        },
+        {
+          "type": "image"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

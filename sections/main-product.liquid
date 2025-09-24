@@ -1,0 +1,742 @@
+{% if product.options.size > 1 %}
+  <style>
+      .product__form.fixed-form {
+        display: none!important;
+    }
+  </style>
+{% endif %}
+
+{% comment %}
+    {% assign product_temp =  template.suffix %}
+  {% if product_temp == 'kunuflex-product' %}
+{% endcomment %}
+
+<style>
+     .product-swatch__group .sold-out-varient:before {
+      content: "";
+      background: linear-gradient(to bottom right,transparent calc(50% - .5px),#ccc calc(50% - .5px),#ccc calc(50% + .5px),transparent calc(50% + .5px));
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      z-index: 9;
+      left: 0;
+  }
+  .product-swatch__group input[type=radio]:checked+label.sold-out-varient {
+      --tw-bg-opacity: 1;
+      --tw-text-opacity: 1;
+      background-color: rgb(151 151 151 / var(--tw-bg-opacity));
+      color: rgb(255 255 255 / var(--tw-text-opacity));
+  }
+</style>
+{% comment %}
+{% render 'product_variant_js_new-k' %}
+  
+{% endcomment %}
+  {% render 'product_variant_js' %}
+{% if product.tags contains 'notify_meta' and product.metafields.custom.notify_me_form == blank %}
+  <style>
+        .klaviyo-bis-trigger__container .klaviyo-bis-trigger {
+          display: block !important;
+        }
+        .product__form-wrapper .fixed-product-form__atc+.fixed_notify_me_available.klaviyo-bis-trigger {
+          display: block!important;
+          width: 370px !important;
+          margin-left: 10px;
+    }
+        @media(max-width:574px){
+          .product__form-wrapper .fixed-product-form__atc+.fixed_notify_me_available.klaviyo-bis-trigger {
+          display: block!important;
+          width: 100% !important;
+          margin-left: 0;
+    }
+        }
+  </style>
+{% endif %}
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign current_variant_tag = current_variant.title | prepend: '(' | append: ')'
+  assign product_form_id = 'ProductForm-' | append: section.id | append: product.id
+  assign master_select_id = 'MasterSelect-' | append: section.id
+  assign presale = false
+  if product.tags contains 'presale-theme'
+    assign presale = true
+  endif
+-%}
+
+{% if product.metafields.seed.atc_checkbox_label != blank %}
+  {% assign atc_checkbox_label = product.metafields.seed.atc_checkbox_label %}
+{% endif %}
+{% assign atc_checkbox = product.metafields.seed.atc_checkbox %}
+{% assign atc_warning_label = product.metafields.seed.warning_label %}
+
+{% render 'breadcrumbs', type: 'product' %}
+
+<main-product
+  role="section"
+  class="{{ template.suffix }} product block max-w-[1700px] mx-auto"
+  data-section-id="{{ section.id }}"
+  data-presale="{{ presale }}"
+>
+  <a class="skip-to-content-link sr-only" href="#ProductInfo-{{ section.id }}">Skip to product information</a>
+  <input id="qtycs" type="hidden" value="{{ product.available }}">
+  <div class="product__layout mx-auto pt-16  desktop:grid grid-cols-3 gap-32">
+    <div class="product-header__mobile mb-16 desktop:hidden px-16 desktop:px-24">
+      {%- liquid
+        if product.title contains '—'
+          assign title = product.title | split: '—' | first
+          assign subtitle = product.title | split: '—' | last
+        elsif product.title contains '–'
+          assign title = product.title | split: '–' | first
+          assign subtitle = product.title | split: '–' | last
+        else
+          assign title = product.title | split: '-' | first
+          assign subtitle = product.title | split: '-' | last
+        endif
+      -%}
+
+      <h2 class="product__title text-24">{{ title }}</h2>
+      <div class="product__subtitle-wishlist flex justify-between">
+        <p class="product__subtitle text-14">{{ subtitle }}</p>
+        <div class="product-wishlist">
+          <!-- include 'wishlist-button-product' with '{{ product.id }}' -->
+        </div>
+      </div>
+      <div class="product__price-reviews flex justify-between">
+          {% unless product.tags contains 'matching-set-bundle' %}
+            <div class="product__price text-18 row-start-2 col-start-1" js-price>
+                 {% if template.suffix == 'buy-with-points' %}
+                    {{ product.metafields.product.loyaltylion_points }} POINTS
+                 {% else %}
+              {% render 'price', product: product %}
+                 {% endif %}
+            </div>
+          {% endunless %}
+        <a href="#looxReviews" class="text-16 font-700 flex justify-end items-center flex-wrap row-start-2 col-start-2">
+          <div
+            class="loox-rating"
+            data-id="{{ product.id }}"
+            data-rating="{{ product.metafields.loox.avg_rating }}"
+            data-raters="{{ product.metafields.loox.num_reviews }}"
+          ></div>
+          {% if product.metafields.loox.num_reviews != blank %}
+            <p class="ml-8 mb-[1px] underline">See All</p>
+          {% endif %}
+        </a>
+      </div>
+      {% unless product.tags contains 'matching-set-bundle' %}
+        {% if product.available %}
+          <div class="mt-4 afterpay-widget">
+            {% render 'afterpay', totalPrice: product.selected_or_first_available_variant.price, division: 4 %}
+          </div>
+        {% endif %}
+      {% endunless %}
+    </div>
+    <script>
+      console.log('{{ cart.currency.iso_code }}');
+    </script>
+    <script>
+      console.log('{{ shop.currency }}');
+    </script>
+
+    {%- capture carousel_options -%}
+      {
+        "cellSelector": ".carousel-img",
+    "wrapAround": true
+      }
+    {%- endcapture -%}
+
+    <div class="product__images col-span-2 desktop:pr-0 desktop:pl-24">
+    <div class="product-slider-main-desk">
+      <div class="product-img-slide">
+        <span class="zoom_button_prd_img" >
+          <img src="https://cdn.shopify.com/s/files/1/0069/7692/files/Untitled_design_6.png?v=1707932201">
+          {% comment %}
+        {% render 'zoom-icon' %} 
+        {% endcomment %}
+        </span>
+        <div class="slider-for">
+          {% for media in product.media %}
+            {% assign altfirst = media.alt | slice: 0, 1 %}
+              {% unless altfirst == '(' %}
+            {% case media.media_type %}
+              {% when 'image' %}
+                <div class="w-full {{ slide_class }}" js-carousel-slide data-index="{{forloop.index0}}" data-original-index="{{ forloop.index0 }}" data-alt="{{media.alt | escape}}">
+                  <div class="main-image-box" mediaLink="{{ media | img_url: 'master'}}">
+                    {% render 'lazy-image' image: media %}
+                    
+                  </div>
+                </div>
+              {% when 'video' %}
+                <div class="w-full {{ slide_class }}" js-carousel-slide data-index="{{forloop.index0}}" data-original-index="{{ forloop.index0 }}" data-alt="{{media.alt | escape}}">
+                  {{ media | video_tag: controls: true, autoplay: false, loop: true, mute: false }}
+                </div>
+              {% when 'external_video' %}              
+                <div class="w-full {{ slide_class }}" js-carousel-slide data-index="{{forloop.index0}}" data-original-index="{{ forloop.index0 }}" data-alt="{{media.alt | escape}}">
+                  {{ media | external_video_tag }}
+                </div>
+            {% endcase %}
+                {% endunless %}
+          {% endfor %}
+
+          {% for media in product.media %}
+            {% assign altfirst = media.alt | slice: 0, 1 %}
+              {% if altfirst == '(' %}
+            {% case media.media_type %}
+              {% when 'image' %}
+                <div class="w-full media-main-prd" js-carousel-slide data-index="{{forloop.index0}}" data-original-index="{{ forloop.index0 }}" data-alt="{{media.alt | escape}}">
+                  <div>
+                    {% render 'lazy-image' image: media %}
+                  </div>
+                </div>
+              {% when 'video' %}
+                <div class="w-full {{ slide_class }}" js-carousel-slide data-index="{{forloop.index0}}" data-original-index="{{ forloop.index0 }}" data-alt="{{media.alt | escape}}">
+                  {{ media | video_tag: controls: true, autoplay: false, loop: true, mute: false }}
+                </div>
+              {% when 'external_video' %}              
+                <div class="w-full {{ slide_class }}" js-carousel-slide data-index="{{forloop.index0}}" data-original-index="{{ forloop.index0 }}" data-alt="{{media.alt | escape}}">
+                  {{ media | external_video_tag }}
+                </div>
+            {% endcase %}
+                {% endif %}
+          {% endfor %}
+          
+        </div>
+        <div class="slider-nav">
+          {% for media in product.media %}
+
+              {% assign altfirst = media.alt | slice: 0, 1 %}
+              {% unless altfirst == '(' %}
+              <button mediaAlt="{{ media.alt }}" hhh="{{ altfirst }}"
+                class="
+                  {{ slide_class }}
+                  block w-[10px] h-[10px] rounded-full border border-blue-dark bg-transparent mt-4 desktop:mt-0 
+                  {% unless forloop.last %} mr-8 desktop:mr-0{% endunless %}
+                  {% if forloop.first %} selected{% endif %}
+                  desktop:border-0 desktop:w-full desktop:h-auto hover:opacity-80 focus:opacity-80
+                " 
+                data-index="{{ forloop.index0 }}" 
+                data-original-index="{{ forloop.index0 }}"
+                aria-label="Go to slide {{ forloop.index }}"
+              >
+                <div>
+                  {% render 'lazy-image', image: media, img_classes: 'mb-8 hidden desktop:block' %}
+                </div>
+              </button>
+              {% endunless %}
+            {% endfor %}
+            
+          {% for media in product.media %}
+            
+              {% assign altfirst = media.alt | slice: 0, 1 %}
+            
+              {% if altfirst == '(' %}
+              <button mediaAlt="{{ media.alt }}" hhh="{{ altfirst }}" mediaAltIndex="{{ forloop.index }}"
+                class=" media-tab
+                  {{ slide_class }}
+                  block w-[10px] h-[10px] rounded-full border border-blue-dark bg-transparent mt-4 desktop:mt-0 
+                  {% unless forloop.last %} mr-8 desktop:mr-0{% endunless %}
+                  {% if forloop.first %} selected{% endif %}
+                  desktop:border-0 desktop:w-full desktop:h-auto hover:opacity-80 focus:opacity-80
+                " 
+                data-index="{{ forloop.index0 }}" 
+                data-original-index="{{ forloop.index0 }}"
+                aria-label="Go to slide {{ forloop.index }}"
+              >
+                <div>
+                  {% render 'lazy-image', image: media, img_classes: 'mb-8 hidden desktop:block' %}
+                </div>
+              </button>
+              {% endif %}
+            {% endfor %}
+        </div>
+      </div>
+    </div>
+      <s-carousel class="flex flex-col desktop:flex-row prd-slide-mob" ref="carousel" data-options='{{carousel_options}}'>
+        <div class="carousel__buttons order-2 desktop:order-1 desktop:relative desktop:w-[100px] overflow-hidden">
+          
+          <div class="hidden desktop:flex justify-center w-full absolute bg-white z-[2]">
+            <button class="carousel__buttons-prev prd-nav-btn w-44 mx-auto hidden" js-prev-button>{% render 'icon-chevron' %}</button>
+          </div>
+          <div class="desktop:absolute w-full h-full top-0 flex flex-wrap justify-center desktop:block mt-16 desktop:mt-0 thumb-box-product" js-carousel-dots>
+            {% for media in product.media %}
+
+              {% assign string_to_check = media.alt %}
+              {% assign starts_with = '(' %}
+              {% assign check_array = string_to_check | split:starts_with %}
+              {% assign slide_class = 'product-carousel__dot' %}
+
+              {% if check_array[0] == blank %}
+                {% if media.alt contains current_variant_tag %}
+                  {% assign slide_class = 'product-carousel__dot' %}
+                {% else %}
+                  {% assign slide_class = 'hidden' %}
+                {% endif %}
+              {% endif %}
+
+              <button 
+                class="
+                  {{ slide_class }}
+                  block w-[10px] h-[10px] rounded-full border border-blue-dark bg-transparent mt-4 desktop:mt-0 
+                  {% unless forloop.last %} mr-8 desktop:mr-0{% endunless %}
+                  {% if forloop.first %} selected{% endif %}
+                  desktop:border-0 desktop:w-full desktop:h-auto hover:opacity-80 focus:opacity-80
+                " 
+                data-index="{{ forloop.index0 }}" 
+                data-original-index="{{ forloop.index0 }}"
+                aria-label="Go to slide {{ forloop.index }}"
+              >
+                <div>
+                  {% render 'lazy-image', image: media, img_classes: 'mb-8 hidden desktop:block' %}
+                </div>
+              </button>
+            {% endfor %}
+          </div>
+          
+          <div class="hidden {% if product.media.size < 5 %} desktop:hidden {% else %} desktop:flex{% endif %} justify-center w-full border-8 border-white absolute bottom-0 bg-white z-[2]">
+            <button class="carousel__buttons-next prd-nav-btn w-44 mx-auto rotate-180" js-next-button>{% render 'icon-chevron' %}</button>
+          </div>
+        </div>
+
+        <div class="w-full desktop:mx-16 order-1 desktop:order-2 relative" js-carousel js-product-carousel>
+          {% for media in product.media %}
+
+            {% assign string_to_check = media.alt %}
+            {% assign starts_with = '(' %}
+            {% assign check_array = string_to_check | split:starts_with %}
+            {% assign slide_class = 'carousel-img' %}
+
+            {% if check_array[0] == blank %}
+              {% if media.alt contains current_variant_tag %}
+                {% assign slide_class = 'carousel-img' %}
+              {% else %}
+                {% assign slide_class = 'hidden' %}
+              {% endif %}
+            {% endif %}
+
+            {% case media.media_type %}
+              {% when 'image' %}
+                <div class="w-full main-mob-image {{ slide_class }}" js-carousel-slide data-index="{{forloop.index0}}" data-original-index="{{ forloop.index0 }}" data-alt="{{media.alt | escape}}">
+                  <div>
+                    {% render 'prd-mob-zoom-img' image: media %}
+                  </div>
+                </div>
+              {% when 'video' %}
+                <div class="w-full {{ slide_class }}" js-carousel-slide data-index="{{forloop.index0}}" data-original-index="{{ forloop.index0 }}" data-alt="{{media.alt | escape}}">
+                  {{ media | video_tag: controls: true, autoplay: false, loop: true, mute: false }}
+                </div>
+              {% when 'external_video' %}              
+                <div class="w-full {{ slide_class }}" js-carousel-slide data-index="{{forloop.index0}}" data-original-index="{{ forloop.index0 }}" data-alt="{{media.alt | escape}}">
+                  {{ media | external_video_tag }}
+                </div>
+            {% endcase %}
+          {% endfor %}
+
+          <button class="absolute w-40 right-24 bottom-24 z-[2] p-8 bg-gray-light rounded-full focus:bg-red " js-open-gallery-zoom>
+            {% comment %}
+            <img src="https://cdn.shopify.com/s/files/1/0069/7692/files/magnifyingglasszoomin_858092-ezgif.com-svg-to-png-converter.png?v=1707414303">
+            {% endcomment %}
+            <img src="https://cdn.shopify.com/s/files/1/0069/7692/files/Untitled_design_6.png?v=1707932201">
+          </button>
+          {%- render 'gallery-zoom' -%}
+
+          <div class="image-size__container absolute bottom-0 w-full bg-white opacity-80 text-center z-[2] hidden">  
+          </div>
+        </div>
+      </s-carousel>
+    </div>
+    <!-- .product__images-container -->
+
+    <div class="product__information px-16 desktop:pl-0 desktop:pr-24" id="ProductInfo-{{ section.id }}">
+      <div class="product-header__desktop hidden desktop:block">
+        {%- liquid
+          if product.title contains '—'
+            assign title = product.title | split: '—' | first
+            assign subtitle = product.title | split: '—' | last
+          elsif product.title contains '–'
+            assign title = product.title | split: '–' | first
+            assign subtitle = product.title | split: '–' | last
+          else
+            assign title = product.title | split: '-' | first
+            assign subtitle = product.title | split: '-' | last
+          endif
+        -%}
+
+        <h2 class="product__title text-24" data-handle="{{ product.handle }}" js-product-title>{{ title }}</h2>
+        <div class="product__price-reviews grid grid-cols-2 grid-rows-2 items-start">
+          <div class="title-subtitle">
+            <p class="product__subtitle text-14">{{ subtitle }}</p>
+          </div>
+          <div class="product-wishlist w-full flex justify-end row-start-1 col-start-2">
+            <!-- include 'wishlist-button-product' with '{{ product.id }}' -->
+          </div>
+          {% unless product.tags contains 'matching-set-bundle' %}
+            <div class="product__price text-18 row-start-2 col-start-1" js-price>
+                 {% if template.suffix == 'buy-with-points' %}
+                    {{ product.metafields.product.loyaltylion_points }} POINTS
+                 {% else %}
+              {% render 'price', product: product %}
+                 {% endif %}
+            </div>
+          {% endunless %}
+          <a
+            href="#looxReviews"
+            class="text-16 font-700 flex justify-end items-center flex-wrap row-start-2 col-start-2"
+          >
+            <div
+              class="loox-rating"
+              data-id="{{ product.id }}"
+              data-rating="{{ product.metafields.loox.avg_rating }}"
+              data-raters="{{ product.metafields.loox.num_reviews }}"
+            ></div>
+            {% if product.metafields.loox.num_reviews != blank %}
+              <p class="ml-8 mb-[1px] underline">See All</p>
+            {% endif %}
+          </a>
+        </div>
+
+        {% unless product.tags contains 'matching-set-bundle' %}
+          {% if product.available %}
+            <div class="flex items-center mt-4 afterpay-widget">
+              {% render 'afterpay', totalPrice: product.selected_or_first_available_variant.price, division: 4 %}
+            </div>
+          {% endif %}
+        {% endunless %}
+      </div>
+
+      {%- comment -%}
+        * Product Form
+      {%- endcomment -%}
+
+      <div class="product__form-wrapper" js-form-container>
+        <div
+          class="
+            product__form z-[2]
+            {% if product.tags contains 'matching-set-bundle' %} matching-set{% endif %}
+          "
+        >
+          <div class="product-header__nav hidden items-center py-12">
+            <div class="product-header__nav-img w-64">
+              {% render 'lazy-image', image: product.featured_image %}
+            </div>
+            <div>
+              {% assign title = product.title | split: ' – ' | first %}
+              {% assign subtitle = product.title | split: ' – ' | last %}
+
+              <h1 class="product__title text-24{% if product.has_only_default_variant %} text-center{% endif %}">
+                {{ title }}
+              </h1>
+              <p class="product__subtitle text-14">{{ subtitle }}</p>
+              {% unless product.tags contains 'matching-set-bundle' %}
+                <div class="product__price-reviews flex justify-between">
+                  <div class="product__price text-18" js-price>{% render 'price', product: product %}</div>
+                </div>
+              {% endunless %}
+            </div>
+          </div>
+          {% if template.suffix != 'buy-with-points' %}
+              {% render 'product-form-all', product: product, 
+                current_variant:current_variant, 
+                current_variant_tag:current_variant_tag, 
+                product_form_id:product_form_id, 
+                master_select_id: master_select_id
+              %}
+
+          {% endif %}
+           {% if template.suffix == 'buy-with-points' %}
+            {% render 'product-form-all', product: product, 
+                  current_variant:current_variant, 
+                  current_variant_tag:current_variant_tag, 
+                  product_form_id:product_form_id, 
+                  master_select_id: master_select_id
+                %}
+            
+            {% endif %}
+
+          {% if product.description != blank %}
+            <div class="product__description-area my-16">
+              <div class="product__description desktop:py-16" style="height: 80px; overflow: hidden;">
+                <div class="product__description-wrapper">{{ product.description }}</div>
+              </div>
+              <div class="product__reveal pt-16">
+                <button class="product__reveal-button flex items-center hover:opacity-80 focus:opacity-80">
+                  <span class="inline-block  w-16">{% render 'icon-plus' %}</span>
+                  <span class="product__reveal-button-text inline-block ml-8 font-700">Read More</span>
+                </button>
+              </div>
+            </div>
+          {% endif %}
+        </div>
+
+        <div
+          class="product__form z-[2] py-[10px] fixed-form border-t border-black {% if product.tags contains 'matching-set-bundle' %} matching-set{% endif %} {{ formContainerClasses }}"
+          js-form-container
+        >
+          <div class="product-header__nav {{ headerClasses }}">
+            <div class="product-header__nav-img w-64 mr-[10px]">
+              {% render 'lazy-image', image: product.featured_image %}
+            </div>
+            <div>
+              {% assign title = product.title | split: ' – ' | first %}
+              {% assign subtitle = product.title | split: ' – ' | last %}
+
+              <h2 class="product__title text-24 hidden desktop:block{% if product.has_only_default_variant %} text-center{% endif %}">
+                {{ title }}
+              </h2>
+              <p class="product__subtitle text-14">{{ subtitle }}</p>
+              {% unless product.tags contains 'matching-set-bundle' %}
+                <div class="product__price-reviews flex justify-between">
+                  <div class="product__price text-18" js-price>{% render 'price', product: product %}</div>
+                </div>
+              {% endunless %}
+            </div>
+          </div>
+        {% unless template.suffix == 'buy-with-points'%}
+            {% render 'fixed-product-form', product: product %}
+        {% endunless %}
+        </div>
+      </div>
+
+      {% if section.settings.quote_author != blank or section.settings.quote != blank %}
+        <div class="product__blockquote w-full bg-gray-light p-24 text-center mt-12">
+          <p class="text-48 text-blue leading-none h-32">“</p>
+          <div class="font-tradeGothicNext text-14 text-black leading-[1.71] mt-8">
+            <p class="product__quote font-700">
+              {{ section.settings.quote }}
+            </p>
+            <p class="product__quote-author mt-8">- {{ section.settings.quote_author }}</p>
+          </div>
+        </div>
+      {% endif %}
+
+      <div class="product-accordion my-32">
+        <s-accordion data-manual-collapse="false" js-accordion>
+           {% unless template.suffix == 'buy-with-points' %}
+          <div class="accordion-item border-t border-gray-dark py-16" js-accordion-item>
+            <button
+              class="accordion-header product__accordion-header relative font-bebasNeue text-24 text-blue w-full text-left hover:opacity-80 focus:opacity-80"
+              aria-expanded="false"
+              aria-controls="accordion-content"
+              js-accordion-header
+            >
+              Shipping and Returns
+              <div class="product__accordion-header-icon plus absolute top-1/2 -translate-y-1/2 right-0 w-16 opacity-100 transition">
+                {% render 'icon-plus' %}
+              </div>
+              <div class="product__accordion-header-icon minus absolute top-1/2 -translate-y-1/2 right-0 w-16 hidden transition">
+                {% render 'icon-minus' %}
+              </div>
+            </button>
+            <div id="accordion-content" class="accordion-content hidden py-12" aria-hidden="true" js-accordion-content>
+              <div class="innercontent leading-[24px]">
+                {% if product.metafields.my_fields.shipping_and_returns != blank %}
+                  {{ product.metafields.my_fields.shipping_and_returns }}
+                {% else %}
+                  {% case localization.country.iso_code %}
+                    {% when 'US' %}
+                      {{ pages['shipping-accordion-north-america'].content }}
+                    {% when 'CA' %}
+                      {{ pages['shipping-accordion-canada'].content }}
+                    {% when 'MX' %}
+                      {{ pages['shipping-accordion-mexico'].content }}
+                    {% when 'AU' %}
+                      {{ pages['shipping-accordion-australia'].content }}
+                    {% when 'GB' %}
+                      {{ pages['shipping-accordion-united-kingdom'].content }}
+                    {% else %}
+                      {{ pages['shipping-accordion-all-locations'].content }}
+                  {% endcase %}
+                {% endif %}
+              </div>
+            </div>
+          </div>
+          {% endunless %}
+          <div class="accordion-item border-t border-black py-16" js-accordion-item>
+            <button
+              class="accordion-header product__accordion-header relative font-bebasNeue text-24 text-blue w-full text-left hover:opacity-80 focus:opacity-80"
+              aria-expanded="false"
+              aria-controls="accordion-content"
+              js-accordion-header
+            >
+              Specs and Care
+              <div class="product__accordion-header-icon plus absolute top-1/2 right-0 -translate-y-1/2 w-16 opacity-100 transition">
+                {% render 'icon-plus' %}
+              </div>
+              <div class="product__accordion-header-icon minus absolute top-1/2 right-0 -translate-y-1/2 w-16 hidden transition">
+                {% render 'icon-minus' %}
+              </div>
+            </button>
+
+            <div id="accordion-content" class="accordion-content hidden py-12" aria-hidden="true" js-accordion-content>
+              <div class="innercontent leading-[24px]">
+                {% if product.metafields.my_fields.specs_and_care != blank %}
+                  {{ product.metafields.my_fields.specs_and_care }}
+                {% else %}
+                  {{ section.settings.specs_and_care }}
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        </s-accordion>
+        <div class="flex justify-between items-center mb-16 text-blue pt-16 border-t border-black">
+          <p class="font-bebasNeue text-24 leading-none ">WHY RSVLTS?</p>
+          <a href="/pages/about-us" class="font-tradeGothicNext text-14 leading-[1.71] underline">LEARN MORE</a>
+        </div>
+      </div>
+    </div>
+    <!-- .product__images-container -->
+
+  {% unless product.metafields.my_fields.collection_highlight_image == blank %}
+      {% if product.metafields.my_fields.collection_highlight_link != blank %}
+        <a
+          href="{{product.metafields.my_fields.collection_highlight_link}}"
+          class="product-highlight inline-block col-span-3 relative px-24"
+        >
+      {% else %}
+        <div class="product-highlight col-span-3 relative px-24">
+      {% endif %}
+      <div class="product-highlight__image hidden desktop:block">
+        {% render 'lazy-image', type: 'object', image: product.metafields.my_fields.collection_highlight_image.value %}
+      </div>
+      <div class="product-highlight__image desktop:hidden">
+        {% render 'lazy-image',
+          type: 'object',
+          image: product.metafields.my_fields.collection_highlt_img_mobile.value
+        %}
+      </div>
+      <div class="product-highlight__info absolute p-32 desktop:ml-32 text-white bottom-0 desktop:top-1/2 desktop:-translate-y-1/2 desktop:w-1/2 bg-black bg-opacity-80">
+        <h2 class="product-highlight__header">
+          {{ product.metafields.my_fields.collection_highlight_title }}
+        </h2>
+        <p class="product-highlight__text leading-[24px]">
+          {{ product.metafields.my_fields.collection_highlight_text }}
+        </p>
+      </div>
+      {% if product.metafields.my_fields.collection_highlight_link != blank %}
+        </a>
+      {% else %}
+        </div>
+      {% endif %}
+    {% endunless %}
+  </div>
+  <!-- .product__layout -->
+
+  {% if current_variant.inventory_management == 'shopify' %}
+    <script src="https://a.klaviyo.com/media/js/onsite/onsite.js"></script>
+    <script>
+      var klaviyo = klaviyo || [];
+      klaviyo.init({
+        account: 'KmDNnD',
+        platform: 'shopify',
+        list: 'KhDxhw',
+      });
+      klaviyo.enable('backinstock', {
+        trigger: {
+          product_page_text: 'Notify Me When Available',
+          product_page_class: 'button btn bg-[#50d71e] w-full',
+          product_page_text_align: 'center',
+          product_page_margin: '0px',
+          replace_anchor: false,
+        },
+        modal: {
+          headline: '{product_name}',
+          newsletter_subscribe_label: 'add me to the community newsletter :)',
+          subscribe_checked: true,
+          body_content: 'register to receive a notification when this item comes back in stock.',
+          email_field_label: 'email',
+          button_label: 'notify me when available',
+          subscription_success_label: "you're in! we'll let you know when it's back.",
+          footer_content: '',
+          additional_styles:
+            "@import url('https://fonts.googleapis.com/css2?family=Roboto+Mono&display=swap'); .modal-title{font-family: Roboto Mono, sans-serif;} .btn{font-family: Basic Commercial Soft Rounded, sans-serif; border: 1px solid black;}",
+          drop_background_color: '#000',
+          background_color: '#fff',
+          text_color: '#000',
+          button_text_color: '#fff',
+          button_background_color: '#000',
+          close_button_color: '#000',
+          error_background_color: '#fcd6d7',
+          error_text_color: '#C72E2F',
+          success_background_color: '#d3efcd',
+          success_text_color: '#1B9500',
+        },
+      });
+    </script>
+  {% endif %}
+</main-product>
+<div class="main-zoom-box">
+  <div class="main-zoom-box-inner">
+    <span class="close-btn">{% render 'icon-close' %}</span>
+    <div class="image-box">
+      <img src="">
+    </div>
+  </div>
+</div>
+
+<script>
+  jQuery(document).ready(function () {
+    jQuery('.cs-product-swatch__input').click(function () {
+      setTimeout(function () {
+        var selectedValues = [];
+
+        jQuery('.cs-product-swatch__input_value input:checked').each(function () {
+          // Get the text of the next label and trim it
+          var value = jQuery(this).next('label').text().trim(); // Get the value of the next label
+          selectedValues.push(value); // Add the value to the array
+        });
+
+        setTimeout(function () {
+          jQuery('select.cs-select-option-data option').each(function () {
+            var optionText = jQuery(this).text().trim();
+
+            if (selectedValues.includes(optionText)) {
+              //alert(selectedValues);
+              // Set the select value to this option
+              jQuery('select.cs-select-option-data').val(jQuery(this).val());
+
+              // Trigger change event if needed
+              jQuery('select.cs-select-option-data').trigger('change');
+            }
+          });
+        }, 300);
+      }, 500);
+    });
+  });
+</script>
+
+{% if template == 'product.gift-card-product' %}
+  <script src="{{ 'gift_card_product.js' | asset_url }}" defer="defer"></script>
+{% endif %}
+{% schema %}
+{
+  "name": "Product",
+  "settings": [
+    {
+      "type": "url",
+      "id": "size_guide_url",
+      "label": "Size Guide URL"
+    },
+    {
+      "type": "html",
+      "id": "specs_and_care",
+      "label": "Specs and Care"
+    },
+    {
+      "type": "text",
+      "id": "au_text",
+      "label": "Text when unavailable (in Australia)",
+      "default": "Sign up to find out when this product is available to you"
+    },
+    {
+      "type": "textarea",
+      "id": "quote",
+      "label": "Quote"
+    },
+    {
+      "type": "text",
+      "id": "quote_author",
+      "label": "Author"
+    }
+  ]
+}
+{% endschema %}

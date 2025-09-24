@@ -1,0 +1,135 @@
+{% render 'new-collection-carousel',
+   title: section.settings.title,
+   title_color: section.settings.title_color,
+   subtitle: section.settings.subtitle,
+   subtitle_color: section.settings.subtitle_color,
+   collection: section.settings.collection,
+   collection_text_color: section.settings.collection_text_color,
+   products_shown: section.settings.products_shown123,
+   collection_cta: section.settings.collection_url_cta, 
+%}
+<style>
+  .cs-collection-carousel .slick-dots li button {
+    width: 10px;
+    height: 10px;
+    border: 1px solid #000;
+    display: inline-block;
+    padding: 0;
+    border-radius: 100%;
+    margin: 0 4px;
+}
+  .cs-collection-carousel .slick-dots li.slick-active button {
+    background-color: #000;
+}
+  
+  .cs-collection-carousel .slick-dots li {
+    width: unset;
+    height: unset;
+    margin: 0;
+}
+  .cs-collection-carousel .slick-dots li button:before {
+    display: none;
+}
+ 
+  
+ .cs-collection-carousel button.slick-arrow {
+    background-image: url(https://cdn.shopify.com/s/files/1/0069/7692/files/arrow.svg?v=1725990174);
+    width: 34px;
+    height: 34px;
+    background-size: cover;
+    top: 37%;
+}
+  .cs-collection-carousel button.slick-arrow:before {
+     display: none;
+  }
+  .cs-collection-carousel button.slick-prev {
+    rotate: -90deg;
+}
+   .cs-collection-carousel button.slick-next {
+    rotate: 90deg;
+}
+  .cs-collection-carousel button.slick-disabled {
+    opacity: 0.2;
+    cursor: no-drop;
+}
+
+</style>
+<script>
+  setTimeout(function(){
+  $(".cs-collection-carousel").slick({
+   slidesToShow: 4,
+   infinite:false,
+   slidesToScroll: 1,
+   autoplay: false,
+   autoplaySpeed: 2000,
+   arrows: false,
+   dots: true,
+    responsive: [
+      {
+        breakpoint: 950,
+        settings: {
+          slidesToShow: 2,
+          arrows: false,
+          slidesToScroll: 1
+        }
+      }
+    ]
+  });
+  },600);collection-carouselkj
+</script>
+{% schema %}
+  {
+    "name": "New Collection Carousel",
+    "settings": [
+      {
+        "type": "text",
+        "id": "title",
+        "label": "Title"
+      },
+      {
+        "type": "color",
+        "id": "title_color",
+        "label": "Title Color",
+        "default": "#1C2E36"
+      },
+      {
+        "type": "text",
+        "id": "subtitle",
+        "label": "Subtitle"
+      },
+      {
+        "type": "color",
+        "id": "subtitle_color",
+        "label": "Subtitle Color",
+        "default": "#161515"
+      },
+      {
+        "type": "collection",
+        "id": "collection",
+        "label": "Collection"
+      },
+      {
+        "type": "color",
+        "id": "collection_text_color",
+        "label": "Collection Text Color",
+        "default": "#161515"
+      },
+      {
+        "type": "number",
+        "id": "products_shown123",
+        "label": "Number of Products Shown",
+        "default": 12,
+      },
+      {
+        "type": "checkbox",
+        "id": "collection_url_cta",
+        "label": "Show Collection CTA"
+      }
+    ],
+    "presets": [
+      {
+        "name": "New Collection Carousel"
+      }
+    ]
+  }
+{% endschema %}

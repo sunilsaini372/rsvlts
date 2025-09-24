@@ -1,0 +1,222 @@
+{% case localization.country.iso_code %}
+  {% when "US", "CA" %}
+    {% assign menu = linklists[settings.mobile_menu] %}
+    {% assign footer_menu = linklists[settings.footer_menu] %}
+  {% when "MX" %}
+    {% assign menu = linklists[settings.mexico_mobile_menu] %}
+    {% assign footer_menu = linklists[settings.mexico_footer_menu] %}
+  {% when "JP" %}
+    {% assign menu = linklists[settings.japan_mobile_menu] %}
+    {% assign footer_menu = linklists[settings.japan_footer_menu] %}
+  {% else %}
+    {% assign menu = linklists[settings.international_mobile_menu] %}
+    {% assign footer_menu = linklists[settings.international_footer_menu] %}
+{% endcase %}
+
+{% capture mobile_nav_footer %}
+<div class="mobile-nav-drawer__footer py-16">
+	<div class="mobile-nav-drawer__sub-menu mt-15">
+		<ul class="mobile-nav__social">
+			{% for link in footer_menu.links %}
+				<li class="mobile-nav__sub-item py-12">
+		      <a href="{{ link.url }}" class="site-header__button font-400 w-full flex justify-between items-center text-black">
+		        {{ link.title }}
+		      </a>
+		    </li>
+			{% endfor %}
+			<li class="mobile-nav__sub-item py-12">
+				<a href="{{routes.account_url}}" class="site-header__button text-black" title="Account" aria-label="Account">{% if customer %}Account{% else %}Log in / Register{% endif %}</a>
+			</li>
+			<li class="mobile-nav__sub-item pt-12">
+				{% render 'country-selector--header', list_id: 'MobileCountryList', mobile: true %}
+			</li>
+		</ul>
+	</div>
+</div>
+{% endcapture %}
+
+
+<s-drawer id="MobileNavDrawer" class="mobile-nav-drawer flex flex-col justify-between p-16" position='left' open="[js-open-mobile-nav]" close="[js-close-mobile-nav]">
+	<button class="hidden" js-close-mobile-nav>Close</button>
+
+	<div class="mobile-nav-drawer__body">
+		<form action="javascript:">
+		  <input id="left-menu" type="checkbox" checked>
+		  <input id="left-menu-reset" type="reset">
+
+		  {% comment %} Child Linklist {% endcomment %}
+		  <nav class="left-navigation">
+		    <main>
+		      <menu>
+		      	{% for link in menu.links %}
+		      		{% assign i = forloop.index %}
+
+			      	<menuitem class="site-header-nav__item border-b border-b-[#BABABA]">	
+								{% if link.links.size > 1 %}
+									<label menulable="{{ link.title }}" for="left-menu-item-{{ i }}" class=" menu-label-first site-header__button site-header__button-mobile w-full flex justify-between items-center py-12 text-black text-14 font-700 max-h-[45px]">
+										{{ link.title }}
+										<div class="w-28 h-auto flex justify-center items-center transform rotate-90">
+											{% render 'icon-chevron' %}
+										</div>
+									</label>
+				          <input id="left-menu-item-{{ i }}" type="checkbox">
+
+				        	{% comment %} Child Linklist {% endcomment %}
+						      <nav class="site-header-nav w-full">
+				            <main>
+											<label for="left-menu-item-{{ i }}" class="site-header__button backtop-first-level whitespace-nowrap w-full flex justify-between items-center py-12 text-black text-14 font-700 text-center border-b border-[#BABABA] max-h-[45px] mb-12">
+												<div class='w-1/3'>
+													<div class="w-28 h-auto flex justify-center items-center transform -rotate-90">
+														{% render 'icon-chevron' %}
+													</div>
+												</div>
+												<div   class="w-1/3"><a href="{{ link.url }}">{{ link.title }}</a></div>
+												<div class=w-1/3></div>
+											</label>
+
+      								{% assign hasChildMegaMenuImage = false %}
+											{% for childlink in link.links %}
+												{% if childlink.object.metafields.seed.mega_menu_image != blank %}
+													{% assign hasChildMegaMenuImage = true %}
+													{% break %}
+												{% endif %}
+											{% endfor %}
+
+				              <menu class="site-header-nav__list grid gap-x-16 grid-cols-3 tabletp:gap-x-32">
+				              	{% for childlink in link.links %}
+				              		{% assign j = forloop.index %}
+
+													{% if childlink.object.metafields.seed.mega_menu_image != blank and link.title != 'FANDOMS' %}
+														<menuitem mmm class="site-header-nav__item font-400 block py-12">
+														  <a menu-mainlabel="{{ link.title }}" class="max-w-[calc(100%-15%)] w-full link-animation whitespace-nowrap text-12 desktop:text-14" href="{{ childlink.url }}">
+													  		{% assign collection_image = childlink.object.metafields.seed.mega_menu_image.value | img_url: '350x' %}
+													  		<div class="w-full mx-auto">
+													  			{% render 'lazy-image', type: 'external' image: collection_image , alt: childlink.object.title %}
+													  		</div>
+														    <p class="text-center whitespace-normal mt-8">{{ childlink.title }}</p>
+														  </a>
+														</menuitem>
+													{% else %}
+                                                    
+                                                        {% if childlink.object.metafields.custom.mega_menu_image != blank and link.title != 'FANDOMS' %}
+                                                          <menuitem mmm class="site-header-nav__item font-400 block py-12">
+														  <a menu-mainlabel="{{ link.title }}" class="max-w-[calc(100%-15%)] w-full link-animation whitespace-nowrap text-12 desktop:text-14" href="{{ childlink.url }}">
+													  		{% assign collection_image = childlink.object.metafields.custom.mega_menu_image.value | img_url: '350x' %}
+													  		<div class="w-full mx-auto">
+													  			{% render 'lazy-image', type: 'external' image: collection_image , alt: childlink.object.title %}
+													  		</div>
+														    <p class="text-center whitespace-normal mt-8">{{ childlink.title }}</p>
+														  </a>
+														</menuitem>
+                                                          {% else %}
+                                                          
+														<menuitem mmmhhh class="site-header-nav__item col-span-3 max-h-[45px]{% if childlink.title contains 'Shop All' and hasChildMegaMenuImage %} border-0{% else %} border-b border-[#BABABA]{% endif %}">
+															{% if childlink.links.size > 1 %}
+																<label second-level-title="{{ childlink.title }}" for="left-menu-item-{{ i }}-{{ j }}" class="childer-title site-header__button w-full flex justify-between items-center text-black text-14 font-700 max-h-[45px] {% if childlink.title contains 'Shop All' and hasChildMegaMenuImage %} pt-12{% else %} py-12{% endif %}">
+																	{{ childlink.title }}
+																	<div class="w-28 h-auto flex justify-center items-center transform rotate-90">
+																		{% render 'icon-chevron' %}
+																	</div>
+																</label>
+																<input id="left-menu-item-{{ i }}-{{ j }}" type="checkbox">
+
+																{% comment %} Grandchild Linklist {% endcomment %}
+							                  <nav class="site-header-nav w-full">
+							                    <main>
+																		<label for="left-menu-item-{{ i }}-{{ j }}" class="site-header__button whitespace-nowrap back__top_second-level w-full flex justify-between items-center py-12 text-black text-14 font-700 text-center border-b border-[#BABABA] max-h-[45px] mb-12">
+																			<div  class="w-1/3 ">
+																				<div class="w-28 h-auto flex justify-center items-center transform -rotate-90">
+																					{% render 'icon-chevron' %}
+																				</div>
+																			</div>
+																			<div  class="w-1/3"><a href="{{ childlink.url }}">{{ childlink.title }}</a></div>
+																			<div class="w-1/3 "></div>
+																		</label>
+
+						                      	{% assign hasGrandChildMegaMenuImage = false %}
+																		{% for grandchildlink in childlink.links %}
+																			{% if grandchildlink.object.metafields.seed.mega_menu_image != blank %}
+																				{% assign hasGrandChildMegaMenuImage = true %}
+																				{% break %}
+																			{% endif %}
+																		{% endfor %}
+
+							                      <menu class="site-header-nav__list grid gap-x-16 grid-cols-3">
+																			{% for grandchildlink in childlink.links %}
+																				{% assign k = forloop.index %}
+
+																				{% if grandchildlink.object.metafields.seed.mega_menu_image != blank %}
+																					<menuitem  class="site-header-nav__item font-400 block py-12">
+																					  <a parent-title="{{ childlink.title }}" class="grand-childer-title max-w-[calc(100%-15%)] mx-auto w-full link-animation whitespace-nowrap text-12 desktop:text-14" href="{{ grandchildlink.url }}">
+																				  		{% assign collection_image = grandchildlink.object.metafields.seed.mega_menu_image.value | img_url: '350x' %}
+																				  		<div class="w-full mx-auto">
+																				  			{% render 'lazy-image', type: 'external' image: collection_image , alt: grandchildlink.object.title %}
+																				  		</div>
+																					    <p class="text-center whitespace-normal mt-8">{{ grandchildlink.title }}</p>
+																					  </a>
+																					</menuitem>
+																				{% else %}
+
+																					{% assign prevLink = k | minus: 2 %}
+																					{% assign prevLinkHasImage = false %}
+																					{% if childlink.links[prevLink].object.metafields.seed.mega_menu_image != blank %}
+																					{% assign prevLinkHasImage = true %}
+																					{% endif %}
+                                                                                    {% if grandchildlink.object.metafields.custom.mega_menu_image != blank %}
+                                                          <menuitem mmm class="site-header-nav__item font-400 block py-12">
+														  <a menu-mainlabel="{{ grandchildlink.title }}" class="max-w-[calc(100%-15%)] w-full link-animation whitespace-nowrap text-12 desktop:text-14" href="{{ grandchildlink.url }}">
+													  		{% assign collection_image = grandchildlink.object.metafields.custom.mega_menu_image.value | img_url: '350x' %}
+													  		<div class="w-full mx-auto">
+													  			{% render 'lazy-image', type: 'external' image: collection_image , alt: childlink.object.title %}
+													  		</div>
+														    <p class="text-center whitespace-normal mt-8">{{ grandchildlink.title }}</p>
+														  </a>
+														</menuitem>
+                                                                                      {% else %}
+																					<menuitem mmmh class="site-header-nav__item col-span-3 max-h-[45px]{% if grandchildlink.title contains 'Shop All' and hasGrandChildMegaMenuImage %} border-0{% else %} border-b border-[#BABABA]{% endif %}{% if grandchildlink.title contains '<!-- start row -->' %} !hidden !desktop:flex{% endif %}{% if prevLinkHasImage %} border-t{% endif %}">
+																						<a mmmm href="{{ grandchildlink.url }}" class="site-header__button w-full flex justify-between items-center text-black text-14 font-700 max-h-[45px] {% if grandchildlink.title contains 'Shop All' and hasGrandChildMegaMenuImage %} pt-12{% else %} py-12{% endif %}">
+																							{{ grandchildlink.title }}
+																						</a>
+																					</menuitem>
+                                                                               {% endif %}
+																				{% endif %}
+																			{% endfor %}
+							                      </menu>
+
+							                      {{ mobile_nav_footer }}
+																		
+							                    </main>
+							                  </nav>
+															{% else %}
+																<a hhhh href="{{ childlink.url }}" class="site-header__button  w-full flex justify-between items-center text-black text-14 font-700 max-h-[45px] {% if childlink.title contains 'Shop All' and hasChildMegaMenuImage %} pt-12{% else %} py-12{% endif %}">
+																	{{ childlink.title }}
+																</a>
+															{% endif %}
+														</menuitem>
+                                                        {% endif %}
+
+                                                     
+													{% endif %}
+				                {% endfor %}
+				              </menu>
+
+											{{ mobile_nav_footer }}
+
+				            </main>
+				          </nav>
+								{% else %}
+									<a href="{{ link.url }}" class="site-header__button site-header__button__first-level w-full flex justify-between items-center py-12 text-black text-14 font-700 max-h-[45px]">
+										{{ link.title }}
+									</a>
+								{% endif %}
+							</menuitem>
+						{% endfor %}
+		      </menu>
+
+					{{ mobile_nav_footer }}
+
+		    </main>
+		  </nav>
+		</form>
+	</div>
+</s-drawer>  <!--mobile-nav-drawer -->
