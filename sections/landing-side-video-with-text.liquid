@@ -1,0 +1,217 @@
+{% comment %}
+  https://cdn.shopify.com/s/files/1/0069/7692/files/hero-bg.png?v=1728136408
+{% endcomment %}
+<script src="{{ 'discount-code-js.js' | asset_url }}" defer="defer"></script>
+{% if section.settings.section_img %}
+  <style>
+
+    .side-video-with-text-main {
+        background-image: url({{section.settings.section_img | img_url:'master'}});
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-position: center;
+          padding-bottom: 20px !Important;
+          padding-top: 0px;
+    }
+  </style>
+{% endif %}
+
+<style>
+    .side-video-with-text-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      padding: 60px 25px;
+      align-items: center;
+  }
+    .side-video-with-text-inner .video-box iframe {
+      width: 100%;
+      min-height: 500px;
+  }
+    .side-video-with-text-inner .button-box a {
+      display: inline-block;
+      border: 1px solid #161515;
+      margin-top: 20px;
+      padding: 12px 48px;
+      color: #161515;
+      min-width: 200px;
+      text-align: center;
+      text-transform: uppercase;
+      transition: all 0.5s ease;
+  }
+    .side-video-with-text-inner .button-box a:hover {
+      background-color: #161515;
+      color: #fff;
+  }
+    .side-video-with-text-inner .desc p {
+      font-size: 16px;
+  }
+
+  .side-video-with-text-main .text-box h2 {
+      text-align: center;
+    font-size: 40px;
+    line-height: 27px;
+        margin-bottom: 25px;
+  }
+  .side-video-with-text-main .text-box .desc p {
+      font-size: 22px;
+    color: #000;
+  }
+  .side-video-with-text-main .text-box .image {
+      width: 90%;
+      margin: 15px auto;
+  }
+  .side-video-with-text-inner .button-box {
+    text-align: center;
+    margin-top: 10px;
+}
+  @media only screen and (max-width: 1440px) {
+    .side-video-with-text-inner .video-box iframe {
+      min-height: 350px;
+  }
+  }
+    @media only screen and (max-width: 991px) {
+    .side-video-with-text-inner {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 25px;
+      align-items: center;
+      padding: 0;
+  }
+  .side-video-with-text-main .text-box h2 {
+    font-size: 28px;
+  }
+  .side-video-with-text-main .text-box .desc p {
+      font-size: 16px;
+  }
+  .side-video-with-text-main.px-16.py-72 {
+      padding: 0;
+  }
+  }
+  @media only screen and (max-width: 574px) {
+    .side-video-with-text-inner .video-box iframe {
+      min-height: 200px;
+              background: transparent;
+  }
+    .side-video-with-text-main .side-video-with-text-inner .text-box.px-16.py-48 {
+    padding: 20px 30px;
+  }
+  }
+     iframe.vimeo-iframe {
+    background: black;
+}
+  @media(min-width: 768px){
+     iframe.vimeo-iframe {
+    min-height: auto !important;
+       height: 450px;
+}
+  }
+ 
+</style>
+<div class="side-video-with-text-main px-16">
+  <div class="side-video-with-text-inner">
+    <div class="video-box">
+      {% assign yt_url = section.settings.yt_video %}
+      {% assign vimeo_url = section.settings.vimeo_video %}
+      {% assign yt_parts = yt_url | split: '=' %}
+      {% assign yt_videoId = yt_parts[1] %}
+      {% if yt_url != blank %}
+        <iframe
+          class="yt-iframe"
+          src="https://www.youtube.com/embed/{{ yt_videoId }}?si=0roDoYidz6kEZtzd"
+          title="YouTube video player"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen
+        ></iframe>
+      {% endif %}
+      {% if yt_url == blank and vimeo_url != blank %}
+        <iframe
+          src="{{ vimeo_url }}"
+          width="100%"
+          frameborder="0"
+          allow="autoplay; fullscreen"
+          allowfullscreen
+          class="vimeo-iframe"
+        >
+        </iframe>
+      {% endif %}
+    </div>
+    <div class="text-box px-16 py-48">
+      <div class="text-box-inner">
+        {% if section.settings.title != blank %}
+          <h2 class="title">{{ section.settings.title }}</h2>
+        {% endif %}
+        {% if section.settings.cs_img %}
+          <img class="image" src="{{ section.settings.cs_img | img_url:'master' }}" alt="test">
+        {% endif %}
+        {% if section.settings.desc != blank %}
+          <div class="desc">{{ section.settings.desc }}</div>
+        {% endif %}
+        {% if section.settings.btn_link != blank %}
+          <div class="button-box">
+            <a class="custom-button" href="{{ section.settings.btn_link }}">
+              {{ section.settings.btn_text }}
+            </a>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Landing video with text",
+  "tag": "section",
+  "settings": [
+     {
+      "type": "image_picker",
+      "id": "section_img",
+      "label": "Section Background Image"
+    },
+    {
+      "type": "text",
+      "id": "yt_video",
+      "label": "Youtube video link"
+    },
+     {
+      "type": "text",
+      "id": "vimeo_video",
+      "label": "Vimeo video link"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title"
+    },
+    {
+      "type": "image_picker",
+      "id": "cs_img",
+      "label": "Logo Image"
+    },
+
+    {
+      "type": "richtext",
+      "id": "desc",
+      "label": "Description"
+    },
+    {
+      "type": "text",
+      "id": "btn_text",
+      "label": "Button text"
+    },
+    {
+      "type": "url",
+      "id": "btn_link",
+      "label": "Button link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Landing video with text"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,47 @@
+<section class="title text-center py-32">
+  {% if section.settings.title != blank %}
+    <h1 class="title-title text-36" style="color: {{ section.settings.title_color }};">
+      {{ section.settings.title }}
+    </h1>
+  {% endif %}
+  {% if section.settings.subtitle != blank %}
+    <h2 class="title-subtitle text-18 font-tradeGothicNext font-700 normal-case" style="color: {{ section.settings.subtitle_color }};">
+      {{ section.settings.subtitle }}
+    </h2>
+  {% endif %}
+</section>
+
+{% schema %}
+  {
+    "name": "Title",
+    "settings": [
+      {
+        "type": "text",
+        "id": "title",
+        "label": "Title"
+      },
+      {
+        "type": "color",
+        "id": "title_color",
+        "label": "Title Color",
+        "default": "#1C2E36"
+      },
+      {
+        "type": "text",
+        "id": "subtitle",
+        "label": "Subtitle"
+      },
+      {
+        "type": "color",
+        "id": "subtitle_color",
+        "label": "Subtitle Color",
+        "default": "#161515"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Title"
+      }
+    ]
+  }
+{% endschema %}

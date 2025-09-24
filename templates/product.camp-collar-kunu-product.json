@@ -1,0 +1,147 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {
+        "size_guide_url": "https://www.rsvlts.com/apps/help-center#hc-kunuflex",
+        "specs_and_care": "<b>Material:</b> Made from our <b> <a href=\"https://www.rsvlts.com/collections/kunuflex\"> KUNUFLEX™ </a> </b>four-way stretch material. It's lighter, softer, and the fit is so damn nice. We won't blame you if you never take it off.\n<br><br>\n<b>Collar:</b> Features a pointed camp collar for a modern look and a relaxed feel\n<br><br>\n<b>Patterns:</b> All of our shirts are unique, which means the exact pattern locations may differ slightly from what's seen in the photo. That's called one-of-a-kind.\n<br><br>\n<b>Colors:</b> We do our best to show you an exact representation, but as everyone views on a different device, it's possible that the colors of the product may differ slightly from what's seen on your screen.\n<br><br>\n<b>Care:</b> Machine wash cold, tumble dry low.\n<br><br>\nImported.",
+        "au_text": "Sign up to find out when this product is available to you"
+      }
+    },
+    "164381865034868885": {
+      "type": "product-recommendations",
+      "settings": {
+        "heading": "YOU MAY ALSO LIKE"
+      }
+    },
+    "product-collection": {
+      "type": "product-collection",
+      "settings": {}
+    },
+    "reviews": {
+      "type": "main-product-reviews",
+      "settings": {}
+    },
+    "1647024770711024c9": {
+      "type": "performance-style",
+      "blocks": {
+        "9e23f802-e3bb-48ed-82aa-45bdfe4711a4": {
+          "type": "style",
+          "settings": {
+            "icon": "shopify://shop_images/breathe_5ed41890-79d2-49a5-beae-7f99a060dfc3.png",
+            "icon_width": "71",
+            "icon_width_mobile": "56",
+            "text": "Breathability",
+            "text_color": "#ffffff"
+          }
+        },
+        "7c1278a2-44ca-452b-99d6-e1ce74f3c3ac": {
+          "type": "style",
+          "settings": {
+            "icon": "shopify://shop_images/stretch_9dd0dba9-24d6-4df1-8f8c-b88e25936b5f.png",
+            "icon_width": "56",
+            "icon_width_mobile": "45",
+            "text": "Stretchable",
+            "text_color": "#ffffff"
+          }
+        },
+        "db19c47e-6509-49ac-8ac4-c05a5110ba7b": {
+          "type": "style",
+          "settings": {
+            "icon": "shopify://shop_images/comfy_e869f466-8d95-4f34-afbc-b6b9504d2527.png",
+            "icon_width": "82",
+            "icon_width_mobile": "65",
+            "text": "Comfy Fit",
+            "text_color": "#ffffff"
+          }
+        },
+        "2fad35f2-0c28-4fe3-a76e-1c64f891aa47": {
+          "type": "style",
+          "settings": {
+            "icon": "shopify://shop_images/moist_087a8d6c-6e73-44f6-b8f6-2f7b7299d26d.png",
+            "icon_width": "65",
+            "icon_width_mobile": "46",
+            "text": "Moisture Tech",
+            "text_color": "#ffffff"
+          }
+        },
+        "708fe5b2-55dd-429a-92ed-3d4f6311abae": {
+          "type": "style",
+          "settings": {
+            "icon": "shopify://shop_images/seam_f2e552ea-f927-4aa6-9369-dec2b1f9fce1.png",
+            "icon_width": "80",
+            "icon_width_mobile": "56",
+            "text": "Comfy Seams",
+            "text_color": "#ffffff"
+          }
+        },
+        "c7945bb2-4e95-4e46-a58a-976e49099421": {
+          "type": "sub_block",
+          "settings": {
+            "background_color": "#f84141",
+            "title": "GET YOUR GEAR, WORRY-FREE",
+            "title_color": "#1c2e36",
+            "text": "<p>Our \"Perfect Fit Guarantee\" means that if your purchase isn't perfect, we'll refund or exchange your item. Buyer does not need to beware here.</p>",
+            "text_color": "#ffffff",
+            "logo_width": "56",
+            "enable_stars": false,
+            "stars": 5,
+            "url": "",
+            "url_text": "",
+            "url_text_color": "#ffffff"
+          }
+        },
+        "744b0c74-5fb0-41fc-a3d8-e97c7b91d6e2": {
+          "type": "sub_block",
+          "settings": {
+            "background_color": "#2f9bca",
+            "title": "",
+            "title_color": "#ffffff",
+            "text": "<p>With over 25,000 5-star reviews on our products, you know that this stuff is legit. We are a happy customer factory.</p>",
+            "text_color": "#ffffff",
+            "logo": "shopify://shop_images/RSVLTS_Logo_-_Bolt_-_White_-_CMYK_copy_2_copy.png",
+            "logo_width": "90",
+            "enable_stars": true,
+            "stars": 5,
+            "url": "shopify://pages/rsvlts-reviews",
+            "url_text": "CHECK OUT THE REVIEWS",
+            "url_text_color": "#ffffff"
+          }
+        }
+      },
+      "block_order": [
+        "9e23f802-e3bb-48ed-82aa-45bdfe4711a4",
+        "7c1278a2-44ca-452b-99d6-e1ce74f3c3ac",
+        "db19c47e-6509-49ac-8ac4-c05a5110ba7b",
+        "2fad35f2-0c28-4fe3-a76e-1c64f891aa47",
+        "708fe5b2-55dd-429a-92ed-3d4f6311abae",
+        "c7945bb2-4e95-4e46-a58a-976e49099421",
+        "744b0c74-5fb0-41fc-a3d8-e97c7b91d6e2"
+      ],
+      "settings": {
+        "background_image": "shopify://shop_images/desktop_95021a57-9f90-4f65-a7e5-bbcf5ffa986c.png",
+        "background_color": "",
+        "title": "THE KUNUFLEX™ SHIRT. A LIFE-CHANGER.",
+        "title_color": "#ffffff",
+        "text": "<p>We've spent years tinkering away on the perfect shirt. And we've done it. </p><p>Our signature KUNUFLEX™ button down is the lightest, softest, stretchiest shirt you'll ever put on. It hugs where it needs to, drapes in the right places, and won't even shrink in the wash. Put it on once and it's the only thing you'll ever want to wear again.</p>",
+        "text_color": "#ffffff"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "164381865034868885",
+    "product-collection",
+    "reviews",
+    "1647024770711024c9"
+  ]
+}

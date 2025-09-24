@@ -1,0 +1,35 @@
+<section class="instagram-embed px-16 py-32">
+  {% if section.settings.title != blank %}
+    <h2 class="instagram-embed__title text-center">
+      {{ section.settings.title }}
+    </h2>
+  {% endif %}
+  {% if section.settings.embed != blank %}
+    <div class="instagram-embed__container mt-16">
+      {{ section.settings.embed }}
+    </div>
+  {% endif %}
+</section>
+
+{% schema %}
+  {
+    "name": "Instagram Embed",
+    "settings": [
+      {
+        "type": "text",
+        "id": "title",
+        "label": "Title"
+      },
+      {
+        "type": "html",
+        "id": "embed",
+        "label": "Embed Code"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Instagram Embed"
+      }
+    ]
+  }
+{% endschema %}

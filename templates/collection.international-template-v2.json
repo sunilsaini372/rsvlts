@@ -1,0 +1,143 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "68767111-2f5c-4e22-9dfe-21dab92a6e1d": {
+      "type": "banner",
+      "settings": {
+        "mobile_bg": false,
+        "video": "",
+        "image_mobile": "shopify://shop_images/Screen_Shot_2023-01-17_at_12.27.20_PM.jpg",
+        "image_desktop": "shopify://shop_images/Screen_Shot_2023-01-17_at_12.26.40_PM.jpg",
+        "gradient": false,
+        "image_legal": "",
+        "mobile_content_x_alignment": "items-center",
+        "mobile_content_y_alignment": "justify-center",
+        "mobile_text_alignment": "text-right",
+        "desktop_content_x_alignment": "items-center",
+        "desktop_content_y_alignment": "justify-center",
+        "desktop_text_alignment": "text-right",
+        "mask": false,
+        "secondary": false,
+        "background_color": "",
+        "title": "",
+        "title_color": "#000000",
+        "cta_url": "",
+        "cta_text": "",
+        "cta_color": "",
+        "cta_off_mobile": false,
+        "cta_off_desktop": false,
+        "text": "",
+        "text_color": "#000000"
+      }
+    },
+    "8e9a17ef-32d8-4a14-aae4-71a1df4a34ac": {
+      "type": "page-about-text-cta",
+      "blocks": {
+        "cb068f9f-bc03-4b6e-8053-41564e41de5b": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "image_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "cb068f9f-bc03-4b6e-8053-41564e41de5b"
+      ],
+      "settings": {
+        "enable_autoplay": true,
+        "autoplay_speed": "7000",
+        "quote": "",
+        "header": "We're proud to announce that RSVLTS has expanded outside of the United States for the first time.",
+        "text": "Yup, RSVLTS is now available in the LOCATION! RSVLTS brands goods will be available first and we will begin rolling out licensed goods in the near future. For now, join our email list and our RSVLTS LOCATION Facebook Group.",
+        "cta_text": "Join RSVLTS Insiders LOCATION",
+        "cta_link": "https://www.facebook.com/groups/rsvlts.australia"
+      }
+    },
+    "shogun-helper": {
+      "type": "shogun-helper",
+      "disabled": true,
+      "settings": {}
+    },
+    "shogun-above": {
+      "type": "shogun-above",
+      "disabled": true,
+      "settings": {}
+    },
+    "c01157be-1a6b-4f85-a611-4d5de37ae341": {
+      "type": "collection-tabs",
+      "blocks": {
+        "d5dc43b6-f531-4bd1-b547-5111478810d7": {
+          "type": "collection",
+          "settings": {
+            "collection": "international-new-arrivals",
+            "title": "New Arrivals",
+            "featured_product": "",
+            "cta_text": "View Products",
+            "featured_collection": "international-new-arrivals",
+            "featured_collection_image": "shopify://shop_images/Flannel.jpg",
+            "logo_svg": "",
+            "featured_collection_header": "",
+            "featured_collection_text": "",
+            "featured_collection_cta_text": "Shop New Arrivals"
+          }
+        },
+        "91b03a3f-46cd-4d8c-83e7-2f3a5fc3f074": {
+          "type": "collection",
+          "settings": {
+            "collection": "international-greatest-hits",
+            "title": "Greatest Hits",
+            "featured_product": "",
+            "cta_text": "View Products",
+            "featured_collection": "international-greatest-hits",
+            "featured_collection_image": "shopify://shop_images/RSVLTS_-_Performance_Hoodies_2022_-_Website_-_Mobile_v1_5770929f-2a56-4c87-9e81-b817d037febf.jpg",
+            "logo_svg": "",
+            "featured_collection_header": "",
+            "featured_collection_text": "",
+            "featured_collection_cta_text": "Shop Greatest Hits"
+          }
+        }
+      },
+      "block_order": [
+        "d5dc43b6-f531-4bd1-b547-5111478810d7",
+        "91b03a3f-46cd-4d8c-83e7-2f3a5fc3f074"
+      ],
+      "settings": {
+        "title": "",
+        "title_color": "#1C2E36",
+        "subtitle": "",
+        "subtitle_color": "#161515"
+      }
+    },
+    "product-grid": {
+      "type": "main-collection-grid",
+      "settings": {
+        "enable_header": false,
+        "enable_cateogry_collections": true,
+        "enable_filtering": true,
+        "enable_sorting": true
+      }
+    },
+    "shogun-below": {
+      "type": "shogun-below",
+      "settings": {}
+    }
+  },
+  "order": [
+    "68767111-2f5c-4e22-9dfe-21dab92a6e1d",
+    "8e9a17ef-32d8-4a14-aae4-71a1df4a34ac",
+    "shogun-helper",
+    "shogun-above",
+    "c01157be-1a6b-4f85-a611-4d5de37ae341",
+    "product-grid",
+    "shogun-below"
+  ]
+}

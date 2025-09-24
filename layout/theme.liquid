@@ -1,0 +1,409 @@
+<!doctype html>
+  <html class="no-js" lang="{{ request.locale.iso_code }}">
+    
+     <head>
+
+     
+      
+<link rel='preconnect dns-prefetch' href='https://api.config-security.com/' crossorigin />
+<link rel='preconnect dns-prefetch' href='https://conf.config-security.com/' crossorigin />
+<link rel='preconnect dns-prefetch' href='https://whale.camera/' crossorigin />
+<link href="https://your-cdn.com/fonts/boldstrom.css" rel="stylesheet">
+<link href="https://cdn.shopify.com/s/files/1/0069/7692/files/Boldstrom.otf?v=1728483118">
+<link rel='preconnect dns-prefetch' href='https://triplewhale-pixel.web.app/' crossorigin />
+<script>
+/* >> TriplePixel :: start*/
+window.TriplePixelData={TripleName:"stadiumstreettees.myshopify.com",ver:"2.12",plat:"SHOPIFY",isHeadless:false},function(W,H,A,L,E,_,B,N){function O(U,T,P,H,R){void 0===R&&(R=!1),H=new XMLHttpRequest,P?(H.open("POST",U,!0),H.setRequestHeader("Content-Type","text/plain")):H.open("GET",U,!0),H.send(JSON.stringify(P||{})),H.onreadystatechange=function(){4===H.readyState&&200===H.status?(R=H.responseText,U.includes(".txt")?eval(R):P||(N[B]=R)):(299<H.status||H.status<200)&&T&&!R&&(R=!0,O(U,T-1,P))}}if(N=window,!N[H+"sn"]){N[H+"sn"]=1,L=function(){return Date.now().toString(36)+"_"+Math.random().toString(36)};try{A.setItem(H,1+(0|A.getItem(H)||0)),(E=JSON.parse(A.getItem(H+"U")||"[]")).push({u:location.href,r:document.referrer,t:Date.now(),id:L()}),A.setItem(H+"U",JSON.stringify(E))}catch(e){}var i,m,p;A.getItem('"!nC`')||(_=A,A=N,A[H]||(E=A[H]=function(t,e,a){return void 0===a&&(a=[]),"State"==t?E.s:(W=L(),(E._q=E._q||[]).push([W,t,e].concat(a)),W)},E.s="Installed",E._q=[],E.ch=W,B="configSecurityConfModel",N[B]=1,O("https://conf.config-security.com/model",5),i=L(),m=A[atob("c2NyZWVu")],_.setItem("di_pmt_wt",i),p={id:i,action:"profile",avatar:_.getItem("auth-security_rand_salt_"),time:m[atob("d2lkdGg=")]+":"+m[atob("aGVpZ2h0")],host:A.TriplePixelData.TripleName,plat:A.TriplePixelData.plat,url:window.location.href,ref:document.referrer,ver:A.TriplePixelData.ver},O("https://api.config-security.com/event",5,p),O("https://whale.camera/live/dot.txt",5)))}}("","TriplePixel",localStorage);
+/* << TriplePixel :: end*/
+</script>
+
+       <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.css">
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick-theme.css">  
+      {% if template contains 'index' %}
+        <link rel="stylesheet" href="{{ 'hero-improved.css' | asset_url }}">
+      {% endif %}
+      <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      <meta name="theme-color" content="">
+
+
+       
+      <link rel="canonical" href="{{ canonical_url }}">
+      <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
+      {% if settings.favicon != blank %}
+      <link rel="shortcut icon" href="{{ settings.favicon | img_url: '32x32' }}" type="image/png">
+      {% endif %}
+      {%- unless settings.type_header_font.system? -%}
+      <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
+      {%- endunless -%}
+      <title>{{ page_title }}</title>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>  
+     
+  
+      {% if page_description %}
+      <meta name="description" content="{{ page_description | escape }}">
+      {% endif %}
+  
+      {% render 'meta-tags-v2' %}
+  
+      {%- comment -%} Redirect Cart Page {%- endcomment -%}
+      {% if template.name == 'cart' %}
+      <script> location.href = '/?viewcart=true' </script>
+      {% endif %}
+  
+      <link rel="stylesheet" href="https://use.typekit.net/zqf2tyu.css">
+  
+      {{ content_for_header }}
+  
+      {{ 'vendor.css' | asset_url | stylesheet_tag }}
+      {{ 'theme.css' | asset_url | stylesheet_tag }}
+      {{ 'custom.css' | asset_url | stylesheet_tag }}
+      <script>
+        window.currency = {
+          symbol: "{{ cart.currency.symbol }}",
+          name: "{{ cart.currency.name }}",
+          code: "{{ cart.currency.iso_code }}"
+        };
+      </script>
+  
+      <script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
+  
+      {% if settings.app_wk_enabled %}
+      {% include 'appmate-wishlist-king' %}
+      {% endif %}
+  
+      {% comment %} Tracking and Authentication {% endcomment %}
+      {% comment %} GOOGLE {% endcomment %}
+      <meta name="google-site-verification" content="Q5tRmqq2k8AC_KsjKK36sEvNarOmwUVH15fhPsLcv-A" />
+     
+      {% render 'digismoothie-candyrack' %}
+    <!-- Twitter conversion tracking base code -->
+<script>
+!function(e,t,n,s,u,a){e.twq||(s=e.twq=function(){s.exe?s.exe.apply(s,arguments):s.queue.push(arguments);
+},s.version='1.1',s.queue=[],u=t.createElement(n),u.async=!0,u.src='https://static.ads-twitter.com/uwt.js',
+a=t.getElementsByTagName(n)[0],a.parentNode.insertBefore(u,a))}(window,document,'script');
+twq('config','nzbj0');
+</script>
+<!-- End Twitter conversion tracking base code -->
+    
+	{{ shop.metafields.loox["global_html_head"] }}
+       
+<!-- Snap Pixel Code -->
+<script type='text/javascript'>
+(function(e,t,n){if(e.snaptr)return;var a=e.snaptr=function()
+{a.handleRequest?a.handleRequest.apply(a,arguments):a.queue.push(arguments)};
+a.queue=[];var s='script';r=t.createElement(s);r.async=!0;
+r.src=n;var u=t.getElementsByTagName(s)[0];
+u.parentNode.insertBefore(r,u);})(window,document,
+'https://sc-static.net/scevent.min.js');
+
+snaptr('init', '16a55c5e-711c-4517-885d-37eb665f7ead', {});
+
+snaptr('track', 'PAGE_VIEW');
+
+</script>
+<!-- End Snap Pixel Code -->
+<script type="text/javascript" src="//script.crazyegg.com/pages/scripts/0116/8486.js" async="async" ></script>
+
+
+
+       
+</head>
+          
+  
+    <body data-template="{{ template }}"  data-optionsize="{{ product.options.size }}" >
+      {% if page.handle == 'military-discount' %}
+      <h1 style="display:none;">Military Discount</h1>
+      {% endif %}
+      {% if page.handle == 'breakfast-balls-golf' %}
+      <h1 style="display:none;">Breakfast Balls Golf</h1>
+      {% endif %}
+      {% if request.path contains 'store-locator' %}
+       <h1 style="display:none;">Store Locator</h1>
+      {% endif %}
+      {% if page.handle == 'about-us' %}
+      <h1 style="display:none;">About Us | {{ shop.name }}</h1>
+      {% endif %}
+      {% if page.handle == 'rewards' %}
+      <h1 style="display:none;">Join Our Rewards Program | {{ shop.name }}</h1>
+      {% endif %}
+     
+      <a class="skip-to-content-link button visually-hidden" href="#MainContent">
+        {{ "accessibility.skip_to_text" | t }}
+      </a>
+{% if template.name contains 'index' %}
+<h1 style="display:none;"><b>Nostalgic Apparel & Official Collabs for Pop Culture Enthusiasts | RSVLTS®️ Official Store</b></h1>
+
+{% endif %}  
+      <account-flow>
+        {% section 'header' %}
+  
+        {% render 'login-modal' %}
+        {% render 'register-modal' %}
+        {% render 'account-drawer' %}
+      </account-flow>
+  
+      {% render 'mobile-nav-drawer' %}
+      {% render 'search-drawer' %}
+      {% render 'cart-drawer' %}
+      {% if settings.enable_quickadd %}
+        {% render 'mobile-quickadd-drawer' %}
+      {% endif %}
+  
+      <main prdpassword="{{ product.metafields.custom.product_password }}" id="MainContent" class="main {% if template == 'product.product-password' %}product_password{% endif %} drawer-background modal-background grid min-h-header tablet:min-h-header-footer template--{{ template.name }}-{{ template.suffix }}" role="main">
+        {% if template == 'product.product-password' %}
+        {% render 'prdpassword' %}
+        {% endif %}
+        {% unless template.name == 'product' %}
+          {% render 'mobile-search' %}
+        {% endunless %}
+        {{ content_for_layout }}
+      </main>
+      
+      {% render 'scroll-to-top' %}
+      {% if template contains 'product'  %}
+        <div style="display: none;">
+        {% section 'recently_view' %}
+        </div>  
+        {% endif %} 
+      {% section 'footer' %}
+      
+      <ul hidden>
+        <li id="a11y-refresh-page-message">{{ 'accessibility.refresh_page' | t }}</li>
+      </ul>
+  
+      {% render 'smile-initializer' %}
+      
+      <script>
+        window.routes = {
+          cart_add_url: '{{ routes.cart_add_url }}',
+          cart_change_url: '{{ routes.cart_change_url }}',
+          cart_update_url: '{{ routes.cart_update_url }}',
+          predictive_search_url: '{{ routes.predictive_search_url }}'
+        };
+      </script>
+      <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.js"></script>
+      <script src="{{ 'vendor.js' | asset_url }}" defer="defer"></script>
+      <script src="{{ 'theme.js' | asset_url }}" defer="defer"></script>
+      <script src="{{ 'custom.js' | asset_url }}" defer="defer"></script>
+      <script src="{{ 'recently.js' | asset_url }}" defer="defer"></script>
+      <script type="application/json" id="ProductJSON">
+  {{ product | json }}
+</script>
+
+<script>
+  $(document).ready(function() {
+
+      // Target the input box with a specific ID
+      
+      $('body').on('click', '.cs-btn-primary', function() {  
+          var isMobile = window.innerWidth <= 768;  
+        if (!isMobile) {
+  // Desktop
+  var b = $('.desktop-search-input').val();
+  if (b !== '') {
+    window.location.href = '/search?q='+b;
+  }
+} else {
+  // Mobile
+  var a = $('.mobile-search-input').val();
+  if (a !== '') {
+    window.location.href = '/search?q='+a;
+  }
+}
+      });
+      $('#desktop-search').on('input keypress', function(event) {
+        // Check if the key pressed is the "Enter" key (key code 13)
+       var a = $(this).val();
+        setTimeout(function() {
+      
+          //$('.cs-btn-primary').attr('href', '');
+         // $('.cs-btn-primary').attr('href', '/search?q=' + a);
+
+          const storefrontAccessToken = '3d09f5c025e6999af0d6970dbc1c0ca2'; // Replace with your actual Storefront token
+          const storeDomain = 'stadiumstreettees.myshopify.com'; // Replace with your actual store URL
+          const searchQuery = a; // Replace with your search query
+          
+          
+          if (!searchQuery) {
+          //alert('Please enter a search term.');
+          } else {
+          $.ajax({
+          url: `https://${storeDomain}/api/2023-10/graphql.json`,
+          method: 'POST',
+          headers: {
+          'Content-Type': 'application/json',
+          'X-Shopify-Storefront-Access-Token': storefrontAccessToken
+          },
+          data: JSON.stringify({
+          query: `
+          {
+          search(query: "${searchQuery}", first: 1) {
+            totalCount
+          }
+          }
+          `
+          }),
+          success: function(response) {
+          const totalCount = response.data.search.totalCount;
+          //alert(`Shopify Search Count for "${searchQuery}": ${totalCount} results`);
+            $('.cs-serch-count').text('('+totalCount+')');
+          },
+          error: function(xhr, status, error) {
+          //console.error('Error:', error);
+          //alert('Error getting search count. Check token and permissions.');
+          }
+          });
+          }
+       
+       
+      }, 1000); 
+        if (event.which == 13) {
+        // alert("Enter key was pressed!");
+          $('#MobileQuickAddDrawer').remove();
+         
+          $('quick-add').remove();
+          $('.cs-cs-search-desktop').trigger('click');
+          event.preventDefault();
+          
+        }
+ 
+        
+      });
+      $('.mobile-search-input').on('input keypress', function(event) {
+        // Check if the key pressed is the "Enter" key (key code 13)
+         var a = $(this).val();
+        setTimeout(function() {
+      
+          //$('.cs-btn-primary').attr('href', '');
+          //$('.cs-btn-primary').attr('href', '/search?q=' + a);
+       
+      }, 800); 
+        if (event.which == 13) {
+          //alert("Enter key was pressed!");
+          $('#MobileQuickAddDrawer').remove();
+          $('quick-add').remove();
+          $('#mobile-search .cs-cs-search').trigger('click');
+          event.preventDefault();
+          
+        }
+
+       
+
+      });
+
+      
+    });
+  // Parse the JSON from the script tag
+  let productData = JSON.parse(document.getElementById('ProductJSON').textContent);
+  
+  // Delete the tags property
+  delete productData.tags;
+  
+  // Convert back to JSON and update the script tag's content
+  document.getElementById('ProductJSON').textContent = JSON.stringify(productData);
+</script>
+      <script src="https://cdn.jsdelivr.net/npm/@loophq/onstore-sdk@latest/dist/loop-onstore-sdk.min.js"></script>
+      <script> 
+      LoopOnstore.init({ 
+          key: "146cb5320cdcdeff39c29d551ea0c349fd88f25b", 
+          attach: ".ajaxcart__checkout" 
+      });
+      </script>
+    
+	{{ shop.metafields.loox["global_html_body"] }}
+  
+  {% if template == 'product.notify-new' %}
+  {% render 'klaviyo-new-popup' %}
+  {% endif %}
+  {% if template == 'product.notify-new-2' %}
+  {% render 'klaviyo-new-popup-2' %}
+  {% endif %} 
+  {% comment %}    
+  {% if template == 'product.notify-new-3' %}
+    {% render 'klaviyo-new-popup-3' %}
+  {% endif %} 
+  {% endcomment %}  
+      {% if product.tags contains 'notify new 3' %}              
+          {% render 'klaviyo-new-popup-3' %}
+{% endif %}
+{% if product.tags contains 'notify new 4' %}              
+          {% render 'klaviyo-new-popup-4' %}
+{% endif %}      
+
+{% if product.tags contains 'notify_meta' %}              
+          {% render 'klaviyo-new-meta' %}
+{% endif %}
+      
+{% if template contains 'collection' %}      
+{% for product in collection.products %}
+  {% if product.tags contains 'notify_meta' and product.metafields.custom.notify_me_form != blank %}              
+          {% render 'klaviyo-new-meta' product: product  %}
+{% endif %}
+      {% endfor %}  
+{% endif %}       
+
+      
+{% for product in collection.products %}
+  {% if product.tags contains 'notify new 3' %}
+        {% render 'klaviyo-new-popup-3' product: product %}
+    {% endif %}
+      {% endfor %}   
+{% if template contains 'collection' %}
+{% for product in collection.products %}
+  {% if product.tags contains 'notify new 4' %}
+        {% render 'klaviyo-new-popup-4' product: product %}
+    {% endif %}
+      {% endfor %} 
+ {% endif %}    
+  {% render 'breadcrumb-js' %}    
+  {% render 'slick-slider-script-css' %}
+       {% render 'rsvlts-mobile-wish-list' %}  
+
+      <script>
+  // Function to update quantity in .cart-item-code
+  function updateCartItemCodeQuantity() {
+    fetch('/cart.js')
+      .then(res => res.json())
+      .then(cart => {
+        const totalQuantity = cart.item_count;
+        document.querySelectorAll('.cart-item-code').forEach(el => {
+          el.textContent = totalQuantity;
+        });
+      });
+  }
+
+  // Run on initial page load
+  document.addEventListener('DOMContentLoaded', () => {
+    updateCartItemCodeQuantity();
+    observeCartChanges();
+  });
+
+
+  // Use a MutationObserver to detect DOM changes in cart (useful for drawers too!)
+  function observeCartChanges() {
+    const target = document.querySelector('.ajaxcart, .ajaxcart__main, .ajaxcart__products'); // adjust to your theme
+
+    if (!target) return;
+
+    const observer = new MutationObserver(() => {
+      setTimeout(updateCartItemCodeQuantity, 300); // slight delay for DOM updates
+    });
+
+    observer.observe(target, {
+      childList: true,
+      subtree: true
+    });
+  }
+
+  // Optional: manual refresh event hook
+  document.addEventListener('cart:refresh', () => {
+    updateCartItemCodeQuantity();
+  });
+</script>
+  </body>
+</html>
+
+

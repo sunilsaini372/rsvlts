@@ -1,0 +1,72 @@
+{% render 'new-collection-carousel-page',
+   title: section.settings.title,
+   title_color: section.settings.title_color,
+   subtitle: section.settings.subtitle,
+   subtitle_color: section.settings.subtitle_color,
+   collection: section.settings.collection,
+   collection_text_color: section.settings.collection_text_color,
+   products_shown: section.settings.number_of_products_shown,
+   collection_cta: section.settings.collection_url_cta, 
+%}
+<style>
+  .slick-dots
+  {
+    position:static !important;
+  }
+</style>
+{% schema %} 
+  {
+    "name": "Collection Carousel Page",
+    "settings": [
+      {
+        "type": "text",
+        "id": "title",
+        "label": "Title"
+      },
+      {
+        "type": "color",
+        "id": "title_color",
+        "label": "Title Color",
+        "default": "#1C2E36"
+      },
+      {
+        "type": "text",
+        "id": "subtitle",
+        "label": "Subtitle"
+      },
+      {
+        "type": "color",
+        "id": "subtitle_color",
+        "label": "Subtitle Color",
+        "default": "#161515"
+      },
+      {
+        "type": "collection",
+        "id": "collection",
+        "label": "Collection"
+      },
+      {
+        "type": "color",
+        "id": "collection_text_color",
+        "label": "Collection Text Color",
+        "default": "#161515"
+      },
+     {
+        "type": "number",
+        "id": "number_of_products_shown",
+        "label": "Number of Products Shown",
+        "default": 12,
+      },
+      {
+        "type": "checkbox",
+        "id": "collection_url_cta",
+        "label": "Show Collection CTA"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Collection Carousel Page"
+      }
+    ]
+  }
+{% endschema %}

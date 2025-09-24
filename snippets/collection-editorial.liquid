@@ -1,0 +1,21 @@
+{% if editorial_image != blank %}  
+  <li class="collection-grid__grid-item collection-grid__grid-item--editorial grid--large" js-products-editorial style="grid-row:3;">
+    <div class="collection-editorial__image flex justify-start items-end h-[80vh] bg-center bg-no-repeat bg-cover" style="background-image: url({{editorial_image}});">
+      {% if editorial_header != blank or editorial_subheader %}
+        <div class="collection-editorial__content text-white w-full p-24 desktop:w-[35%] desktop:px-72 desktop:py-48" {% if editorial_image == blank %}style="color: black"{% endif %}>
+          {% if editorial_header != blank %}
+            <h1 class="collection-editorial__header">{{ editorial_header }}</h1>
+          {% endif %}
+          {% if editorial_subheader %}
+            <p class="collection-editorial__subheader mt-4">{{ editorial_subheader }}</p>
+          {% endif %} 
+          {% if editorial_url != blank %}
+            <div class="flex mt-20">
+              <a href="{{ editorial_url }}" class="btn text-white border-white">{{ editorial_url_text }}</a>
+            </div>
+          {% endif %}
+        </div>
+      {% endif %}
+    </div>
+  </li>
+{% endif %}

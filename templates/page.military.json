@@ -1,0 +1,57 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "blocks": {
+        "7f6e81fb-4ca1-4bab-8e25-5ee559674aa5": {
+          "type": "slide",
+          "settings": {
+            "image_mobile": "shopify://shop_images/Screen_Shot_2022-01-17_at_11.30.29_AM.png",
+            "image_desktop": "shopify://shop_images/Screen_Shot_2022-01-17_at_11.16.41_AM.png",
+            "gradient": false,
+            "mobile_content_x_alignment": "items-center",
+            "mobile_content_y_alignment": "justify-center",
+            "mobile_text_alignment": "text-right",
+            "desktop_content_x_alignment": "items-center",
+            "desktop_content_y_alignment": "justify-center",
+            "desktop_text_alignment": "text-right",
+            "title": "",
+            "title_color": "#000000",
+            "cta_url": "",
+            "cta_text": "",
+            "cta_color": "",
+            "text": "",
+            "text_color": "#000000"
+          }
+        }
+      },
+      "block_order": [
+        "7f6e81fb-4ca1-4bab-8e25-5ee559674aa5"
+      ],
+      "settings": {}
+    },
+    "main": {
+      "type": "page-military",
+      "settings": {
+        "header": "Today (and everyday)  RSVLTS supports our troops",
+        "content": "You may or may not know that 365 days a year we offer an exclusive 25% off sitewide military discount for active-duty and veteran members of our United States Armed Forces.  \n<br><br>\nSimply put, we wouldn't be able to do what we do without the selfless courage of those keeping us safe at home and abroad. It is the least we can do. <br><br> If you wouldn't mind, be sure you spread the word to your family and friends so they can partake. 🇺🇸",
+        "cta_text": "ACCESS MILITARY DISCOUNT",
+        "cta_link": "https://verifypass.com/auth/mil/016b92f11",
+        "terms": "Terms and conditions: Must receive code through the ID system - no exceptions. Discount codes cannot be combined. Cannot be retroactively applied to previous orders. Codes are unique and valid for one purchase only. For future purchases, you will need a fresh code from ID Discount. Limit 1 per customer per 24 hours. Sharing your discount code is not permitted. Do not retrieve a discount code unless you intend to use it immediately. Sharing or harvesting codes will result in permanent ban from ID Discount. Some exclusions apply. Please allow additional 5-7 business days for order to ship. All rights reserved."
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "main"
+  ]
+}

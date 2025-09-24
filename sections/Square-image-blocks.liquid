@@ -1,0 +1,90 @@
+<div class="square-image-blocks landscape:px-16 py-32 px-16">
+  <div class="title-box">
+    <h2 class="text-36 text-center mb-0 leading-none">
+      {{ section.settings.title }}
+    </h2>
+    <div class="square-image-blocks-inner">
+      {% for block in section.blocks %}
+      <div class="square-image-blocks-single">
+        <div class="image-box">
+           <img src="{{ block.settings.image | img_url: 'large' }}" alt="{{ block.settings.image.alt }}" loading="lazy" >
+        </div>
+        <div class="subtitle-box">
+          <div class="subtitle-box-inner">
+          {% if block.settings.link != blank %}
+          <a href="{{ block.settings.link }}" class="overlay">
+          {% endif %}  
+          <h5>
+            {{ block.settings.sub_title }}
+          </h5>
+        {% if block.settings.link != blank %}
+          </a>
+          {% endif %} 
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Square image blocks",
+  "tag": "section",
+  "class": "square-image-blocks-main",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title"
+    }
+  ],
+  "max_blocks": 8,
+  "blocks": [
+     {
+       "name": "image",
+       "type": "image",
+       "settings": [
+         {
+           "type": "image_picker",
+           "id": "image",
+           "label": "Image"
+         },
+         {
+           "type": "text",
+           "id": "sub_title",
+           "label": "Subtitle"
+         },
+         {
+           "type": "url",
+           "id": "link",
+           "label": "Link"
+         }
+         
+       ]
+     }
+  ],
+  "presets": [
+    {
+      "name": "Square image blocks",
+      "settings": {
+        "title": "Title"
+      },
+      "blocks": [
+        {
+          "type": "image"
+        },
+        {
+          "type": "image"
+        },
+        {
+          "type": "image"
+        },
+        {
+          "type": "image"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

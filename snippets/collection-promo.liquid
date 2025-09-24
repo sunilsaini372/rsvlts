@@ -1,0 +1,11 @@
+<li class="collection-grid__grid-item collection-grid__grid-item--promo grid--small" js-products-promo>
+	<div class="w-full h-full overflow-hidden relative">
+		{% if promo_image_url != blank %}
+		<a href="{{ promo_image_url }}" class="block group h-auto">
+		{% endif %}
+		<div class="collection-promo__image flex justify-start items-end w-full h-full bg-cover bg-center bg-no-repeat z-[-1] pt-[calc(100%+32px)]" style="background-image: url({{promo_image}});"></div>
+		{% if promo_image_url != blank %}
+		</a>
+		{% endif %}
+	</div>
+</li>

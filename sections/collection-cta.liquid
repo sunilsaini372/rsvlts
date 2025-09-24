@@ -1,0 +1,132 @@
+<section class="cta-contanier px-16 {% if section.settings.remove_top == true %}pb-32{% else %}py-32{% endif %}">
+  {% if section.settings.title != blank %}
+    <h1 class="cta-title text-36 text-center" style="color: {{ section.settings.title_color }};">
+      {{ section.settings.title }}
+    </h1>
+  {% endif %}
+  {% if section.settings.subtitle != blank %}
+    <h2 class="cta-subtitle text-18 font-tradeGothicNext font-700 normal-case text-center mb-16" style="color: {{ section.settings.subtitle_color }};">
+      {{ section.settings.subtitle }}
+    </h2>
+  {% endif %}
+
+  <div class="cta-grid grid landscape:grid-cols-2 gap-16{% if section.settings.title != blank %} mt-24{% endif %}">
+    {% for block in section.blocks %}
+      {% render 'cta-item',
+         cta_type: "collection-cta",
+         cta_image: block.settings.cta_image,
+         cta_tag: block.settings.cta_tag,
+         cta_text: block.settings.cta_text,
+         cta_text_type: block.settings.cta_text_type,
+         cta_link: block.settings.cta_link,
+         cta_link_text: block.settings.cta_link_text,
+         cta_link_type: block.settings.cta_link_type
+      %}
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+  {
+    "name": "Collection CTA",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "remove_top",
+        "label": "Remove Top Padding",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "title",
+        "label": "Title"
+      },
+      {
+        "type": "color",
+        "id": "title_color",
+        "label": "Title Color",
+        "default": "#1C2E36"
+      },
+      {
+        "type": "text",
+        "id": "subtitle",
+        "label": "Subtitle"
+      },
+      {
+        "type": "color",
+        "id": "subititle_color",
+        "label": "Subtitle Color",
+        "default": "#161515"
+      }
+    ],
+    "blocks": [
+      {
+        "name": "CTA",
+        "type": "cta",
+        "settings": [
+          {
+            "type": "image_picker",
+            "id": "cta_image",
+            "label": "CTA Image"
+          },
+          {
+            "type": "textarea",
+            "id": "cta_text",
+            "label": "CTA Text"
+          },
+          {
+            "type": "select",
+            "id": "cta_text_type",
+            "label": "CTA Text Type",
+            "options": [
+              {
+                "value": "title",
+                "label": "Title"
+              },
+              {
+                "value": "text",
+                "label": "Text"
+              }
+            ]
+          },
+          {
+            "type": "url",
+            "id": "cta_link",
+            "label": "CTA Link"
+          },
+          {
+            "type": "text",
+            "id": "cta_link_text",
+            "label": "CTA Link Text"
+          },
+          {
+            "type": "select",
+            "id": "cta_link_type",
+            "label": "CTA Link Type",
+            "options": [
+              {
+                "value": "button",
+                "label": "Button"
+              },
+              {
+                "value": "text",
+                "label": "Text"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "id": "cta_tag",
+            "label": "CTA Tag"
+          }
+        ]
+      }
+    ],
+    "max_blocks": 2,
+    "presets": [
+      {
+        "name": "Collection CTA"
+      }
+    ]
+  }
+{% endschema %}

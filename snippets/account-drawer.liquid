@@ -1,0 +1,16 @@
+<s-drawer id="AccountDrawer" class="account-drawer w-[213px] p-8" position='right' open="[js-open-account-drawer]" body-open-class="account-drawer-open" close="[js-close-account-drawer]" js-account-drawer>
+  <button class="account-drawer__close w-32 block ml-auto p-8 focus:text-red hover:text-red" js-close-account-drawer>{% render 'icon-close' %}</button>
+  <div class="account-drawer__container text-black">
+    <div class="account-drawer__heading h4 px-8 mb-4">Hi, {{ customer.first_name }}</div>
+    <div class="account-drawer__links text-12 border-t border-b border-gray-dark flex flex-col py-8">
+      <a href="/account" class="account-drawer__link px-8 py-4">My Account</a>
+      <a href="/account/#account-orders" class="account-drawer__link px-8 py-4">My Orders</a>
+      <a href="/account/#account-favorites" class="account-drawer__link px-8 py-4">My Favorites</a>
+      <a href="/account/logout" class="account-drawer__link px-8 py-4">Sign Out</a>
+    </div>
+    <div class="account-drawer__points-wrapper py-12">
+      <div class="account-drawer__points h4 text-16 px-8">YOU HAVE <span class="sweettooth-points-balance"></span> POINTS</div>
+      <a href="#smile-home" class="account-drawer__points-link block account-drawer__link text-12 px-8 py-4">Check My Status</a>
+    </div>
+  </div>
+</s-drawer>

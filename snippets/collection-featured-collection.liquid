@@ -1,0 +1,60 @@
+<li class="collection-grid__grid-item collection-grid__grid-item--featured-product grid--large" js-products-featured-collection>
+  <div class="w-full grid grid-cols-1 gap-16 desktop:grid-cols-2">
+    {% for product in collections[featured_collection_handle].products limit: 1 %}
+      <div class="overflow-hidden relative">
+        {% unless featured_collection_button %}
+        <a href="{{ product.url }}" class="block group h-full">
+        {% endunless %}
+        <div class="collection-featured-product__image flex justify-start items-end w-full h-full bg-cover bg-center bg-no-repeat z-[-1] pt-[125%] group-focus:scale-110 desktop:group-hover:scale-110 transition-transform" style="background-image: url({{ product.images[1] | image_url: width: 1024 }});"></div>
+        {% unless featured_collection_button %}
+        </a>
+        {% endunless %}
+        <div class="collection-featured-product__content text-white w-full p-24 absolute bottom-0 left-0" {% if product.images[1] == blank %}style="color: black"{% endif %}>
+          <div class="product-card__info relative">
+            <div class="product-card__info-top flex justify-between items-center">
+              {% if collection_title or collection.title %}
+                <p class="product-card__collection">
+                  {% if collection_title %}
+                    {{ collection_title }}
+                  {% else %}
+                    {{ collection.title }}
+                  {% endif %}
+                </p>
+              {% endif %}
+            </div>
+            <div class="product-card__info-bottom flex justify-between items-center">
+              <p class="product-card__title font-700">
+                <span class="product-card__title-link">
+                  {% assign title = product.title | replace: '–&nbsp;', ' – ' | split: ' – ' %}
+                  {% if title.size > 1 %}
+                    <span class="block">{{ title[0] }}</span>
+                    <span class="block">{{ title[1] }}</span>
+                  {% else %}
+                    {{ product.title }}
+                  {% endif %}
+                </span>
+              </p>
+            </div>
+            {% if featured_collection_button %}
+              <div class="flex mt-16">
+                <a href="{{ product.url }}" class="btn text-white border-white">Shop Now</a>
+              </div>
+            {% endif %}
+            <div class="product-card__info-top flex justify-between items-center">
+              <div class="product-card__price absolute bottom-0 right-0">
+                {% render 'price', product: product %}
+              </div>
+
+              <div class="loox-rating text-12 desktop:text-16" data-id="{{ product.id }}" data-rating="{{ product.metafields.loox.avg_rating }}" data-raters="{{ product.metafields.loox.num_reviews }}"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+    <div class="grid-cols-2 gap-16 hidden desktop:grid">
+      {% for product in collections[featured_collection_handle].products limit: 4 offset: 1 %}
+        {% render 'product-card' product: product, section_id: section.id, quickadd:true %}
+      {% endfor %}
+    </div>
+  </div>
+</li>

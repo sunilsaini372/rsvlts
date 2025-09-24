@@ -1,0 +1,186 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {
+        "size_guide_url": "https://www.rsvlts.com/apps/help-center#hc-unisex-size-guide-tops-bottoms",
+        "specs_and_care": "<b>Material:</b> Made from 50% bamboo, 50% cotton for a breathable yet durable feel that's impossibly light, soft, and airy.\n <br><br>\n<b>Patterns:</b> All of our shirts are unique, which means the exact pattern locations may differ slightly from what's seen in the photo. That's called one-of-a-kind.\n <br><br>\n<b>Colors:</b>  We do our best to show you an exact representation, but as everyone views on a different device, it's possible that the colors of the product may differ slightly from what's seen on your screen.\n <br><br>\n<b>Care:</b> Machine wash cold with like colors. Do not bleach, soak, or tumble dry. Lay flat or hang dry. Use cool iron only. Do not dry clean.\n<br><br>\n\nImported.",
+        "au_text": "Sign up to find out when this product is available to you",
+        "quote": "",
+        "quote_author": ""
+      }
+    },
+    "1647024770711024c9": {
+      "type": "performance-style",
+      "blocks": {
+        "9e23f802-e3bb-48ed-82aa-45bdfe4711a4": {
+          "type": "style",
+          "settings": {
+            "icon": "shopify://shop_images/breathable.svg",
+            "icon_width": "60",
+            "icon_width_mobile": "50",
+            "text": "Breathable",
+            "text_color": "#ffffff"
+          }
+        },
+        "7c1278a2-44ca-452b-99d6-e1ce74f3c3ac": {
+          "type": "style",
+          "settings": {
+            "icon": "shopify://shop_images/supersoft.svg",
+            "icon_width": "60",
+            "icon_width_mobile": "50",
+            "text": "Super Soft",
+            "text_color": "#ffffff"
+          }
+        },
+        "db19c47e-6509-49ac-8ac4-c05a5110ba7b": {
+          "type": "style",
+          "settings": {
+            "icon": "shopify://shop_images/Preshrunk.svg",
+            "icon_width": "60",
+            "icon_width_mobile": "50",
+            "text": "Preshrunk",
+            "text_color": "#ffffff"
+          }
+        },
+        "2fad35f2-0c28-4fe3-a76e-1c64f891aa47": {
+          "type": "style",
+          "settings": {
+            "icon": "shopify://shop_images/Eco_1.svg",
+            "icon_width": "60",
+            "icon_width_mobile": "50",
+            "text": "Eco Friendly",
+            "text_color": "#ffffff"
+          }
+        },
+        "708fe5b2-55dd-429a-92ed-3d4f6311abae": {
+          "type": "style",
+          "settings": {
+            "icon": "shopify://shop_images/lightweight_74ac9c03-ff47-4082-bfc5-76c6a76bb8e7.svg",
+            "icon_width": "60",
+            "icon_width_mobile": "50",
+            "text": "Lightweight",
+            "text_color": "#ffffff"
+          }
+        },
+        "c7945bb2-4e95-4e46-a58a-976e49099421": {
+          "type": "sub_block",
+          "settings": {
+            "background_image": "shopify://shop_images/red-bg_ac0f1901-3765-4f37-bea0-e59b9a3e69c2.png",
+            "background_color": "",
+            "title": "GET YOUR GEAR, WORRY-FREE",
+            "title_color": "#1c2e36",
+            "text": "<p>Our \"Perfect Fit Guarantee\" means that if your purchase isn't perfect, we'll refund or exchange your item 100%. Buyer does not need to beware here.</p>",
+            "text_color": "#ffffff",
+            "logo_width": "56",
+            "enable_stars": false,
+            "stars": 5,
+            "url": "",
+            "url_text": "",
+            "url_text_color": "#ffffff"
+          }
+        },
+        "744b0c74-5fb0-41fc-a3d8-e97c7b91d6e2": {
+          "type": "sub_block",
+          "settings": {
+            "background_color": "#0a0a0a",
+            "title": "",
+            "title_color": "#ffffff",
+            "text": "<p>With over 25,000 5-star reviews on our products, you know that this stuff is legit. We are a happy customer factory.</p>",
+            "text_color": "#ffffff",
+            "logo": "shopify://shop_images/RSVLTS_Logo_-_Bolt_-_White_-_CMYK_copy_2_copy.png",
+            "logo_width": "56",
+            "enable_stars": true,
+            "stars": 5,
+            "url": "",
+            "url_text": "",
+            "url_text_color": "#ffffff"
+          }
+        }
+      },
+      "block_order": [
+        "9e23f802-e3bb-48ed-82aa-45bdfe4711a4",
+        "7c1278a2-44ca-452b-99d6-e1ce74f3c3ac",
+        "db19c47e-6509-49ac-8ac4-c05a5110ba7b",
+        "2fad35f2-0c28-4fe3-a76e-1c64f891aa47",
+        "708fe5b2-55dd-429a-92ed-3d4f6311abae",
+        "c7945bb2-4e95-4e46-a58a-976e49099421",
+        "744b0c74-5fb0-41fc-a3d8-e97c7b91d6e2"
+      ],
+      "settings": {
+        "background_image": "shopify://shop_images/desktop_95021a57-9f90-4f65-a7e5-bbcf5ffa986c.png",
+        "background_color": "",
+        "title": "BUTTON YOUR TROUBLES AWAY.",
+        "title_color": "#ffffff",
+        "text": "<p>Made from an impossibly soft and airy fabric you'll have to feel to believe, this revolutionary bamboo blend offers the same great fit as our KUNUFLEX™ shirts, has a double-sided sleeve placket for a fashionable flip, and is pre-shrunk to keep post-wash variation to a minimum. And – you spoke, we listened – we've ditched the camp collar for a traditional buttonless one.<br/><br/>It's not just a shirt... it's a state of mind.</p>",
+        "text_color": "#ffffff"
+      }
+    },
+    "164381865034868885": {
+      "type": "product-recommendations",
+      "settings": {
+        "heading": "YOU MAY ALSO LIKE"
+      }
+    },
+    "product-collection": {
+      "type": "product-collection",
+      "settings": {
+        "heading": "More From This Collection"
+      }
+    },
+    "reviews": {
+      "type": "main-product-reviews",
+      "settings": {}
+    },
+    "loox-product-reviews-app-section": {
+      "type": "apps",
+      "blocks": {
+        "loox-product-reviews": {
+          "type": "shopify://apps/loox-reviews/blocks/loox-dynamic-section/5c3b337f-fd14-4df5-b1d6-80ec13e6e28e",
+          "settings": {
+            "only_photos": false,
+            "aggregated": false,
+            "limit": 20,
+            "hide_thumbnails": false,
+            "maxwidth": 1080,
+            "is_sample": true
+          }
+        }
+      },
+      "block_order": [
+        "loox-product-reviews"
+      ],
+      "settings": {}
+    },
+    "8e769964-c130-4d1d-8557-ee10047ff872": {
+      "type": "collection-carousel",
+      "settings": {
+        "title": "Men's Newest Arrivals",
+        "title_color": "#1c2e36",
+        "subtitle": "",
+        "subtitle_color": "#161515",
+        "collection": "mens-new",
+        "collection_text_color": "#161515",
+        "collection_url_cta": true
+      }
+    }
+  },
+  "order": [
+    "main",
+    "1647024770711024c9",
+    "164381865034868885",
+    "product-collection",
+    "reviews",
+    "loox-product-reviews-app-section",
+    "8e769964-c130-4d1d-8557-ee10047ff872"
+  ]
+}

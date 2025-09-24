@@ -1,0 +1,185 @@
+<style>
+input[placeholder="Coupon Code"] {
+    display: none;
+    opacity: 0 !important;
+    height: 0 !important;
+}
+  .hide_from_input {
+    display: none !important;
+  }
+  /* .needsclick:has(> input[placeholder="Select Golf Polo Size.."]) {
+     display: none;
+  } */
+  .discount_code_box {
+    display: none;
+}
+  .enter_discount_code_inner .klaviyo-form input::placeholder {
+     font-family: trade-gothic-next, sans-serif !important;
+  }
+  .enter_discount_code_inner .klaviyo-form input {
+     font-family: trade-gothic-next, sans-serif !important;
+  }
+  .enter_discount_code_inner .klaviyo-form button {
+     font-family: trade-gothic-next, sans-serif !important;
+  }
+  .enter_discount_code_main {
+    position: fixed;
+    top: 0;
+    z-index: 9;
+    width: 100%;
+    height: 100%;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background-color: #0000008c;
+    left: 0;
+}
+  .enter_discount_code_main_open {
+    display: flex;
+  }
+  .discount_shipping_address_hide {
+    position: fixed;
+    top: 0;
+    z-index: 9;
+    width: 100%;
+    height: 100%;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background-color: #0000008c;
+    left: 0;
+  }
+  .discount_shipping_address_open {
+    display: flex;
+  }
+  .enter_discount_code_inner {
+    width: 100%;
+    max-width: 450px;
+    background-color: #fff;
+    border-radius: 5px;
+    padding: 30px 40px;
+    position: relative;
+    text-align: center;
+    transition: max-width 1s ease;
+}
+.enter_discount_code_inner.increase_width {
+    max-width: 750px;
+}  
+ .enter_discount_code_inner span.close {
+    position: absolute;
+    right: 10px;
+    top: 0px;
+    font-size: 35px;
+    display: block;
+    line-height: 1;
+    rotate: 45deg;
+    cursor: pointer;
+}
+  input#discountCodeInput {
+    width: 100%;
+    border: 1px solid #ccc;
+    color: #000;
+    padding: 8px;
+    text-align: left;
+    margin-top: 10px;
+    font-size: 16px;
+    border-radius: 3px;
+}
+ input#discountCodeInput+span.alert {
+    width: 100%;
+    display: block;
+    text-align: left;
+    color: #e40712;
+}
+  button#submitCode {
+    margin-top: 10px;
+    background-color: #e40712;
+    width: 100%;
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    padding: 10px;
+    border-radius: 3px;
+    text-transform: uppercase;
+}
+
+
+@media only screen and (max-width: 574px) {
+ 
+  .enter_discount_code_inner {
+    padding: 30px 15px;
+}
+  .enter_discount_code_inner .klaviyo-form input::placeholder {
+     font-size: 12px !important
+  }
+  .enter_discount_code_inner .klaviyo-form input {
+     font-size: 12px !important
+  }
+}
+
+</style>
+
+<div class="discount_code_box"></div>
+  <div class="enter_discount_code_main">
+    <div class="enter_discount_code_inner">
+      <span class="close">+</span>
+      <div class="enter_discount_box">
+        <h2 style="font-size:2.25rem;">ENTER PRIZE CODE</h2>
+        <input type="text" id="discountCodeInput" placeholder="Enter code here">
+        <button id="submitCode">Submit</button>
+      </div>
+    </div>
+  </div>
+  <div class=" discount_shipping_address_hide">
+    <div class="enter_discount_code_inner">
+      <span class="close">+</span>
+      <div class="enter_discount_box">
+        <h3 class="free_gift_name"></h3>
+        
+        {% comment %}
+        <h2>Enter your shipping address</h2>
+        <div class="klaviyo-form-VL4Tzw"></div>
+        {% endcomment %}
+        <div class="klaviyo-form-XPrhTC"></div>
+        {% comment %}
+        <input type="text" id="discountCodeInput" placeholder="Enter code here">
+        <button id="submitCode">Submit</button>
+        {% endcomment %}
+      </div>
+    </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    // Use jQuery to call the AJAX request and append the data to the div
+    $(document).ready(function() {
+        // AJAX call to fetch discount codes
+        $.ajax({
+            url: 'https://rsvlts.store/api/discount-codes?cache=' + new Date().getTime(), // The PHP file that fetches data
+            type: 'GET', // GET method to fetch data
+            dataType: 'json', // Expecting JSON data
+            success: function(response) {
+                // Loop through the response (the data)
+                response.forEach(function(item) {
+                    // Create a new div for each discount code
+                    var discountDiv = $('<div class="discount_code_single"></div>');
+                    
+                    // Add attributes to store ID, discountName, and discountCode
+                    discountDiv.attr('discountID', item.ID);
+                    discountDiv.attr('discountName', item.discountName);
+                    discountDiv.attr('discountCode', item.discountCode);
+                    
+                    // Display the ID, discount name, and code
+                    // discountDiv.text('ID: ' + item.ID + ' - ' + item.discountName + ' - ' + item.discountCode);
+                    discountDiv.text(item.ID);  // or display all values here
+
+                    // Append the created div to the parent div
+                    $('.discount_code_box').append(discountDiv);
+                });
+            },
+            error: function(xhr, status, error) {
+                console.error("Error fetching data: ", error);
+            }
+        });
+    });
+</script>

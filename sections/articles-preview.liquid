@@ -1,0 +1,44 @@
+<section class="articles-preview px-8 pt-20 pb-48 tabletl:pb-64">
+  <h2 class="articles-preview__title text-center mb-16 tabletl:mb-32">{{ section.settings.title }}</h2>
+  <ul class="articles-preview__articles-container flex flex-wrap justify-start tabletp:justify-center">
+    {% assign count = 0 %}
+    {% for preview_article in blog.articles %}
+      {% if preview_article.tags contains article.tags[0] and preview_article.id != article.id %}
+        <li class="articles-preview__article relative overflow-hidden m-8 w-[calc(50%-16px)] tabletp:w-[calc(25%-16px)]">
+          {% render 'article-card', article: preview_article, tag: preview_article.tags[0] %}
+        </li>
+        {% assign count = count | plus: 1 %}
+        {% if count == 4 %}
+          {% break %}
+        {% endif %}
+      {% endif %}
+    {% endfor %}
+
+    {% if count == 0 %}
+      {% for preview_article in blog.articles %}
+        {% if preview_article.id != article.id %}
+          <li class="articles-preview__article relative overflow-hidden m-8 w-[calc(50%-16px)] tabletp:w-[calc(25%-16px)]">
+            {% render 'article-card', article: preview_article, tag: preview_article.tags[0] %}
+          </li>
+          {% assign count = count | plus: 1 %}
+          {% if count == 4 %}
+            {% break %}
+          {% endif %}
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+  </ul>
+</section>
+
+{% schema %}
+{
+  "name": "Articles Preview",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title"
+    }
+  ]
+}
+{% endschema %}

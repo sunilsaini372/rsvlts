@@ -1,0 +1,53 @@
+{% unless product.metafields.loox.reviews != blank %}
+<h2 class="product-reviews__title text-blue text-center text-30 desktop:text-36">Reviews</h2>
+{% endunless %}
+<div id="looxReviews" class="looxReviews max-w-[1700px] mx-auto" data-product-id="{{product.id}}" class="loox-reviews-default">{{ product.metafields.loox.reviews }}</div><br>
+
+<script>
+	function waitForElm(selector) {
+		return new Promise(resolve => {
+			if (document.querySelector(selector)) {
+				return resolve(document.querySelector(selector));
+			}
+			const observer = new MutationObserver(mutations => {
+				if (document.querySelector(selector)) {
+					resolve(document.querySelector(selector));
+					observer.disconnect();
+				}
+			});
+			observer.observe(document.body, {
+				childList: true,
+				subtree: true
+			});
+		});
+	}
+
+	waitForElm('#looxReviewsFrame').then((iframe) => {
+		iframe.addEventListener("load", function() {
+			// const cssLink = document.createElement("link");
+			// cssLink.href = "//cdn.shopify.com/s/files/1/0069/7692/t/378/assets/theme.css?v=33869699264254442921671650417"; 
+			// cssLink.rel = "stylesheet"; 
+			// cssLink.type = "text/css"; 
+			// const iframe = document.getElementById('looxReviewsFrame');
+			// console.log(iframe);
+			// console.log(iframe.document);
+			// console.log(iframe.document.head);
+			// iframe.document.head.appendChild(cssLink);
+		});
+	});
+</script>
+
+{% schema %}
+  {
+    "name": "Product review",
+    "tag": "section",
+    "class": "spaced-section py-24",
+    "settings": [
+    ],
+    "presets": [
+      {
+        "name": "Product review"
+      }
+    ]
+  }
+{% endschema %}

@@ -1,0 +1,129 @@
+<div class="page-about-text-cta max-w-screen-widescreen mx-auto {% if section.settings.padding_half == true %}pb-32 px-16{% else %}py-48 px-16{% endif %}">
+  {%- capture carousel_options -%}
+    {
+      "cellAlign": "left",
+      {%- if section.settings.enable_autoplay -%}
+      "autoPlay": {{ section.settings.autoplay_speed }},
+      {%- endif -%}
+      "wrapAround": true,
+      "lazyLoad": true
+    }
+  {%- endcapture -%}
+  <s-carousel data-options='{{carousel_options}}'>
+    <div class="page-about-text-cta__blocks" js-carousel>
+      {% for block in section.blocks %}
+        {% assign image = block.settings.image | img_url: 'master' %}
+
+        {% if block.settings.image_url != blank %}
+          <a href="{{block.settings.image_url}}" class="page-about-text-cta__logo block w-[25%] px-8 desktop:px-12" js-carousel-slide>
+            {% render 'lazy-image', type: 'external', image: image, carousel: true %} 
+          </a>
+        {% else %}
+          <div class="page-about-text-cta__logo w-[25%] px-8 desktop:px-12" js-carousel-slide>
+            {% render 'lazy-image', type: 'external', image: image, carousel: true %} 
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </s-carousel>
+
+  <div class="page-about-text-cta__content text-center {% if section.settings.no_margin == true %}{% else %}mt-36{% endif %}">
+      <h4 class="page-about-text-cta__quote text-blue-dark">{{section.settings.quote}}</h4>
+      <h2 class="page-about-text-cta__header  {% if section.settings.no_margin == true %}{% else %}pt-16{% endif %} pb-8 text-blue-dark">{{section.settings.header}}</h2>
+      <p class="page-about-text-cta__text pb-16 max-w-[820px] mx-auto leading-normal">{{section.settings.text}}</p>
+      <a href="{{section.settings.cta_link}}" class="page-about-text-cta__btn inline-block btn btn--black max-w-max mx-auto" aria-label="{{section-settings.cta_text}}" title="{{section-settings.cta_text}}">
+          {{section.settings.cta_text}}
+      </a>   
+  </div>
+</div>
+
+
+{% schema %}
+{
+  "name": "About Image Text",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Logo Carousel Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_autoplay",
+      "label": "Enable Autplay",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "padding_half",
+      "label": "Reduce Padding on top",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "autoplay_speed",
+      "label": "Autoplay Speed",
+      "default": "7000",
+      "info": "Time in milliseconds"
+    },
+    {
+      "type": "header",
+      "content": "Text Content"
+    },
+    {
+        "type": "text",
+        "id": "quote",
+        "label": "Quote"
+    },
+    {
+      "type": "checkbox",
+      "id": "no_margin",
+      "label": "No Margin Top on Quote",
+      "default": false
+    },
+    {
+        "type": "text",
+        "id": "header",
+        "label": "Header"
+    },
+    {
+        "type": "text",
+        "id": "text",
+        "label": "Text"
+    },
+    {
+        "type": "text",
+        "id": "cta_text",
+        "label": "CTA Text"
+    },
+    {
+        "type": "url",
+        "id": "cta_link",
+        "label": "CTA Link"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "Partner Logo",
+      "type": "image",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Partner Logo"
+        },
+        {
+          "type": "url",
+          "id": "image_url",
+          "label": "URL"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "About Image Text"
+    }
+  ]
+}
+{% endschema %}

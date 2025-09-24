@@ -1,0 +1,103 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "68767111-2f5c-4e22-9dfe-21dab92a6e1d": {
+      "type": "banner",
+      "disabled": true,
+      "settings": {
+        "top_title": "",
+        "mobile_bg": false,
+        "video": "",
+        "image_mobile": "shopify://shop_images/RSVLTS-UK.jpg",
+        "image_desktop": "shopify://shop_images/RSVLTS---ShredFlex-Base-Layers---Website---Desktop-v1.jpg",
+        "gradient": false,
+        "image_legal": "",
+        "mobile_content_x_alignment": "items-center",
+        "mobile_content_y_alignment": "justify-center",
+        "mobile_text_alignment": "text-right",
+        "desktop_content_x_alignment": "items-center",
+        "desktop_content_y_alignment": "justify-center",
+        "desktop_text_alignment": "text-right",
+        "mask": false,
+        "secondary": false,
+        "background_color": "",
+        "title": "",
+        "title_color": "#000000",
+        "cta_url": "",
+        "cta_text": "",
+        "cta_color": "",
+        "cta_color_background": "",
+        "cta_color_hover": "",
+        "cta_color_background_hover": "",
+        "cta_off_mobile": false,
+        "cta_off_desktop": false,
+        "text": "",
+        "text_color": "#000000"
+      }
+    },
+    "8e9a17ef-32d8-4a14-aae4-71a1df4a34ac": {
+      "type": "page-about-text-cta",
+      "blocks": {
+        "cb068f9f-bc03-4b6e-8053-41564e41de5b": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "image_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "cb068f9f-bc03-4b6e-8053-41564e41de5b"
+      ],
+      "disabled": true,
+      "settings": {
+        "enable_autoplay": true,
+        "padding_half": false,
+        "autoplay_speed": "7000",
+        "quote": "",
+        "no_margin": false,
+        "header": "We're proud to announce that RSVLTS has expanded outside of the United States for the first time.",
+        "text": "Yup, RSVLTS is now available in the United Kingdom! RSVLTS brands goods will be available first and we will begin rolling out licensed goods in the near future. For now, join our email list and our RSVLTS United Kingdom Facebook Group.",
+        "cta_text": "Join RSVLTS Insiders United KIngdom",
+        "cta_link": "https://www.facebook.com/groups/rsvlts.australia"
+      }
+    },
+    "shogun-helper": {
+      "type": "shogun-helper",
+      "settings": {}
+    },
+    "shogun-above": {
+      "type": "shogun-above",
+      "settings": {}
+    },
+    "product-grid": {
+      "type": "main-collection-grid",
+      "settings": {
+        "enable_header": true,
+        "enable_cateogry_collections": true,
+        "enable_filtering": true,
+        "enable_sorting": true
+      }
+    },
+    "shogun-below": {
+      "type": "shogun-below",
+      "settings": {}
+    }
+  },
+  "order": [
+    "68767111-2f5c-4e22-9dfe-21dab92a6e1d",
+    "8e9a17ef-32d8-4a14-aae4-71a1df4a34ac",
+    "shogun-helper",
+    "shogun-above",
+    "product-grid",
+    "shogun-below"
+  ]
+}

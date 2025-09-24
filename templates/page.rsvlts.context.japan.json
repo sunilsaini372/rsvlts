@@ -1,0 +1,36 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "page.rsvlts.json",
+  "context": {
+    "market": "japan"
+  },
+  "sections": {
+    "f7c6ca2d-85fd-4619-a40f-e4f4aeb20295": {
+      "settings": {},
+      "blocks": {
+        "slide_yxUrUe": {
+          "disabled": true,
+          "settings": {}
+        }
+      }
+    },
+    "1657039058282f8138": {
+      "settings": {},
+      "blocks": {
+        "b5cf02c1-bd5e-4c5d-9673-85dd18b30019": {
+          "settings": {
+            "featured_collection_image": "shopify://shop_images/Sub-Banner_bea2547e-7cd7-4305-b53b-efba944b8908.jpg"
+          }
+        }
+      }
+    }
+  }
+}

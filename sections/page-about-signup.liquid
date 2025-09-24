@@ -1,0 +1,22 @@
+<div class="page-about-signup bg-blue-light mask--top mask--secondary">
+  <div class="page-about-signup-content flex flex-col desktop:flex-row items-center justify-center py-72 desktop:mt-32">
+    <h2 class="font-tradeGothicNext  text-[32px] text-white tracking-widest desktop:mr-32">{{section.settings.header}}</h2>
+    <div class="page-about-signup__form desktop:w-1/3">
+      <div class="klaviyo-form-R2UGQe my-8 max-w-[450px] mx-auto landscape-all:ml-0 landscape-all:mr-auto"></div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+  {
+    "name": "About Signup",
+    "tag": "section",
+    "settings": [
+      {
+        "type": "text",
+        "id": "header",
+        "label": "Header"
+      }
+    ]
+  }
+{% endschema %}

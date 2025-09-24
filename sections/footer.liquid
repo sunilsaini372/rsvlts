@@ -1,0 +1,137 @@
+<footer class="footer relative bg-blue-medium text-white pt-40 overflow-hidden landscape-all:pt-24 tabletl:px-16">
+  <div class="footer__bg absolute w-[130%] left-[-15%] top-1/2 -translate-y-1/2 landscape-all:w-full landscape-all:left-0 z-0">
+    {% render 'icon-footer-bg' %}
+  </div>
+
+  <div class="footer__main-wrapper landscape-all:flex relative z-[1]">
+    <div class="footer__signup-wrapper text-center px-16 landscape-all:w-1/2 landscape-all:text-left">
+      <div class="footer__logo w-[110px] mx-auto landscape-all:mr-auto landscape-all:ml-0 landscape-all:mt-20">
+        {% render 'icon-logo-footer' %}
+      </div>
+      <h2 class="footer-signup__title !text-[48px] mt-12 landscape-all:!text-[36px]">{{ section.settings.signup_title }}</h2>
+      <p class="footer-signup__subtitle text-blue-light">{{ section.settings.signup_subtitle }}</p>
+      <div class="klaviyo-form-R2UGQe my-8 max-w-[450px] mx-auto landscape-all:ml-0 landscape-all:mr-auto"></div>
+      <p class="footer-signup__comment text-12 mb-16">{{ section.settings.signup_comment }}</p>
+    </div>
+    <div class="footer__nav-wrapper px-16 flex landscape-all:w-1/2">
+      <ul class="footer__linklist--left-col footer__linklist w-1/2">
+        <div class="footer-linklist__title h4 mb-12 landscape-all:mb-4">{{ section.settings.linklist_one.title }}</div>
+        {% for link in linklists[section.settings.linklist_one].links %}
+          <li class="footer-linklist__link uppercase mb-24 landscape-all:mb-8"><a href="{{ link.url }}" class="footer-linklist__link-url link-animation !text-14 landscape-all:!text-12">{{ link.title }}</a></li>
+        {% endfor %}
+      </ul>
+      <div class="footer__linklist--right-col w-1/2">
+        <ul class="footer__linklist">
+          <div class="footer-linklist__title h4 mb-12 landscape-all:mb-4">{{ section.settings.linklist_two.title }}</div>
+          {% for link in linklists[section.settings.linklist_two].links %}
+            <li class="footer-linklist__link uppercase mb-24 landscape-all:mb-8"><a href="{{ link.url }}" class="footer-linklist__link-url link-animation !text-14 landscape-all:!text-12">{{ link.title }}</a></li>
+          {% endfor %}
+        </ul>
+        <div class="footer__linklist--social-media">
+          {% if section.settings.social_linklist_title != blank %}
+            <div class="footer-linklist__title h4 mb-12 landscape-all:mb-8">{{ section.settings.social_linklist_title }}</div>
+          {% endif %}
+          
+          <div class="footer-linklist__sns-wrapper flex flex-wrap">
+            {% if settings.social_link_facebook != blank %}
+              <a href="{{ settings.social_link_facebook }}" class="footer-linklist__sns w-32 mr-12 mb-12 landscape-all:mr-16 landscape-all:w-32 desktop:hover:opacity-80" target="_blank" rel="noreferrer noopener" title="Facebook">
+                {% render 'icon-facebook' %}
+              </a>
+            {% endif %}
+            {% if settings.social_link_twitter != blank %}
+              <a href="{{ settings.social_link_twitter }}" class="footer-linklist__sns w-32 mr-12 mb-12 landscape-all:mr-16 landscape-all:w-32 desktop:hover:opacity-80" target="_blank" rel="noreferrer noopener" title="Twitter">
+                {% render 'icon-twitter' %}
+              </a>
+            {% endif %}
+            {% if settings.social_link_instagram != blank %}
+              <a href="{{ settings.social_link_instagram }}" class="footer-linklist__sns w-32 mr-12 mb-12 landscape-all:mr-16 landscape-all:w-32 desktop:hover:opacity-80" target="_blank" rel="noreferrer noopener" title="Instagram">
+                {% render 'icon-instagram' %}
+              </a>
+            {% endif %}
+            {% if settings.social_link_youtube != blank %}
+              <a href="{{ settings.social_link_youtube }}" class="footer-linklist__sns w-32 mr-12 mb-12 landscape-all:mr-16 landscape-all:w-32 desktop:hover:opacity-80" target="_blank" rel="noreferrer noopener" title="Instagram">
+                {% render 'icon-youtube' %}
+              </a>
+            {% endif %}
+            {% if settings.social_link_tiktok != blank %}
+              <a href="{{ settings.social_link_tiktok }}" class="footer-linklist__sns w-32 mb-12 landscape-all:w-32 desktop:hover:opacity-80" target="_blank" rel="noreferrer noopener" title="Instagram">
+                {% render 'icon-tiktok' %}
+              </a>
+            {% endif %}
+          </div>
+          
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="footer__separator h-[1px] bg-gray landscape-all:mx-16 landscape-all:mt-20 landscape-all:bg-white"></div>
+
+  <div class="footer__extra-info-wrapper p-16 flex flex-wrap justify-between landscape-all:justify-end relative z-[1]">
+    <span class="footer__extra-link link-animation !text-14 landscape-all:!text-12 landscape-all:mr-20 {% if forloop.last == true %}w-full text-center mt-48 landscape-all:w-auto landscape-all:m-0{% endif %} cursor-pointer" data-acsb-custom-trigger="true">Accessibility</span>
+    {% for block in section.blocks %}
+      {% if forloop.index == 2 %}
+        <span class="footer__copyright landscape-all:hidden">&copy;{{ "now" | date: "%Y" }} RSVLTS</span>
+      {% endif %}
+      <a href="{{ block.settings.extra_link_url }}" class="footer__extra-link link-animation !text-14 landscape-all:!text-12 landscape-all:mr-20 {% if forloop.last == true %}w-full text-center mt-48 landscape-all:w-auto landscape-all:m-0{% endif %}">{{ block.settings.extra_link_title }}</a>
+    {% endfor %}
+    <span class="footer__copyright hidden landscape-all:block text-12">&copy;{{ "now" | date: "%Y" }} RSVLTS</span>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "max_blocks": 3,
+  "settings": [
+    {
+      "type": "text",
+      "id": "signup_title",
+      "label": "Email Sign Up Title"
+    },
+    {
+      "type": "text",
+      "id": "signup_subtitle",
+      "label": "Email Sign Up Subtitle"
+    },
+    {
+      "type": "text",
+      "id": "signup_comment",
+      "label": "Email Sign Up Comment"
+    },
+    {
+      "type": "link_list",
+      "id": "linklist_one",
+      "label": "Navigation 1"
+    },
+    {
+      "type": "link_list",
+      "id": "linklist_two",
+      "label": "Navigation 2"
+    },
+    {
+      "type": "text",
+      "id": "social_linklist_title",
+      "label": "Social Media Nav Title"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "Footer Extra Link",
+      "type": "link",
+      "settings": [
+        {
+          "type": "text",
+          "id": "extra_link_title",
+          "label": "Title"
+        },
+        {
+          "type": "url",
+          "id": "extra_link_url",
+          "label": "URL"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

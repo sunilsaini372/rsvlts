@@ -1,0 +1,72 @@
+<style>
+ p.afterpay_main_box {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+}
+  span.afterpay_more_info {
+    margin-left: 5px;
+    text-decoration: underline;
+    cursor:pointer;
+}
+  span.afterpay_more_info img {
+    width: 16px;
+    display: block;
+    margin-top: 3px;
+}
+  .afterpay_popup_main {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    left: 0;
+    background: #000000c2;
+    z-index: 9;
+    height: 100%;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+}
+  .afterpay_popup_main_open {
+    display: flex;
+  }
+.afterpay_popup_inner {
+    width: 100%;
+    max-width: 596px;
+    position: relative;
+} 
+.afterpay_popup_inner span.afterpay_close {
+    position: absolute;
+    right: 15px;
+    top: 15px;
+    width: 20px;
+    cursor: pointer;
+} 
+@media(max-width: 768px){
+  span.afterpay_more_info {
+    margin-left: 4px;
+}
+  .afterpay_popup_inner {
+    max-width: 380px;
+}
+p.afterpay_main_box {
+    font-size: 12px;
+}  
+}  
+</style>
+{% assign price = totalPrice | divided_by: division  %}
+{% assign formattedPrice = price | money_with_currency %}
+<p class="inline-block w-auto afterpay_main_box">Pay in 4 interest free payments of <span class="price">{{formattedPrice}}</span>{{ 'logo-afterpay-black.png' | asset_url | img_tag: 'Afterpay Badge', 'w-auto float-right ml-[5px] h-[24px] cart_after_pay_img' }}
+  {% comment %}                                                                                                        
+  {{ 'afterpay-badge.png' | asset_url | img_tag: 'Afterpay Badge', 'w-auto float-right ml-[5px] h-[24px]' }}
+  {% endcomment %}  
+  <span class="afterpay_more_info">{% comment %}More info{% endcomment %}<img src="https://cdn.shopify.com/s/files/1/0069/7692/files/Image-1_1.jpg?v=1720345356"></span>
+  </p>
+  <div class="afterpay_popup_main">
+    <div class="afterpay_popup_inner">
+      <span class="afterpay_close">
+        <img src="https://cdn.shopify.com/s/files/1/0069/7692/files/close.png?v=1719039181">
+      </span>
+      <img src="https://cdn.shopify.com/s/files/1/0069/7692/files/us-popup-medium.png?v=1719037666">
+    </div>
+  </div>

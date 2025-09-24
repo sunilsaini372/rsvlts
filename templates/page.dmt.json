@@ -1,0 +1,338 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "56a0f2ab-bf6d-4b36-8a95-2c93ff5cba5c": {
+      "type": "hero",
+      "blocks": {
+        "e8bfd560-9666-4bf4-a881-8f254b82f19e": {
+          "type": "slide",
+          "disabled": true,
+          "settings": {
+            "video": "https://player.vimeo.com/video/1065951558?autoplay=1",
+            "gradient": false,
+            "image_legal": "",
+            "mobile_content_x_alignment": "items-center",
+            "mobile_content_y_alignment": "justify-center",
+            "mobile_text_alignment": "text-left",
+            "desktop_content_x_alignment": "items-start",
+            "desktop_content_y_alignment": "justify-end",
+            "desktop_text_alignment": "text-left",
+            "title": "Welcome to RSVLTS (Yes, it's rose-uh-velts)",
+            "title_color": "#ffffff",
+            "cta_url": "shopify://collections/new-arrivals",
+            "cta_text": "Shop New Arrivals",
+            "cta_color": "#00263a",
+            "cta_color_background": "#ffffff",
+            "cta_color_hover": "",
+            "cta_color_background_hover": "",
+            "cta_off_mobile": false,
+            "cta_off_desktop": false,
+            "text": "",
+            "text_color": "#000000"
+          }
+        },
+        "slide_48P6Ax": {
+          "type": "slide",
+          "settings": {
+            "video": "",
+            "image_mobile": "shopify://shop_images/Mobile_1_1528ab34-d16d-4d92-a831-f952a4b19436.jpg",
+            "image_desktop": "shopify://shop_images/Desktop_2_a7aedc75-6b3b-4a42-ac27-871fce29c1a6.jpg",
+            "gradient": false,
+            "image_legal": "",
+            "mobile_content_x_alignment": "items-center",
+            "mobile_content_y_alignment": "justify-end",
+            "mobile_text_alignment": "text-right",
+            "desktop_content_x_alignment": "items-center",
+            "desktop_content_y_alignment": "justify-end",
+            "desktop_text_alignment": "text-right",
+            "title": "",
+            "title_color": "#000000",
+            "cta_url": "shopify://collections/athletic-wear",
+            "cta_text": "Shop NOW",
+            "cta_color": "#ffffff",
+            "cta_color_background": "#00263a",
+            "cta_color_hover": "#00263a",
+            "cta_color_background_hover": "#ffffff",
+            "cta_off_mobile": false,
+            "cta_off_desktop": false,
+            "text": "",
+            "text_color": "#000000"
+          }
+        }
+      },
+      "block_order": [
+        "e8bfd560-9666-4bf4-a881-8f254b82f19e",
+        "slide_48P6Ax"
+      ],
+      "settings": {
+        "enable_autoplay": true,
+        "autoplay_speed": "7000"
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "hide_title": false
+      }
+    },
+    "collection_tabs_MXKtab": {
+      "type": "collection-tabs",
+      "blocks": {
+        "collection_LwbpBN": {
+          "type": "collection",
+          "settings": {
+            "collection": "lined-training-shorts",
+            "title": "Training Shorts",
+            "featured_product": "",
+            "cta_text": "Shop NOW",
+            "featured_collection": "lined-training-shorts",
+            "featured_collection_image": "shopify://shop_images/Sub-Banner_4.jpg",
+            "enable_gradient": false,
+            "logo_svg": "",
+            "featured_collection_header": "",
+            "featured_collection_text": "",
+            "featured_collection_cta_text": "Shop Lined Shorts"
+          }
+        },
+        "collection_CTg8Nb": {
+          "type": "collection",
+          "settings": {
+            "collection": "athletic-tops",
+            "title": "Athletic Tops",
+            "featured_product": "",
+            "cta_text": "Shop NOW",
+            "featured_collection": "athletic-tops",
+            "featured_collection_image": "shopify://shop_images/active_wear_sub_banner.jpg",
+            "enable_gradient": true,
+            "logo_svg": "",
+            "featured_collection_header": "",
+            "featured_collection_text": "",
+            "featured_collection_cta_text": "Shop All Tops"
+          }
+        },
+        "collection_PNDHFg": {
+          "type": "collection",
+          "settings": {
+            "collection": "athletic-accessories",
+            "title": "Accessories",
+            "featured_product": "",
+            "cta_text": "Shop NOW",
+            "featured_collection": "athletic-accessories",
+            "featured_collection_image": "shopify://shop_images/accessory_subbanner.jpg",
+            "enable_gradient": true,
+            "logo_svg": "",
+            "featured_collection_header": "",
+            "featured_collection_text": "",
+            "featured_collection_cta_text": "Shop All Accessories"
+          }
+        }
+      },
+      "block_order": [
+        "collection_LwbpBN",
+        "collection_CTg8Nb",
+        "collection_PNDHFg"
+      ],
+      "settings": {
+        "title": "YOUR BEST FIT FORWARD ",
+        "title_color": "#1c2e36",
+        "subtitle": "",
+        "subtitle_color": "#161515",
+        "hide_featured": true
+      }
+    },
+    "landing_side_video_with_text_CFx7fF": {
+      "type": "landing-side-video-with-text",
+      "custom_css": [
+        ".side-video-with-text-main {background-color: black; color: white;}",
+        ".side-video-with-text-main .text-box .desc p {color: white;}"
+      ],
+      "settings": {
+        "yt_video": "",
+        "vimeo_video": "https://player.vimeo.com/video/1065951558?h=18052e8f37&badge=0&autopause=0&player_id=0&app_id=58479&autoplay=1&loop=1&background=1",
+        "title": "Game. Changed.",
+        "desc": "<p>Whether you're a lifelong gym rat or just starting your fitness journey, put your best fit forward with Dare Mighty Things Athletic Wear. Backed by years of obsessive testing, innovating, and pushing the limits of performance apparel as we know it, this meticulously engineered line of fun, bold designs represents a revolution in workout gear.</p>",
+        "btn_text": "Shop Athletic Wear",
+        "btn_link": "shopify://collections/athletic-wear"
+      }
+    },
+    "square_image_blocks_Jzw9bE": {
+      "type": "Square-image-blocks",
+      "blocks": {
+        "image_pUwxmj": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Landing_Page_4x5_-_Slide_01_V1.jpg",
+            "sub_title": "",
+            "link": "shopify://products/brick-v2-lined-training-shorts"
+          }
+        },
+        "image_VUD6bP": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Landing_Page_4x5_-_Slide_02.jpg",
+            "sub_title": "",
+            "link": "shopify://products/the-tag-v1-lined-training-shorts"
+          }
+        },
+        "image_fUr8g6": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Landing_Page_4x5_-_Slide_03.jpg",
+            "sub_title": "",
+            "link": "shopify://products/tectonic-v1-lined-training-shorts"
+          }
+        },
+        "image_iLRKpK": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Landing_Page_4x5_-_Slide_04_v3.jpg",
+            "sub_title": "",
+            "link": "shopify://collections/athletic-wear"
+          }
+        }
+      },
+      "block_order": [
+        "image_pUwxmj",
+        "image_VUD6bP",
+        "image_fUr8g6",
+        "image_iLRKpK"
+      ],
+      "settings": {
+        "title": ""
+      }
+    },
+    "76c917ca-8a41-4043-85e9-e45994d7f96d": {
+      "type": "shop-collection",
+      "blocks": {
+        "efe8b06e-ef5b-44cf-97b4-1886f42c47c9": {
+          "type": "collection",
+          "settings": {
+            "collection": "hybrid-shorts",
+            "image": "shopify://shop_images/Landing_Page_1x1_-_Slide_01_-_V1.jpg",
+            "collection_title": "LINED TRAINING SHORTS",
+            "collection_cta_text": "Shop Now"
+          }
+        },
+        "e715e5d1-6ec6-4e3b-8ca1-ecebaec1ba9b": {
+          "type": "collection",
+          "settings": {
+            "collection": "marvel",
+            "image": "shopify://shop_images/Landing_Page_1x1_-_Slide_02_-_V2.jpg",
+            "collection_title": "ATHLETIC WEAR",
+            "collection_cta_text": "Shop Now"
+          }
+        },
+        "b43b17a0-59ee-40fb-907b-ca03fbb7f76d": {
+          "type": "collection",
+          "settings": {
+            "collection": "nickelodeon",
+            "image": "shopify://shop_images/Landing_Page_1x1_-_Slide_03_-_V2_1.jpg",
+            "collection_title": "ACCESSORIES",
+            "collection_cta_text": "Shop Now"
+          }
+        }
+      },
+      "block_order": [
+        "efe8b06e-ef5b-44cf-97b4-1886f42c47c9",
+        "e715e5d1-6ec6-4e3b-8ca1-ecebaec1ba9b",
+        "b43b17a0-59ee-40fb-907b-ca03fbb7f76d"
+      ],
+      "disabled": true,
+      "settings": {
+        "title": "",
+        "title_color": "#1c2e36",
+        "subtitle": "",
+        "subtitle_color": "#161515"
+      }
+    },
+    "performance_style_KFP8Cm": {
+      "type": "performance-style",
+      "settings": {
+        "background_color": "#000000",
+        "title": "Welcome To RSVLTS",
+        "title_color": "#ffffff",
+        "text": "<p>RSVLTS is an apparel brand born from a love of sports, pop culture, and above all, having a kickass time. Founded in Hoboken, New Jersey, by two Seton Hall alumni, we create high-quality apparel for the bold and fun, who aren't afraid to show a little personality.</p>",
+        "text_color": "#ffffff"
+      }
+    },
+    "1657056881402d217c": {
+      "type": "featured-reviews",
+      "blocks": {
+        "92ed9156-863a-4385-8493-770cceb208b4": {
+          "type": "Review",
+          "settings": {
+            "image": "shopify://shop_images/VJ_WNa5_2_mid.jpg",
+            "name": "Casey M. [Verified Review)",
+            "quote": "<p>I bought this shirt for my boyfriend and he loved it! This was his first shirt from the brand and the fabric was different than other shirts he has but he really likes it! And the pattern was so fun!</p>",
+            "stars": 5
+          }
+        },
+        "30b11b6d-3b5a-438f-84b6-4b006b5ef89e": {
+          "type": "Review",
+          "settings": {
+            "image": "shopify://shop_images/EJNRtC-t3_mid.jpg",
+            "name": "Mike H. [Verified Review]",
+            "quote": "<p>The lightsabers POP against the black background. Beautiful shirt for such an iconic battle.</p>",
+            "stars": 5
+          }
+        },
+        "a15ae545-b6ae-4a44-8286-957321407c3b": {
+          "type": "Review",
+          "settings": {
+            "image": "shopify://shop_images/Screen_Shot_2022-07-05_at_5.38.01_PM.jpg",
+            "name": "Aaron L. [Verified Review]",
+            "quote": "<p>I wore this shirt the entire day of an amusement park… no undershirt needed… it just was pure comfort.. I’m converting my upper attire to all RSVLT shirts.</p>",
+            "stars": 5
+          }
+        }
+      },
+      "block_order": [
+        "92ed9156-863a-4385-8493-770cceb208b4",
+        "30b11b6d-3b5a-438f-84b6-4b006b5ef89e",
+        "a15ae545-b6ae-4a44-8286-957321407c3b"
+      ],
+      "disabled": true,
+      "settings": {
+        "title": "Don't Just Take Our Word...",
+        "title_color": "#1c2e36",
+        "subtitle": "10,000+ 5-Star Ratings, And Counting.",
+        "subtitle_color": "#161515",
+        "cta_link": "",
+        "cta_text": ""
+      }
+    },
+    "new_collection_carousel_page_G3rNjJ": {
+      "type": "new-collection-carousel-page",
+      "settings": {
+        "title": "You May Also Like",
+        "title_color": "#1c2e36",
+        "subtitle": "",
+        "subtitle_color": "#161515",
+        "collection": "the-athletic-club",
+        "collection_text_color": "#161515",
+        "number_of_products_shown": 12,
+        "collection_url_cta": true
+      }
+    }
+  },
+  "order": [
+    "56a0f2ab-bf6d-4b36-8a95-2c93ff5cba5c",
+    "main",
+    "collection_tabs_MXKtab",
+    "landing_side_video_with_text_CFx7fF",
+    "square_image_blocks_Jzw9bE",
+    "76c917ca-8a41-4043-85e9-e45994d7f96d",
+    "performance_style_KFP8Cm",
+    "1657056881402d217c",
+    "new_collection_carousel_page_G3rNjJ"
+  ]
+}

@@ -1,0 +1,39 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "page.bfcm.json",
+  "context": {
+    "market": "us"
+  },
+  "sections": {
+    "227c8d2e-9127-4495-8d60-aab861c982a8": {
+      "settings": {},
+      "blocks": {
+        "76d0e85c-a6d4-43a7-97a8-a293fe502e87": {
+          "settings": {
+            "image_mobile": "shopify://shop_images/RSVLTS_Cyber_Monday_2024_Landing_Page_4x5_d60c6aa3-4dcf-4524-a8d2-4739616e77f5.jpg",
+            "image_desktop": "shopify://shop_images/RSVLTS_Cyber_Monday_2024_Landing_Page.jpg",
+            "cta_off_mobile": false
+          }
+        }
+      }
+    },
+    "b2f06b50-a6ca-4c29-97b2-ffd10ce21af9": {
+      "settings": {},
+      "blocks": {
+        "2b946e75-ba67-4e9a-82e9-7c1e10d7571a": {
+          "settings": {
+            "featured_collection_image": "shopify://shop_images/RSVLTS_-_Cyber_Monday_2024_-_Web_-_Secondary_Banner_Optimized.gif"
+          }
+        }
+      }
+    }
+  }
+}

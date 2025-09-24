@@ -1,0 +1,216 @@
+<style>
+  .page-width_recently-viewed .slick-dots li button {
+    width: 10px;
+    height: 10px;
+    border: 1px solid #000;
+    display: inline-block;
+    padding: 0;
+    border-radius: 100%;
+    margin: 0 4px;
+}
+  .page-width_recently-viewed .slick-dots li.slick-active button {
+    background-color: #000;
+}
+  .page-width_recently-viewed ul.slick-dots {
+    bottom: 10px;
+}
+  .page-width_recently-viewed .slick-dots li {
+    width: unset;
+    height: unset;
+    margin: 0;
+}
+  .page-width_recently-viewed .slick-dots li button:before {
+    display: none;
+}
+  h2.product-recommendations__heading.h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+  .recently-viewed li.grid__item_box {
+    padding: 10px;
+}
+  .recently-viewed .slick-track {
+     margin:0;
+  }
+  .page-width_recently-viewed {
+    overflow-x: hidden;
+    padding: 0 44px;
+}
+  .page-width_recently-viewed .price-item.price-item--regular {
+    font-size: 16px;
+    margin-top: 12px;
+}
+.page-width_recently-viewed  h3.card__heading.h5 {
+    text-transform: unset;
+    margin-bottom: 20px;
+}
+.page-width_recently-viewed a.full-unstyled-link {
+    font-size: 16px;
+    font-family: 'trade-gothic-next';
+    font-weight: 700;
+    color: #000;
+    margin-top: 8px;
+    display: block;
+}
+ .page-width_recently-viewed button.slick-arrow {
+    background-image: url(https://cdn.shopify.com/s/files/1/0069/7692/files/arrow.svg?v=1725990174);
+    width: 34px;
+    height: 34px;
+    background-size: cover;
+    top: 37%;
+}
+  .page-width_recently-viewed button.slick-arrow:before {
+     display: none;
+  }
+  .page-width_recently-viewed button.slick-prev {
+    rotate: -90deg;
+}
+   .page-width_recently-viewed button.slick-next {
+    rotate: 90deg;
+}
+  .page-width_recently-viewed button.slick-disabled {
+    opacity: 0.2;
+    cursor: no-drop;
+}
+@media(max-width:950px){
+  .page-width_recently-viewed {
+    overflow-x: hidden;
+    padding: 0;
+}
+.page-width_recently-viewed a.full-unstyled-link {
+    font-size: 12px;
+    font-family: 'trade-gothic-next';
+    color: #000;
+}  
+.page-width_recently-viewed .price-item.price-item--regular {
+    font-size: 12px;
+}  
+.recently-viewed li.grid__item_box {
+    padding: 5px;
+}  
+.recently-viewed h3.card__heading.h5 {
+    margin-bottom: 15px;
+}  
+}  
+</style>
+<div class="page-width_recently-viewed">
+    <h2 class="product-recommendations__heading h2">{{ section.settings.heading | escape }}</h2>
+    <ul class="recently-viewed" >
+    <!-- Recently viewed products will appear here -->
+    </ul>
+</div>
+
+<script>
+function setRecentlyViewedProducts() {
+  const productData = {
+    productTitle: '{{ product.title }}',
+    productTitlePart1: '{{ product.title | replace: '–&nbsp;', ' – ' | split: ' – ' | first }}',
+    productTitlePart2: '{{ product.title | replace: '–&nbsp;', ' – ' | split: ' – ' | last }}',
+    productImg: '{{ product.featured_media | image_url: width: 533 }}',
+    imgWidth:'{{ product.featured_media.width }}',
+    imgHeight:'{{ product.featured_media.height }}',
+    productPrice: '{{ product.price | money_with_currency }}',
+    productUrl: '{{ product.url }}',
+    productImageAltText: '{{ product.featured_media.alt | escape }}',
+    productFirst: '{{ product.variants.first.id }}',
+    productvander: '{{ product.vendor }}'
+  };
+
+  // Retrieve stored products from localStorage
+  const localData = localStorage.getItem("recentlyViewedProduct");
+  let viewedProducts = localData ? JSON.parse(localData) : [];
+
+  // Check if the current product already exists in the viewedProducts list
+  const isAlreadyViewed = viewedProducts.some(product => product.productTitle === productData.productTitle);
+
+  // If the product is not already viewed, add it
+  if (!isAlreadyViewed) {
+    // Add the new product
+    viewedProducts.push(productData);
+
+    // Keep only the last 20 products
+    if (viewedProducts.length > 12) {
+      viewedProducts.shift();  // Remove the first (oldest) product
+    }
+
+    // Save the updated list back to localStorage
+    localStorage.setItem("recentlyViewedProduct", JSON.stringify(viewedProducts));
+  }
+}
+
+setRecentlyViewedProducts();
+
+function getRecentlyViewedProducts() {
+  const productData = JSON.parse(localStorage.getItem("recentlyViewedProduct"));
+  const recentlyViewedHtml = [];
+  productData.map(item => {
+    const productTitleHtml = item.productTitlePart1 && item.productTitlePart2 ? 
+      `<span class="block">${item.productTitlePart1}</span><span class="block">${item.productTitlePart2}</span>` : 
+      item.productTitle;
+
+    recentlyViewedHtml.unshift(`
+    <li class="grid__item_box" hide="${item.productUrl}" style="margin-bottom: 40px;">
+      <div class="card-wrapper underline-links-hover">
+        <div class="card card--standard card--media" style="--ratio-percent: 100%;">
+          <div class="card__inner color-background-2 gradient ratio" style="--ratio-percent: 100%;">
+            <div style="position:static" class="card__media">
+              <div class="media media--transparent media--hover-effect">
+                <a class="full-unstyled-link" href="${item.productUrl}">
+                  <img class="motion-reduce" src="${item.productImg}" width="${item.imgWidth}" height="${item.imgHeight}" loading="lazy" alt="${item.productImageAltText}"/>
+                </a>
+              </div>
+            </div>
+          </div>
+          <div class="card__content">
+            <div class="card__information">
+              <h3 class="card__heading h5">
+                <a class="full-unstyled-link" href="${item.productUrl}">
+                  ${productTitleHtml}
+                </a>
+              </h3>
+              <p class="text-12 desktop:text-14 font-300"> ${item.productvander}</p>
+              <div class="card-information">
+                <div class="price">
+                  <div class="price__container">
+                    <div class="price-item price-item--regular">
+                      ${item.productPrice}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </li>
+    `);
+  });
+  const newProductData = `${recentlyViewedHtml.join("")}`;
+  const fullContent = document.getElementsByClassName("recently-viewed");
+  fullContent[0].innerHTML = newProductData;
+}
+
+document.addEventListener("DOMContentLoaded", function (event) {
+  getRecentlyViewedProducts();
+});
+</script>
+
+{% schema %}
+  {
+    "name": "Recent Products",
+    "class": "recent-view-main",
+    "settings": [
+      {
+      "type": "text",
+      "id": "heading",
+      "default": "Recently Viewed",
+      "label": "Title"
+    }
+    ],
+    "presets": [
+    {
+      "name": "Recent Products"
+    }
+  ]
+  }
+{% endschema %}

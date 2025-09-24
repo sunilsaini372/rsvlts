@@ -1,0 +1,43 @@
+{% if cta_link != blank %}
+  <a class="cta__item relative overflow-hidden block group" href="{{ cta_link }}">
+{% else %}
+  <div class="cta_item relative">
+{% endif %}
+  {% if cta_image != blank %}
+    <div class="cta-item__img min-h-[calc(100vw-32px)] landscape:min-h-[calc(100vw/3.2)]">
+      <div class="{% if cta_type == 'field-notes' %}cta-item__img-fieldnotes{% else %}cta-item__img-collection{% endif %} bg-cover bg-center absolute h-full w-full group-focus:scale-110 desktop:group-hover:scale-110 transition-transform" style="background-image: url({{ cta_image | img_url: 'master' }});"></div>
+    </div>
+  {% endif %}
+  {% if cta_tag != blank %}
+    <div class="cta-item__tag absolute top-16 left-16 bg-gray-light rounded-[4px] text-[10px] px-36 py-8">
+      {{ cta_tag }}
+    </div>
+  {% endif %}
+  <div class="cta-item__content absolute bottom-24 w-full px-16 text-white">
+    {% if cta_text != blank %}
+      {% if cta_text_type == 'title' %}
+        <h2 class="cta-item__text title text-center mb-12 leading-none">
+          {{ cta_text }}
+        </h2>
+      {% else %}
+        <p class="cta-item__text text text-18 mb-12">
+          {{ cta_text }}
+        </p>
+      {% endif %}
+    {% endif %}
+    {% if cta_link_text != blank %}
+      <button class="cta-item__link block {% if cta_link_type == 'button' %}btn btn--white w-max mx-auto group-focus:text-black desktop:group-hover:text-black group-focus:bg-white desktop:group-hover:bg-white{% else %}link text-12 uppercase font-700 group-focus:text-gray desktop:group-hover:text-gray{% endif %}">
+        {{ cta_link_text }}
+        {% if cta_link_type == 'text' %}
+          <span class="cta-item__link--icon inline-block rotate-[225deg] leading-none ml-4 pb-4">
+            &angrt;
+          </span>
+        {% endif %}
+        </button>
+    {% endif %}
+  </div>
+{% if cta_link != blank %}
+  </a>
+{% else %}
+  </div>
+{% endif %}

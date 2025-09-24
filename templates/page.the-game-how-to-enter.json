@@ -1,0 +1,682 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "hide_title": false
+      }
+    },
+    "banner_CwcAPC": {
+      "type": "banner",
+      "disabled": true,
+      "settings": {
+        "top_title": "",
+        "mobile_bg": false,
+        "video": "",
+        "image_mobile": "shopify://shop_images/desktop_95021a57-9f90-4f65-a7e5-bbcf5ffa986c.png",
+        "image_desktop": "shopify://shop_images/desktop_95021a57-9f90-4f65-a7e5-bbcf5ffa986c.png",
+        "gradient": false,
+        "image_legal": "",
+        "mobile_content_x_alignment": "items-center",
+        "mobile_content_y_alignment": "justify-center",
+        "mobile_text_alignment": "text-left",
+        "desktop_content_x_alignment": "items-center",
+        "desktop_content_y_alignment": "justify-center",
+        "desktop_text_alignment": "text-left",
+        "mask": true,
+        "secondary": false,
+        "background_color": "",
+        "title": "HOW TO ENTER",
+        "title_color": "#ffffff",
+        "cta_url": "",
+        "cta_text": "",
+        "cta_color": "",
+        "cta_color_background": "",
+        "cta_color_hover": "",
+        "cta_color_background_hover": "",
+        "cta_off_mobile": false,
+        "cta_off_desktop": false,
+        "text": "Okay, so you have your new Breakfast Balls game, now what? Within the game packaging, a special card will be enclosed with a unique code. To enter you will first need to scratch off the code and visit www.breakfastballs.com/thegame during the entry period and complete the registration form. Once you are registered and your code is entered just hit enter and you will be the instant winner of one of our many prizes. Also, all entries will automatically be entered into a Bonus Grand Prize* drawing at the end of the year. See below for more details and complete rules & regulations, and if you wish to participate without making a purchase may do so by mailing a self-addressed stamped envelope to a PO Box (address TBD)",
+        "text_color": "#ffffff"
+      }
+    },
+    "title_with_text_CF3y9d": {
+      "type": "title_with_text",
+      "disabled": true,
+      "settings": {
+        "title": "",
+        "title_color": "#1c2e36",
+        "desc": "",
+        "desc_color": "#161515"
+      }
+    },
+    "title_with_text_pQ83XH": {
+      "type": "title_with_text",
+      "disabled": true,
+      "settings": {
+        "title": "Various Prizes (unique to your game card)",
+        "title_color": "#1c2e36",
+        "desc": "<ul><li>Breakfast Balls Hat </li><li>Breakfast Balls Headcover  </li><li>Breakfast Ball Polo </li><li>Breakfast Balls Q-Zip  </li><li>(3) Breakfast Balls Polos (various quantities)</li><li>Breakfast Balls Bag</li></ul>",
+        "desc_color": "#031038"
+      }
+    },
+    "title_with_text_9wXrBX": {
+      "type": "title_with_text",
+      "disabled": true,
+      "settings": {
+        "title": "Hashbrown Rules",
+        "title_color": "#1c2e36",
+        "desc": "<p>Let’s make it a little more interesting. Whoever has the highest Breakfast Balls™ score at the end of the round, wins.</p>",
+        "desc_color": "#031038"
+      }
+    },
+    "title_with_text_yGGLEh": {
+      "type": "title_with_text",
+      "disabled": true,
+      "settings": {
+        "title": "Sunny Side Up Version",
+        "title_color": "#1c2e36",
+        "desc": "<p>All of the same rules apply, but in this version of Hash Browns, you have the ability to get back into the game after you have lost your Breakfast Ball. If a player who is already out of the game wins a hole outright (ties don’t count) they are back in the game and can begin scoring again on the next hole. There is no limit on how many times a player can re-enter the game. </p>",
+        "desc_color": "#031038"
+      }
+    },
+    "performance_style_iNHjFk": {
+      "type": "performance-style",
+      "blocks": {
+        "sub_block_FpPftJ": {
+          "type": "sub_block",
+          "settings": {
+            "background_color": "#dc143c",
+            "title": "Bonus Grand Prize*",
+            "title_color": "#ffffff",
+            "text": "<p>Trip for 2 to a major golf tournament* - Flights & Event Tickets covered by the brand. Hotel stipend provided <br/></p><p>*Whoa, what in Cinderalla Boy’s name?! That’s right, no purchase necessary for this grand prize…all entries will automatically be entered into a drawing that will take place in December</p>",
+            "text_color": "#ffffff",
+            "logo_width": "56",
+            "enable_stars": false,
+            "stars": 5,
+            "url": "",
+            "url_text": "",
+            "url_text_color": "#ffffff"
+          }
+        },
+        "sub_block_LGXUA8": {
+          "type": "sub_block",
+          "settings": {
+            "background_color": "#00bae5",
+            "title": "Complete Rules & Regulations",
+            "title_color": "#ffffff",
+            "text": "<p>lift legal copy from DJA</p>",
+            "text_color": "#ffffff",
+            "logo_width": "56",
+            "enable_stars": false,
+            "stars": 5,
+            "url": "",
+            "url_text": "",
+            "url_text_color": "#ffffff"
+          }
+        }
+      },
+      "block_order": [
+        "sub_block_FpPftJ",
+        "sub_block_LGXUA8"
+      ],
+      "disabled": true,
+      "settings": {
+        "background_color": "#031038",
+        "title": "Various Prizes (unique to your game card)",
+        "title_color": "#ffffff",
+        "text": "<ul><li>Breakfast Balls Hat </li><li>Breakfast Balls Headcover  </li><li>Breakfast Ball Polo </li><li>Breakfast Balls Q-Zip  </li><li>(3) Breakfast Balls Polos (various quantities)</li><li>Breakfast Balls Bag</li></ul>",
+        "text_color": "#ffffff"
+      }
+    },
+    "collection_cta_Me8ffa": {
+      "type": "collection-cta",
+      "blocks": {
+        "cta_U3FkyG": {
+          "type": "cta",
+          "settings": {
+            "cta_image": "shopify://shop_images/BBalls_Americana_-_Desktop.jpg",
+            "cta_text": "To the Game main page",
+            "cta_text_type": "title",
+            "cta_link": "shopify://pages/breakfast-balls-the-game",
+            "cta_link_text": "",
+            "cta_link_type": "button",
+            "cta_tag": ""
+          }
+        },
+        "cta_MCmx8e": {
+          "type": "cta",
+          "settings": {
+            "cta_image": "shopify://shop_images/Breakfast_Balls_-_Americana_-_Flamingos_-_Polo_006.jpg",
+            "cta_text": "To How to Play Page",
+            "cta_text_type": "title",
+            "cta_link": "shopify://pages/the-game-how-to-play",
+            "cta_link_text": "",
+            "cta_link_type": "button",
+            "cta_tag": ""
+          }
+        }
+      },
+      "block_order": [
+        "cta_U3FkyG",
+        "cta_MCmx8e"
+      ],
+      "disabled": true,
+      "settings": {
+        "remove_top": true,
+        "title": "",
+        "title_color": "#1c2e36",
+        "subtitle": "",
+        "subititle_color": "#161515"
+      }
+    },
+    "performance_style_r7YRYM": {
+      "type": "performance-style",
+      "blocks": {
+        "sub_block_36kiJy": {
+          "type": "sub_block",
+          "settings": {
+            "background_color": "#f84141",
+            "title": "Hashbrown Rules",
+            "title_color": "#ffffff",
+            "text": "<p>Let’s make it a little more interesting. Whoever has the highest Breakfast Balls™ score at the end of the round, wins.</p>",
+            "text_color": "#ffffff",
+            "logo_width": "56",
+            "enable_stars": false,
+            "stars": 5,
+            "url": "",
+            "url_text": "",
+            "url_text_color": "#ffffff"
+          }
+        },
+        "sub_block_QPfmz7": {
+          "type": "sub_block",
+          "settings": {
+            "background_color": "#41a4f8",
+            "title": "Hashbrown Rules",
+            "title_color": "#ffffff",
+            "text": "<p>Let’s make it a little more interesting. Whoever has the highest Breakfast Balls™ score at the end of the round, wins.</p>",
+            "text_color": "#ffffff",
+            "logo_width": "56",
+            "enable_stars": false,
+            "stars": 5,
+            "url": "",
+            "url_text": "",
+            "url_text_color": "#ffffff"
+          }
+        }
+      },
+      "block_order": [
+        "sub_block_36kiJy",
+        "sub_block_QPfmz7"
+      ],
+      "disabled": true,
+      "settings": {
+        "background_color": "rgba(0,0,0,0)",
+        "title": "",
+        "title_color": "rgba(0,0,0,0)",
+        "text": "",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "performance_style_RbKXwb": {
+      "type": "performance-style",
+      "blocks": {
+        "sub_block_PtrmfD": {
+          "type": "sub_block",
+          "disabled": true,
+          "settings": {
+            "background_color": "#f84141",
+            "title": "Hashbrown Rules",
+            "title_color": "#ffffff",
+            "text": "<p>Let’s make it a little more interesting. Whoever has the highest Breakfast Balls™ score at the end of the round, wins.</p>",
+            "text_color": "#ffffff",
+            "logo_width": "56",
+            "enable_stars": false,
+            "stars": 5,
+            "url": "",
+            "url_text": "",
+            "url_text_color": "#ffffff"
+          }
+        },
+        "sub_block_NBTxnX": {
+          "type": "sub_block",
+          "disabled": true,
+          "settings": {
+            "background_color": "#41a4f8",
+            "title": "Hashbrown Rules",
+            "title_color": "#ffffff",
+            "text": "<p>Let’s make it a little more interesting. Whoever has the highest Breakfast Balls™ score at the end of the round, wins.</p>",
+            "text_color": "#ffffff",
+            "logo_width": "56",
+            "enable_stars": false,
+            "stars": 5,
+            "url": "",
+            "url_text": "",
+            "url_text_color": "#ffffff"
+          }
+        }
+      },
+      "block_order": [
+        "sub_block_PtrmfD",
+        "sub_block_NBTxnX"
+      ],
+      "disabled": true,
+      "settings": {
+        "background_color": "#00263a",
+        "title": "Sunny Side Up Version",
+        "title_color": "#ffffff",
+        "text": "<p>All of the same rules apply, but in this version of Hash Browns, you have the ability to get back into the game after you have lost your Breakfast Ball. If a player who is already out of the game wins a hole outright (ties don’t count) they are back in the game and can begin scoring again on the next hole. There is no limit on how many times a player can re-enter the game. </p>",
+        "text_color": "#ffffff"
+      }
+    },
+    "76762ea7-bb0b-4a1b-b7a3-d002e9e69dbe": {
+      "type": "collection-cta",
+      "blocks": {
+        "7f92ae2f-d2f1-4e88-a8eb-f9d3bf06593c": {
+          "type": "cta",
+          "settings": {
+            "cta_image": "shopify://shop_images/star-wars-short-sleeve-shirt-event-star-wars-rising-suns-kunuflex-short-sleeve-shirt-35912712028318.jpg",
+            "cta_text": "Shop Star Wars",
+            "cta_text_type": "title",
+            "cta_link": "shopify://collections/star-wars",
+            "cta_link_text": "",
+            "cta_link_type": "button",
+            "cta_tag": ""
+          }
+        },
+        "adf1f07a-a629-4f8b-877a-fa83b977b53f": {
+          "type": "cta",
+          "disabled": true,
+          "settings": {
+            "cta_image": "shopify://shop_images/disney-and-pixar-short-sleeve-shirt-disney100-lil-mickeys-kunuflex-short-sleeve-shirt-35880144404638.jpg",
+            "cta_text": "Shop Disney100",
+            "cta_text_type": "title",
+            "cta_link": "shopify://collections/disney100",
+            "cta_link_text": "",
+            "cta_link_type": "button",
+            "cta_tag": ""
+          }
+        }
+      },
+      "block_order": [
+        "7f92ae2f-d2f1-4e88-a8eb-f9d3bf06593c",
+        "adf1f07a-a629-4f8b-877a-fa83b977b53f"
+      ],
+      "disabled": true,
+      "settings": {
+        "remove_top": true,
+        "title": "",
+        "title_color": "#1c2e36",
+        "subtitle": "",
+        "subititle_color": "#161515"
+      }
+    },
+    "icon_with_text_RdJpkF": {
+      "type": "icon-with-text",
+      "blocks": {
+        "text_YiCpdy": {
+          "type": "text",
+          "settings": {
+            "title": "Over Easy Rules",
+            "sub_title": "This one is simple. Lose your Breakfast Ball, you’re out. Whoever keeps their original Breakfast Ball the longest, wins.",
+            "btn_text": "",
+            "btn_link": ""
+          }
+        },
+        "text_gnzxqz": {
+          "type": "text",
+          "settings": {
+            "title": "Hashbrown Rules",
+            "sub_title": "Let’s make it a little more interesting. Whoever has the highest Breakfast Balls™ score at the end of the round, wins.",
+            "btn_text": "",
+            "btn_link": ""
+          }
+        },
+        "text_8B7fkj": {
+          "type": "text",
+          "settings": {
+            "title": "Sunny Side Up Version",
+            "sub_title": "All of the same rules apply, but in this version of Hash Browns, you have the ability to get back into the game after you have lost your Breakfast Ball. If a player who is already out of the game wins a hole outright (ties don’t count) they are back in the game and can begin scoring again on the next hole. There is no limit on how many times a player can re-enter the game. ",
+            "btn_text": "",
+            "btn_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "text_YiCpdy",
+        "text_gnzxqz",
+        "text_8B7fkj"
+      ],
+      "disabled": true,
+      "settings": {}
+    },
+    "square_image_blocks_rcpJYf": {
+      "type": "Square-image-blocks",
+      "blocks": {
+        "image_bzMzkH": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/disney-breakfast-balls-all-day-polo-disney-pluto-on-the-green-all-day-polo-36665969475742.jpg",
+            "sub_title": "BB APPARELS",
+            "link": "shopify://collections/disney-all-day-polo"
+          }
+        },
+        "image_npy4bC": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/breakfast-balls-hat-breakfast-balls-bacon-waves-dad-hat-36848699572382.jpg",
+            "sub_title": "HATS",
+            "link": ""
+          }
+        },
+        "image_fq8eKL": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/breakfast-balls-golf-glove-breakfast-balls-springaling-golf-glove-35859045318814.jpg",
+            "sub_title": "ACCESSORIES",
+            "link": "shopify://collections/disney-all-day-polo"
+          }
+        },
+        "image_LHb3Kq": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/pop-insider-logo.png",
+            "sub_title": "BB INSIDERS",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "image_bzMzkH",
+        "image_npy4bC",
+        "image_fq8eKL",
+        "image_LHb3Kq"
+      ],
+      "disabled": true,
+      "settings": {
+        "title": "Want To Shop?"
+      }
+    },
+    "1657056881402d217c": {
+      "type": "featured-reviews",
+      "blocks": {
+        "92ed9156-863a-4385-8493-770cceb208b4": {
+          "type": "Review",
+          "settings": {
+            "image": "shopify://shop_images/VJ_WNa5_2_mid.jpg",
+            "name": "Casey M. [Verified Review)",
+            "quote": "<p>I bought this shirt for my boyfriend and he loved it! This was his first shirt from the brand and the fabric was different than other shirts he has but he really likes it! And the pattern was so fun!</p>",
+            "stars": 5
+          }
+        },
+        "30b11b6d-3b5a-438f-84b6-4b006b5ef89e": {
+          "type": "Review",
+          "settings": {
+            "image": "shopify://shop_images/EJNRtC-t3_mid.jpg",
+            "name": "Mike H. [Verified Review]",
+            "quote": "<p>The lightsabers POP against the black background. Beautiful shirt for such an iconic battle.</p>",
+            "stars": 5
+          }
+        },
+        "a15ae545-b6ae-4a44-8286-957321407c3b": {
+          "type": "Review",
+          "settings": {
+            "image": "shopify://shop_images/Screen_Shot_2022-07-05_at_5.38.01_PM.jpg",
+            "name": "Aaron L. [Verified Review]",
+            "quote": "<p>I wore this shirt the entire day of an amusement park… no undershirt needed… it just was pure comfort.. I’m converting my upper attire to all RSVLT shirts.</p>",
+            "stars": 5
+          }
+        }
+      },
+      "block_order": [
+        "92ed9156-863a-4385-8493-770cceb208b4",
+        "30b11b6d-3b5a-438f-84b6-4b006b5ef89e",
+        "a15ae545-b6ae-4a44-8286-957321407c3b"
+      ],
+      "disabled": true,
+      "settings": {
+        "title": "Don't Just Take Our Word...",
+        "title_color": "#1c2e36",
+        "subtitle": "10,000+ 5-Star Ratings, And Counting.",
+        "subtitle_color": "#161515",
+        "cta_link": "",
+        "cta_text": ""
+      }
+    },
+    "16571182741039292b": {
+      "type": "instagram",
+      "disabled": true,
+      "settings": {
+        "title": "#RSVLTS, in The Wild",
+        "embed": "<script src=\"//foursixty.com/media/scripts/fs.slider.v2.5.js\" data-feed-id=\"rsvlts\" data-theme=\"slider_v2_5\" data-open-links-in-same-page=\"true\" data-connector-filter=\"31673\" data-cell-size=\"16.666%\"></script>\n<style>.fs-has-links { display:none; } .fs-wrapper { height:auto; } .fs-slider_v2_5  .fs-entry-container { height:0 !important;width:16.666%!important;padding-top:16.666%!important; } .fs-wrapper div.fs-text-container .fs-entry-title, div.fs-detail-title { font-family:Times New Roman, serif;font-style:normal;font-weight:normal;font-size:14px; } div.fs-text-container .fs-entry-date, div.fs-detail-container .fs-post-info, div.fs-wrapper div.fs-has-links::after, .fs-text-product, .fs-overlink-text { font-family:Helvetica Neue, Helvetica, Arial, sans-serif;font-style:normal;font-weight:normal;font-size:14px; } .fs-slider-next-button, .fs-slider-prev-button { opacity:1; } .fs-wrapper { margin:auto;width:calc(100% - 120px); } .fs-wrapper div.fs-text-container * { color:#ffffff; } .fs-wrapper div.fs-text-container { background-color:rgba(0,0,0,0.01);margin:0px; } div.fs-entry-date { display:none; } div.fs-service-icon { display:none; } div.fs-entry-title { display:none; } .fs-slider_v2_5 .fs-wrapper div.fs-timeline-entry { margin:1px; } </style>"
+      }
+    },
+    "landing_banner_BbQiXY": {
+      "type": "landing-banner",
+      "settings": {
+        "top_title": "",
+        "mobile_bg": false,
+        "video": "",
+        "image_mobile": "shopify://shop_images/BBgame_-_how_to_enter_header.jpg",
+        "image_desktop": "shopify://shop_images/BBgame_-_how_to_enter_header.jpg",
+        "gradient": false,
+        "image_legal": "",
+        "mobile_content_x_alignment": "items-center",
+        "mobile_content_y_alignment": "justify-center",
+        "mobile_text_alignment": "text-right",
+        "desktop_content_x_alignment": "items-center",
+        "desktop_content_y_alignment": "justify-center",
+        "desktop_text_alignment": "text-center",
+        "mask": true,
+        "secondary": false,
+        "background_color": "rgba(0,0,0,0)",
+        "title": "HOW TO ENTER",
+        "title_color": "#ffffff",
+        "cta_url": "",
+        "cta_text": "",
+        "cta_color": "",
+        "cta_color_background": "",
+        "cta_color_hover": "",
+        "cta_color_background_hover": "",
+        "cta_off_mobile": false,
+        "cta_off_desktop": false,
+        "text": "",
+        "text_color": "#ffffff"
+      }
+    },
+    "landing_performance_style_LwDHJt": {
+      "type": "landing-performance-style",
+      "blocks": {
+        "step_nUJhf3": {
+          "type": "Step",
+          "settings": {
+            "s_title": "STEP 1",
+            "s_des": "Scratch off the code from your game box."
+          }
+        },
+        "step_Fjm8nY": {
+          "type": "Step",
+          "settings": {
+            "s_title": "STEP 2",
+            "s_des": "Enter your code to see what you won!\n\n<a class=\"discount_poup_btn\" href=\"#\" style=\"text-decoration: underline;\">CLICK HERE</a>"
+          }
+        },
+        "step_ANKayb": {
+          "type": "Step",
+          "settings": {
+            "s_title": "STEP 3",
+            "s_des": "All entries will automatically be entered into a Bonus Grand Prize* drawing at the end of the year."
+          }
+        },
+        "various_VnCf4r": {
+          "type": "Various",
+          "settings": {
+            "v_title": "mystery Breakfast Balls Hat",
+            "v_img": "shopify://shop_images/cap.webp"
+          }
+        },
+        "various_F3bmej": {
+          "type": "Various",
+          "settings": {
+            "v_title": "mystery Breakfast Balls Headcover",
+            "v_img": "shopify://shop_images/Headcover.png"
+          }
+        },
+        "various_ktTBnC": {
+          "type": "Various",
+          "settings": {
+            "v_title": "mystery Breakfast Balls Polo",
+            "v_img": "shopify://shop_images/shirt.png"
+          }
+        },
+        "various_ULnBbV": {
+          "type": "Various",
+          "settings": {
+            "v_title": "mystery Breakfast Balls Quarter Zip",
+            "v_img": "shopify://shop_images/shirt1.png"
+          }
+        },
+        "various_BF6dFP": {
+          "type": "Various",
+          "settings": {
+            "v_title": "Three Mystery All-Day Polos",
+            "v_img": "shopify://shop_images/shirts.png"
+          }
+        },
+        "various_43FXTe": {
+          "type": "Various",
+          "settings": {
+            "v_title": "Breakfast Balls Bag",
+            "v_img": "shopify://shop_images/brkfst_bag.png"
+          }
+        }
+      },
+      "block_order": [
+        "step_nUJhf3",
+        "step_Fjm8nY",
+        "step_ANKayb",
+        "various_VnCf4r",
+        "various_F3bmej",
+        "various_ktTBnC",
+        "various_ULnBbV",
+        "various_BF6dFP",
+        "various_43FXTe"
+      ],
+      "custom_css": [],
+      "settings": {
+        "background_image": "shopify://shop_images/YHC8051.jpg",
+        "background_color": "",
+        "title": "JUST FOLLOW THESE THREE EASY STEPS!",
+        "title_color": "#000000",
+        "text": "<p>See below for more details and for complete rules and regulations.</p>",
+        "text_color": "#023754",
+        "title1": "VARIOUS PRIZES (UNIQUE TO YOUR GAME CARD)",
+        "title2": "BONUS GRAND PRIZE*",
+        "cs_title2": "Bragging rights are great, but not as great as a trip for two to the biggest golf party of the year… The Waste Management Open! That’s right, you and someone who will forever owe you one will enjoy roundtrip airfare, hotel accommodations, and tickets to the legendary WMO. You better post pics (and maybe delete a few)!\n\nNo purchase necessary. All entries will automatically be entered into a drawing that will take place in August. Good luck!",
+        "cs_title3": "",
+        "cs_img": "shopify://shop_images/bonus_grand_price.png"
+      }
+    },
+    "title_with_text_dXpq6M": {
+      "type": "title_with_text",
+      "settings": {
+        "title": "COMPLETE RULES & REGULATIONS",
+        "title_color": "#006491",
+        "desc": "<p>NO PURCHASE NECESSARY. Open to legal residents of the 50 United States and the District of Columbia who are at least 18 years or older as of date of entry. Begins 12:00 a.m. ET on February 1, 2025 and ends 11:59 p.m. ET on July 31, 2025. For full rules and details, <a href=\"/blogs/news/breakfast-balls-the-game-official-rules\" title=\"Breakfast Balls: The Game - Official Rules\">click here</a>. Void where prohibited. Sponsor: RSVLTS, LLC.</p>",
+        "desc_color": "#0a99da"
+      }
+    },
+    "icon_with_text_fpKatm": {
+      "type": "icon-with-text",
+      "blocks": {
+        "text_UqyAF9": {
+          "type": "text",
+          "settings": {
+            "title": "COMPLETE RULES & REGULATIONS",
+            "sub_title": "NO PURCHASE NECESSARY.Open to legal residents of the 50 United States and the District of Columbia who at least 18 years or older as of date of entry. Begins 12:00 a.m. ET on February 1, 2025 and ends 11:59 p.m. ET on July 31, 2025. See full rules and no purchase entry/game play details at www.breakfastballs.com/thegame. Void where prohibited. Sponsor: RSVLTS, LLC.",
+            "btn_text": "",
+            "btn_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "text_UqyAF9"
+      ],
+      "disabled": true,
+      "settings": {}
+    },
+    "collection_cta_74ncJK": {
+      "type": "collection-cta",
+      "blocks": {
+        "cta_qWCUih": {
+          "type": "cta",
+          "settings": {
+            "cta_image": "shopify://shop_images/to_the_main_game.png",
+            "cta_text": "TO THE GAME MAIN PAGE",
+            "cta_text_type": "title",
+            "cta_link": "shopify://pages/breakfast-balls-the-game",
+            "cta_link_text": "",
+            "cta_link_type": "button",
+            "cta_tag": ""
+          }
+        },
+        "cta_tyARiQ": {
+          "type": "cta",
+          "settings": {
+            "cta_image": "shopify://shop_images/how_to_play_page.png",
+            "cta_text": "To HOW TO PLAY PAGE",
+            "cta_text_type": "title",
+            "cta_link": "shopify://pages/the-game-how-to-play",
+            "cta_link_text": "",
+            "cta_link_type": "button",
+            "cta_tag": ""
+          }
+        }
+      },
+      "block_order": [
+        "cta_qWCUih",
+        "cta_tyARiQ"
+      ],
+      "settings": {
+        "remove_top": true,
+        "title": "",
+        "title_color": "#1c2e36",
+        "subtitle": "",
+        "subititle_color": "#161515"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "banner_CwcAPC",
+    "title_with_text_CF3y9d",
+    "title_with_text_pQ83XH",
+    "title_with_text_9wXrBX",
+    "title_with_text_yGGLEh",
+    "performance_style_iNHjFk",
+    "collection_cta_Me8ffa",
+    "performance_style_r7YRYM",
+    "performance_style_RbKXwb",
+    "76762ea7-bb0b-4a1b-b7a3-d002e9e69dbe",
+    "icon_with_text_RdJpkF",
+    "square_image_blocks_rcpJYf",
+    "1657056881402d217c",
+    "16571182741039292b",
+    "landing_banner_BbQiXY",
+    "landing_performance_style_LwDHJt",
+    "title_with_text_dXpq6M",
+    "icon_with_text_fpKatm",
+    "collection_cta_74ncJK"
+  ]
+}

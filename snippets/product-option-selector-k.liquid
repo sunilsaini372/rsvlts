@@ -1,0 +1,109 @@
+{% comment %}
+  Optimized dynamic product option renderer for swatches and selects
+{% endcomment %}
+
+
+{%- assign current_option_index = option.position -%}
+{%- assign related_values = '' -%}
+ 
+{% case type %}
+  {% when 'select' %}
+   
+    <div class="product-option">
+      {% capture input_id %}option-{{ option.name }}-{{ section.id }}-{{ product.id }}{% endcapture %}
+      <label for="{{ input_id }}">{{ option.name }}</label>
+      <select
+        id="{{ input_id }}"
+        js-product-option-selector
+        data-index="option{{ option.position }}"
+      >
+        {% for value in option.values %}
+          <option value="{{ value | escape }}"
+            {% if option.selected_value == value %}
+              selected="selected"
+            {% endif %}
+          >
+            {{ value }}
+          </option>
+        {% endfor %}
+      </select>
+    </div>
+ 
+
+  {% when 'swatch' %}
+  {% assign product_temp =  product.template_suffix %}
+
+
+ <div class="product-option option-{{ option.name | handleize }} py-16">
+  <div class="product-option__swatch product-swatch relative">
+
+    <h4 class="product-swatch__header text-blue">{{ option.name }}</h4>
+
+    {% if option.name == 'Size' and size_guide %}
+      {% render 'size-guide', product: product %}
+    {% endif %}
+
+    <div class="product-swatch__container pt-8 desktop:pt-28 flex flex-wrap gap-y-8" data-option="{{ option.name }}">
+      {% for value in option.values %}
+        {% capture input_id %}swatch-{{ value | handleize }}-{{ section_id }}-{{ product.id }}{% endcapture %}
+        {% capture radio_name %}swatch-{{ option.name | handleize }}-{{ section_id }}-{{ product.id }}{% endcapture %}
+
+        {% assign sold_out = true %}
+        {% assign current_option_index = option.position %}
+        {% assign option_key = 'option' | append: current_option_index %}
+        {% assign related_values = '' %}
+
+        {% for variant in product.variants %}
+          {% assign current_option_value = variant[option_key] %}
+
+          {% if current_option_value == value and variant.available %}
+            {% assign sold_out = false %}
+
+            {% for i in (1..product.options.size) %}
+              {% assign other_key = 'option' | append: i %}
+              {% if i != current_option_index %}
+                {% assign related_value = variant[other_key] %}
+                {% unless related_values contains related_value %}
+                  {% assign related_values = related_values | append: related_value | append: ',' %}
+                {% endunless %}
+              {% endif %}
+            {% endfor %}
+          {% endif %}
+        {% endfor %}
+
+        {% assign related_values_array = related_values | split: ',' | uniq %}
+        {% assign related_values_string = related_values_array | join: ',' %}
+
+        <div class="product-swatch__group pr-8">
+          <input
+            class="product-swatch__input hidden"
+            id="{{ input_id }}"
+            type="radio"
+            name="{{ radio_name }}"
+            value="{{ value }}"
+            {% if option.selected_value == value %}
+              checked="checked"
+            {% endif %}
+            data-index="option{{ option.position }}"
+            js-product-swatch-input
+            js-product-option-selector
+          >
+
+          <label data-uniueid="op-{{ option.name }}"
+             data-unid="{{ value | replace: '"', ''  }}"
+            for="{{ input_id }}"
+            aria-label="{{ value }}"
+            title="{{ value }}"
+            class="{% if product.options.size > 1 %}sold-out-varient {% endif %} product-swatch__label min-w-[66px] text-center relative block py-12 px-20 border rounded-sm whitespace-nowrap hover:cursor-pointer {% if sold_out %}swatch__soldout border-gray-medium text-gray-medium{% else %} swatch__avl border-gray-dark text-gray-dark{% endif %}"
+            data-available-values="{{ related_values_string | replace: '"', '' }}"
+          >
+            {{ value }}
+          </label>
+        </div>
+      {% endfor %}
+    </div>
+
+  </div>
+</div>
+
+{% endcase %}

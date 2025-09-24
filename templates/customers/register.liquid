@@ -1,0 +1,90 @@
+<section class="account account--create w-full max-w-480 mx-auto px-32 py-40  tabletl:self-center">
+  {%- form 'create_customer', id: 'create', class: 'account-create__form', novalidate: 'novalidate' -%}
+    <h1 class="account__title text-36 text-center">JOIN NOW</h1>
+    {%- if form.errors -%}
+      <ul class="form__errors mt-24 desktop:mt-16">
+        {% for field in form.errors %}
+          <li class="">
+            {% if field == 'form' %}
+              {{ form.errors.messages[field] }}
+            {% else %}
+              {{ form.errors.translated_fields[field] | capitalize }} - {{ form.errors.messages[field] }}
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    {%- endif -%}
+
+    <div class="relative mt-28 desktop:mt-16 flex">
+      <label for="RegisterForm-FirstName" class="form__label visually-hidden">First Name</label>     
+      <input
+        type="text"
+        name="customer[first_name]"
+        id="RegisterForm-FirstName"
+        class="form__element py-[14px] mr-4"
+        {% if form.first_name %}value="{{ form.first_name }}"{% endif %}
+        autocomplete="given-name"
+        placeholder="First Name"
+      >
+
+      <label for="RegisterForm-LastName" class="form__label visually-hidden">Last Name</label>
+      <input
+        type="text"
+        name="customer[last_name]"
+        id="RegisterForm-LastName"
+        class="form__element py-[14px] ml-4"
+        {% if form.last_name %}value="{{ form.last_name }}"{% endif %}
+        autocomplete="family-name"
+        placeholder="Last Name"
+      >
+    </div>
+
+    <div class="relative mt-8"> 
+      <label for="RegisterForm-email" class="form__label visually-hidden">Email Address</label>     
+      <input
+        type="email"
+        name="customer[email]"
+        id="RegisterForm-email"
+        class="form__element py-[14px]"
+        {% if form.email %} value="{{ form.email }}"{% endif %}
+        spellcheck="false"
+        autocapitalize="off"
+        autocomplete="email"
+        aria-required="true"
+        {% if form.errors contains 'email' %}
+          aria-invalid="true"
+          aria-describedby="RegisterForm-email-error"
+        {% endif %}
+        placeholder="Email Address"
+      >
+    </div>
+
+    <show-password>
+      <div class="relative mt-8">
+        <label for="RegisterForm-password" class="form__label visually-hidden">Password</label>  
+        <input
+          type="password"
+          name="customer[password]"
+          id="RegisterForm-password"
+          class="form__element py-[14px]"
+          aria-required="true"
+          {% if form.errors contains 'password' %}
+            aria-invalid="true"
+            aria-describedby="RegisterForm-password-error"
+          {% endif %}
+          placeholder="Password"
+          js-password-input
+        >
+      </div>
+
+      <div class="account-create__create-buttons mt-12">
+        <div class="flex items-center"><input type="checkbox" id="ShowRegisterPassword" js-show-password><label for="ShowRegisterPassword" class="ml-8">Show Password</label></div>
+        <button class="btn w-full btn--black my-16">LET'S GO</button>
+        <p class="text-[10px] text-center max-w-[300px] mx-auto">Terms and Conditions text goes here. To be written. something along the lines on by clicking you agree.</p>
+        <p class="text-center mt-16">Already have an account? <a href="{{ routes.account_login_url }}" class="underline font-700 focus:no-underline desktop:hover:no-underline">Sign In</a></p>
+      </div>
+    </show-password>
+    
+  {%- endform -%}
+  <a href="#smile-home" class="mt-[192px] block btn text-center w-[242px] mx-auto tabletl:mt-72">RSVLTS REWARDS</a>
+</section>

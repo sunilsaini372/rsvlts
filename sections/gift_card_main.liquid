@@ -1,0 +1,152 @@
+<div class="gift_cart_main">
+  
+  <div class="left_side">
+    <h1 mmm class="gift-card__heading">{{ section.settings.title }}</h1>
+      
+  <div class="gift-card__image-wrapper">
+        <img src="{{ section.settings.gift_card_image | img_url: 'master' }}" alt="" class="gift-card__image"  loading="lazy">
+      </div>
+      <div class="gift-card__information">
+        <label>Card Number:</label>
+        <input
+          type="text"
+          class="gift-card__number"
+          value="{{ gift_card.code | format_code }}"
+          aria-label="{{ 'gift_cards.issued.gift_card_code' | t }}"
+          readonly
+        >
+        <div class="gift-card__copy-code">
+          <button class="link gift-card__copy-link">{{ 'gift_cards.issued.copy_code' | t }}</button>
+          <span class="gift-card__copy-success form__message" role="status"></span>
+          <template>
+            {% comment %}
+            {%- render 'icon-success' -%}
+            {% endcomment %}
+            {{ 'gift_cards.issued.copy_code_success' | t }}
+          </template>
+        </div>
+        {%- if gift_card.pass_url -%}
+          <a href="{{ gift_card.pass_url }}" class="gift_card__apple-wallet">
+            <img src="{{ 'gift-card/add-to-apple-wallet.svg' | shopify_asset_url }}" width="120" height="40" alt="{{ 'gift_cards.issued.add_to_apple_wallet' | t }}" loading="lazy">
+          </a>
+        {%- endif -%}
+        
+      </div>
+      <div class="gift-card__qr-code" data-identifier="{{ gift_card.qr_identifier }}"></div>
+      
+      <div class="gift-card_prices_wrapper">
+        <div class="gift-card__price">
+          <label class="amount">Amount: </label>
+        <p>{{ gift_card.initial_value | money }}</p>
+        {%- if gift_card.enabled == false or gift_card.expired -%}
+          
+          <p class="gift-card__label badge badge--{{ settings.sold_out_badge_color_scheme }}">{{ 'gift_cards.issued.expired' | t }}</p>
+        {%- endif -%}
+      </div>
+
+      {%- assign gift_card_balance = gift_card.balance | money -%}
+      {%- if gift_card.balance != gift_card.initial_value -%}
+        <div class="gift_card_remianing-balance">
+        <label class="remaining">Remaining:</label>
+        <p class="gift-card__label caption-large">{{ gift_card_balance }}</p>
+        </div>
+      {%- endif -%}
+      </div>
+    
+      <div class="gift-card__buttons no-print">
+          <a
+            href="{{ shop.url }}"
+            class="button"
+            target="_blank"
+            rel="noopener"
+            aria-describedby="a11y-new-window-message"
+          >
+            SHOP NOW
+          </a>
+          {% comment %}
+          <button
+            class="button button--secondary"
+            onclick="window.print();"
+          >
+            {{ 'gift_cards.issued.print_gift_card' | t }}
+          </button>
+          {% endcomment %}
+        </div>
+      
+  </div>
+  <div class="right-side">
+    <div class="title-box">
+      <h2>{{ section.settings.second_title }}</h2>
+    </div>
+    <div class="images-box">
+      {% assign collection_handle = section.settings.collection %}
+      {% for product in collections[collection_handle].products limit:4 %}
+          <div class="single-image-box">
+            <a href="{{ product.url }}">
+              <img src="{{ product.featured_image | product_img_url: 'large' }}" alt="{{ frontpage.title | escape  }}" />
+              <h3>{{ product.title }}</h3>
+              <div class="prd_price">
+                <span class="price">
+                {{ product.price | money }}
+              </span>
+                <div class="loox-rating" data-id="{{ product.id }}" data-rating="{{ product.metafields.loox.avg_rating }}" data-raters="{{ product.metafields.loox.num_reviews }}"></div>
+              </div>
+            </a>
+          </div>
+      {% endfor %}
+      {% for block in section.blocks %}
+      <div class="single-image-box">
+        <img src="{{ block.settings.image | img_url: 'large' }}">
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Gift cart main",
+  "tag": "section",
+  "limit": 1,
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "title"
+    },
+    {
+      "type": "text",
+      "id": "second_title",
+      "label": "second title"
+    },
+    {
+       "type": "image_picker",
+       "id": "gift_card_image",
+       "label": "Gift card image"
+     },
+    {
+       "type": "collection",
+       "id": "collection",
+       "label": "Collection"
+     }
+  ],
+  "max_blocks": 4,
+  "blocks": [
+     {
+       "name": "Slide",
+       "type": "slide",
+       "settings": [
+         {
+           "type": "image_picker",
+           "id": "image",
+           "label": "Image"
+         }
+       ]
+     }
+  ],
+  "presets": [
+    {
+      "name": "Gift cart main"
+    }
+  ]
+}
+{% endschema %}

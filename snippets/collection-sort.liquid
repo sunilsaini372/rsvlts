@@ -1,0 +1,29 @@
+{% if enable_sorting %}
+  <div class="filter-sort__desktop block bg-white">
+    <div class="sort-desktop">
+      <label for="SortBy" class="sort-desktop__label hidden">Sort By</label>
+      <ul class="fmb-12" role="list">
+        {%- assign sort_by = results.sort_by | default: results.default_sort_by -%}
+        {%- for option in results.sort_options -%}
+          {% capture value_id %}SortDesktop-{{ option.value | escape }}-{{ forloop.index }}{% endcapture %}
+          <li class="filter-desktop__value">
+            <div class="filter-value">
+              <label for="{{ value_id }}" class="filter-value__label flex items-center select-none cursor-pointer relative block">
+              <input type="radio"
+                name="sort_by"
+                value="{{ option.value | escape }}"
+                id="{{ value_id }}"
+                class="absolute opacity-0 w-full h-16 left-0 cursor-pointer z-[1]"
+                {% if option.value == sort_by %} checked{% endif %}>
+                <span class="checkmark--sort bg-white text-black w-full px-24 py-8">{{ option.name | escape }}</span>
+              </label>
+            </div>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+    <noscript>
+      <button type="submit" class="no-js btn">Apply</button>
+    </noscript>
+  </div>
+{% endif %}

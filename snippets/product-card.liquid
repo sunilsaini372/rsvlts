@@ -1,0 +1,284 @@
+{%- comment -%}
+ * snippet: product-card.liquid
+ * ----------------------------
+ * Renders a product card
+ *
+ * @param {Object} product
+ * @param {Object} collection_title - optional, pass collection title if product has access to it
+ * @param {Number} section_id - optional, but recommended: less chance of id conflicts
+ *
+ * @usage: {% render 'product-card', product: product, section_id: section.id %}
+{%- endcomment -%}
+
+{% liquid 
+  assign product_published = product.published_at | date: '%s'
+  assign current_date = 'now' | date: '%s'
+  assign diffSeconds = current_date | minus: product_published
+  assign diffDays = diffSeconds | divided_by: 3600 | divided_by: 24
+  assign alt_image_used = alt_image
+  assign presale = false
+  if product.tags contains 'presale-theme'
+    assign presale = true
+  endif
+%}
+
+{% if quickadd == false %}
+  {% assign show_quickadd = false %}
+{% elsif quickadd == true and settings.enable_quickadd == true %}
+  {% assign show_quickadd = true %}
+{% endif %}
+
+{% if quickadd == true and product.metafields.product.available_in.value %}
+  {% assign show_quickadd = false %}
+{% endif %}
+
+<product-card class="product-card relative block">
+  {% assign hasMoreThanOneColor = false %}
+  {% for option in product.options_with_values %}
+  {% if option.name == "Color"  %}
+  {% if option.values.size > 1 %}
+  {% assign hasMoreThanOneColor = true %}
+  {% endif %}
+  {% endif %}
+  {% endfor %}
+
+  <a href="{{ product.url | within: collection }}" class="product-card__image collection-button active relative block">
+    {% if product.available == false %}
+      {% unless product.metafields.custom.type_and_text_to_hide_soldout != blank %}
+      <div class="product-card__soldout-tag absolute z-[1] bg-gray-light opacity-80 rounded-[4px] text-12 top-8 right-8 py-4 px-8 tabletp:top-12 tabletp:right-12 tabletp:py-8 tabletp:px-16">
+      {% if product.metafields.custom.sold_out_text != blank %}  
+      {{ product.metafields.custom.sold_out_text }}
+        {% else %}
+        SOLD OUT
+        {% endif %}
+      </div>
+        {% endunless %}
+    {% elsif diffDays <= 14 and product.metafields.custom.display_badge != false %}
+      <div class="product-card__new-tag absolute z-[1] bg-gray-light opacity-80 rounded-[4px] text-12 top-8 right-8 py-4 px-8 tabletp:top-12 tabletp:right-12 tabletp:py-8 tabletp:px-16">NEW</div>
+    {% elsif product.metafields.seed.badge_logo != blank %}
+      <div class="product-card__logo-badge-container absolute z-[1] text-12 top-8 right-8 tabletp:top-12 tabletp:right-12">
+        {% assign logo_image = product.metafields.seed.badge_logo | img_url: 'master'%}
+        <div class="badge__logo-wrapper w-64 desktop:w-[96px] w- mx-auto">
+          {% render 'lazy-image', type: "external", image: logo_image %}
+        </div>
+      </div>
+    {% elsif product.metafields.seed.badge_messaging != blank and product.metafields.seed.badge_logo == blank %}
+      <div class="product-card__logo-badge-container absolute z-[1] bg-gray-light opacity-80 rounded-[4px] text-12 top-8 right-8 p-[2px] tabletp:top-12 tabletp:right-12 tabletp:py-8 tabletp:px-16">
+        <p class="badge__messaging-wrapper {% if product.metafields.seed.badge_logo != blank %} mt-4 tabletp:mt-8 {% endif %} ">
+          {{ product.metafields.seed.badge_messaging }}
+        </p>
+      </div>
+    {% endif %}
+
+    <div class="relative">
+      {% if hasMoreThanOneColor %}
+        {% for image in product.images %}
+          <div class="product-card__image-featured" data-alt="{{ image.alt }}" js-variant-image js-product-info>
+            {% if alt_image_used == true and product.metafields.seed.product_alt_image != blank %}
+              {% assign alt_image = product.metafields.seed.product_alt_image | img_url: 'master'%}
+              {% render 'lazy-image' image: alt_image, carousel: true, type: 'external' %}
+            {% else %}
+              {% render 'lazy-image' image: image, carousel: true %}
+            {% endif %}
+          </div>
+        {% endfor %}
+      {% else %}
+        <div class="product-card__image-featured" data-alt-image="{{ product.metafields.seed.product_alt_image }}" js-product-info>
+          {% if alt_image_used == true and product.metafields.seed.product_alt_image != blank %}
+            {% assign alt_image = product.metafields.seed.product_alt_image | img_url: 'master'%}
+            {% render 'lazy-image' image: alt_image, carousel: true, type: 'external' %}
+          {% else %}
+          {% render 'lazy-image' image: product.featured_image, carousel: true %}
+          {% endif %}
+        </div>
+      {% endif %}
+
+      {% for tag in product.tags %}
+        {% if tag contains 'category:' %}
+          {% assign category = tag | remove: 'category:' %}
+          <div class="product-card__category-tag absolute z-[1] bg-gray-light text-14 font-700 bottom-0 left-0 py-4 px-12">
+            {{ category }}
+          </div>
+        {% endif %}
+      {% endfor %}
+    
+
+     {% if show_quickadd %}
+        {% if product.metafields.seed.atc_checkbox == true and product.metafields.seed.atc_checkbox_label != blank %}
+
+        {% else %}
+        {% if product.tags contains 'notify new 3' %} 
+          <button class="product-card__quickadd-desktop-btn coll_prd_comming_soon_notify_3 absolute w-64 h-64 bg-white justify-center items-center hidden desktop:flex desktop:bottom-0 desktop:right-20 rounded-full shadow-lg" style="filter: drop-shadow(0px 4px 4px rgba(0, 0, 0, 0.25));" >
+          <div class="product-card__quickadd-desktop-btn--open ">
+           <div class="product-card__quickadd-desktop-btn--open w-24 h-24">{% render 'icon-cart-add' %}</div>
+          </div>
+         </button>
+         <button class="product-card__quickadd-mobile-btn absolute bottom-0 coll_prd_comming_soon_notify_3 right-16 w-32 h-32 rounded-full bg-white flex justify-center items-center desktop:hidden" style="filter: drop-shadow(0px 4px 4px rgba(0, 0, 0, 0.25));" >
+          <div class="product-card__quickadd-desktop-btn--open ">
+           <div class="product-card__quickadd-mobile-btn--open w-20 h-20">{% render 'icon-cart-add' %}</div>
+          </div>
+        </button>
+          {% elsif product.tags contains 'notify new 4'  %} 
+          <button class="product-card__quickadd-desktop-btn coll_prd_comming_soon_notify_4 absolute w-64 h-64 bg-white justify-center items-center hidden desktop:flex desktop:bottom-0 desktop:right-20 rounded-full shadow-lg" style="filter: drop-shadow(0px 4px 4px rgba(0, 0, 0, 0.25));" >
+          <div class="product-card__quickadd-desktop-btn--open ">
+           <div class="product-card__quickadd-desktop-btn--open w-24 h-24">{% render 'icon-cart-add' %}</div>
+          </div>
+         </button>
+         <button class="product-card__quickadd-mobile-btn absolute bottom-0 coll_prd_comming_soon_notify_4 right-16 w-32 h-32 rounded-full bg-white flex justify-center items-center desktop:hidden" style="filter: drop-shadow(0px 4px 4px rgba(0, 0, 0, 0.25));" >
+          <div class="product-card__quickadd-desktop-btn--open ">
+           <div class="product-card__quickadd-mobile-btn--open w-20 h-20">{% render 'icon-cart-add' %}</div>
+          </div>
+        </button>
+          {% elsif product.tags contains 'notify_meta' and product.metafields.custom.notify_me_form != blank  %} 
+          <button  notify_meta="{{ product.id }}" class="product-card__quickadd-desktop-btn coll_prd_comming_soon__notify_meta absolute w-64 h-64 bg-white justify-center items-center hidden desktop:flex desktop:bottom-0 desktop:right-20 rounded-full shadow-lg" style="filter: drop-shadow(0px 4px 4px rgba(0, 0, 0, 0.25));" >
+          <div class="product-card__quickadd-desktop-btn--open ">
+           <div class="product-card__quickadd-desktop-btn--open w-24 h-24">{% render 'icon-cart-add' %}</div>
+          </div>
+         </button>
+         <button notify_meta="{{ product.id }}" class="product-card__quickadd-mobile-btn absolute bottom-0 coll_prd_comming_soon__notify_meta right-16 w-32 h-32 rounded-full bg-white flex justify-center items-center desktop:hidden" style="filter: drop-shadow(0px 4px 4px rgba(0, 0, 0, 0.25));" >
+          <div class="product-card__quickadd-desktop-btn--open ">
+           <div class="product-card__quickadd-mobile-btn--open w-20 h-20">{% render 'icon-cart-add' %}</div>
+          </div>
+        </button>
+         {% else %}
+          {% assign totalProductsQuantity = 0 %}
+          {% for variant in product.variants %}
+          {% assign totalProductsQuantity = totalProductsQuantity | plus: variant.inventory_quantity%}
+          {% endfor %}
+        <button {% if  product.tags contains 'notify_meta' or product.available == false %} style="display:none;" {% endif %}  class="product-card__quickadd-mobile-btn absolute bottom-0 right-16 w-32 h-32 rounded-full bg-white flex justify-center items-center desktop:hidden" style="filter: drop-shadow(0px 4px 4px rgba(0, 0, 0, 0.25));" js-open-mobile-quickadd>
+          <div class="product-card__quickadd-mobile-btn--open w-20 h-20">{% render 'icon-cart-add' %}</div>
+        </button>
+        <button {% if  product.tags contains 'notify_meta' or product.available == false %} style="display:none;" {% endif %} class="product-card__quickadd-desktop-btn absolute w-64 h-64 bg-white justify-center items-center hidden desktop:flex desktop:bottom-0 desktop:right-20 rounded-full shadow-lg" style="filter: drop-shadow(0px 4px 4px rgba(0, 0, 0, 0.25));" js-toogle-desktop-quickadd>
+          <div class="product-card__quickadd-desktop-btn--open w-24 h-24">{% render 'icon-cart-add' %}</div>
+        </button>
+        
+         {% endif %}
+          {% endif %}
+      {% endif %}
+    </div>
+
+    <div class="product-card__info text-16 mt-8 min-h-[101px] desktop:min-h-[121px]">
+      <p class="product-card__title font-700 desktop:text-16 text-12 pb-4 desktop:pb-8">
+        {% assign title = product.title | replace: '–&nbsp;', ' – ' | split: ' – ' %}
+        {% assign p_description = product.description %}
+        {% if title.size > 1 %}
+          <span class="block">{{ title[0] }}</span>
+          <span class="block">{{ title[1] }}</span>
+        {% else %}
+          {{ product.title }}
+        {% endif %}
+      </p>
+
+      <div class="flex flex-row-reverse justify-between items-center pb-4 desktop:pb-8">
+        <!-- include 'wishlist-button-collection' with '{{ product.id }}' -->
+        {% if product.vendor %}
+          <p class="text-12 desktop:text-14 font-300"> {{ product.vendor }}</p>
+        {% endif %}
+      </div>
+
+      <div class="product-card__info-top flex justify-between items-center">
+        {% comment %} {% if collection_title or collection.title %}
+          <p class="product-card__collection">
+            {% if collection_title %}
+              {{ collection_title }}
+            {% else %}
+              {{ collection.title }}
+            {% endif %}
+          </p>
+        {% endif %} {% endcomment %}
+        <div class="product-card__price flex float-left desktop:text-16 text-12 min-h-[25px]">
+          {% render 'price', product: product %}
+        </div>
+
+        <div class="loox-rating text-12 desktop:text-16 min-h-[25px]" data-id="{{ product.id }}" data-rating="{{ product.metafields.loox.avg_rating }}" data-raters="{{ product.metafields.loox.num_reviews }}"></div>
+      </div>
+
+      {% if hasMoreThanOneColor %}
+        {% for option in product.options_with_values %}
+          {% if option.name == "Color"  %}
+            <div class="product-swatches flex justify-start items-center mt-16" js-product-swatches>
+              {% for value in option.values %}
+                {% capture input_id %}swatch-{{ value | handle }}-{{ section_id }}-{{ product.id }}{% endcapture %}
+                <button
+                  id="{{ input_id }}"
+                  type="button"
+                  class="product-swatch w-24 h-24 mr-8 relative rounded-full {% if option.selected_value == value %}active{% endif %} {% if forloop.index > 4 %}hidden{% endif %}"
+                  data-color="{{ value }}"
+                  js-swatch
+                  {% if forloop.index > 4 %}js-collection-show-more{% endif %}>
+                  <span
+                    class="product-swatch__circle absolute rounded-full w-24 h-24 top-0 left-0 border-2 border-gray"
+                    style="background-color: {{ value | handle }}; background-image: url({{ value | handle | append: '.png' | file_img_url: '1024x768' }}); background-size: cover;"></span>
+                </button>
+              {% endfor %}
+              {% if option.values.size >= 4 %}
+                <button type="button" class="collection-button active flex justify-center items-center w-24 h-24 text-black" js-collection-show-more-trigger>
+                  <span class="w-[18px] h-[18px]">{% render 'icon-plus' %}</span>
+                </button>
+              {% endif %}
+            </div>
+          {% endif %}
+        {% endfor %}
+      {% endif %}
+    </div><!-- .product-card__info -->
+  </a>
+
+  {% if show_quickadd %}
+    <quick-add class="product-card__quickadd w-full bg-white flex flex-col justify-start items-center relative desktop:pt-16 sunilmobile" js-product-quickadd>
+      <button class="product-card__quickadd-desktop-btn absolute w-24 h-24 bg-white justify-center items-center hidden desktop:flex desktop:top-8 desktop:right-8 rounded-full shadow-2xl" js-close-desktop-quickadd>
+        <div class="product-card__quickadd-desktop-btn--close hidden w-16">{% render 'icon-close' %}</div>
+      </button>
+       <h4 class="product-swatch__header pr-quk-add ">Quick add</h4>
+       <div class="img-quickadd ">
+
+     <div class="product-card__image-featured" data-alt-image="{{ product.metafields.seed.product_alt_image }}" js-product-info>
+          {% if alt_image_used == true and product.metafields.seed.product_alt_image != blank %}
+            {% assign alt_image = product.metafields.seed.product_alt_image | img_url: 'master'%}
+            {% render 'lazy-image' image: alt_image, carousel: true, type: 'external' %}
+          {% else %}
+          {% render 'lazy-image' image: product.featured_image, carousel: true %}
+          {% endif %}
+        </div>
+
+          <div class="pr-title-qa">
+            <h5>{{ product.title }}</h5>
+            <div class="qa-price-rate">
+               {% render 'price', product: product %}
+        <div class="loox-rating text-12 desktop:text-16 min-h-[25px]" data-id="{{ product.id }}" data-rating="{{ product.metafields.loox.avg_rating }}" data-raters="{{ product.metafields.loox.num_reviews }}"></div>
+     
+            </div>
+          </div>
+        
+        </div>
+      {% unless product.has_only_default_variant %}
+      <product-options class="product-card__options w-full flex flex-col no-js-hidden" data-product-handle="{{ product.handle }}" data-disable-option-binding>
+          {% for option in product.options_with_values %}
+            {% assign new_section_id = section_id | append: '-' | append: option.title %}
+            {% render 'product-option-2' 
+              option: option
+              type: 'swatch'
+              section_id: new_section_id
+              product_id: product.id
+              product: product,
+              presale: presale,
+              size_guide: false
+            %}
+          {% endfor %}
+        </product-options> 
+      {% endunless %}
+      <button 
+        class="product-card__atc relative btn btn--black w-full mt-28 mb-12" 
+        data-variant-id="{{ product.first_available_variant.id }}" 
+        js-add-to-cart
+        tabindex="-1"
+        >
+        {% if product.first_available_variant.available %}
+          Add To Cart
+        {% else %}
+          Sold Out
+        {% endif %}
+      </button>
+    </quick-add>
+  {% endif %}
+</product-card>
+

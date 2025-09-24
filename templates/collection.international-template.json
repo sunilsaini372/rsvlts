@@ -1,0 +1,87 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "20651495-2331-4c63-9b38-63c9fe63b48e": {
+      "type": "banner",
+      "disabled": true,
+      "settings": {
+        "mobile_bg": false,
+        "video": "",
+        "image_mobile": "shopify://shop_images/RSVLTS-UK.jpg",
+        "image_desktop": "shopify://shop_images/RSVLTS---ShredFlex-Base-Layers---Website---Desktop-v1.jpg",
+        "gradient": false,
+        "image_legal": "",
+        "mobile_content_x_alignment": "items-center",
+        "mobile_content_y_alignment": "justify-center",
+        "mobile_text_alignment": "text-right",
+        "desktop_content_x_alignment": "items-center",
+        "desktop_content_y_alignment": "justify-center",
+        "desktop_text_alignment": "text-right",
+        "mask": true,
+        "secondary": false,
+        "background_color": "",
+        "title": "",
+        "title_color": "#000000",
+        "cta_url": "",
+        "cta_text": "",
+        "cta_color": "",
+        "cta_off_mobile": false,
+        "cta_off_desktop": false,
+        "text": "",
+        "text_color": "#000000"
+      }
+    },
+    "d68a8f8c-964c-4eb7-9a4a-967181cb6cc2": {
+      "type": "page-about-text-cta",
+      "disabled": true,
+      "settings": {
+        "enable_autoplay": true,
+        "autoplay_speed": "7000",
+        "quote": "",
+        "header": "",
+        "text": "",
+        "cta_text": "",
+        "cta_link": ""
+      }
+    },
+    "shogun-helper": {
+      "type": "shogun-helper",
+      "disabled": true,
+      "settings": {}
+    },
+    "shogun-above": {
+      "type": "shogun-above",
+      "disabled": true,
+      "settings": {}
+    },
+    "product-grid": {
+      "type": "main-collection-grid",
+      "settings": {
+        "enable_header": false,
+        "enable_cateogry_collections": true,
+        "enable_filtering": true,
+        "enable_sorting": true
+      }
+    },
+    "shogun-below": {
+      "type": "shogun-below",
+      "settings": {}
+    }
+  },
+  "order": [
+    "20651495-2331-4c63-9b38-63c9fe63b48e",
+    "d68a8f8c-964c-4eb7-9a4a-967181cb6cc2",
+    "shogun-helper",
+    "shogun-above",
+    "product-grid",
+    "shogun-below"
+  ]
+}

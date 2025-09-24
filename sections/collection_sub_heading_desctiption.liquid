@@ -1,0 +1,68 @@
+<style>
+  .coll_sub_head_desc {
+    z-index: 1;
+    position: relative;
+  }
+  .coll_sub_head_desc .metafield-rich_text_field {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+}
+  .coll_sub_head_desc .read_btn {
+    margin-top: 20px;
+    border-bottom: 1px solid;
+    display: inline-block;
+    cursor: pointer;
+}
+  .coll_sub_head_desc_show_all .read_less {
+    display: inline-block !important;
+  }
+  .coll_sub_head_desc_show_all .read_more {
+    display: none;
+  }
+  .coll_sub_head_desc.coll_sub_head_desc_show_all .metafield-rich_text_field {
+    overflow: unset;
+    text-overflow: ellipsis;
+    display: block;
+    -webkit-line-clamp: unset;
+    -webkit-box-orient: unset;
+}
+  .coll_sub_head_desc .metafield-rich_text_field a {
+    color: #3434eb;
+    text-decoration: underline;
+}
+</style>
+{% if collection.metafields.custom.collection_sub_heading_description != blank %}
+<div class="coll_sub_head_desc px-16 py-24">
+  <div class=" coll_sub_head_desc_inner">{{ collection.metafields.custom.collection_sub_heading_description | metafield_tag }}</div>
+  <div>
+  {% if collection.metafields.custom.collection_sub_heading_description_show_read_more == true %}  
+  <div class="read_more read_btn">Read More</div>
+  {% endif %}  
+  </div>
+  <div>
+  <div style="display: none;" class="read_less read_btn">Read Less</div>
+  </div>
+</div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "sub-heading description",
+  "tag": "section",
+  "limit": 1,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Text will come from meta fields"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection sub-heading description "
+    }
+  ]
+}
+{% endschema %}

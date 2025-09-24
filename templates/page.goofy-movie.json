@@ -1,0 +1,129 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero_38ELJj": {
+      "type": "hero",
+      "blocks": {
+        "slide_EpJEWX": {
+          "type": "slide",
+          "settings": {
+            "video": "",
+            "image_mobile": "shopify://shop_images/Lesters_-_Collection_-_Desktop.jpg",
+            "image_desktop": "shopify://shop_images/Lesters_-_Collection_-_Desktop.jpg",
+            "gradient": false,
+            "image_legal": "©Disney",
+            "mobile_content_x_alignment": "items-center",
+            "mobile_content_y_alignment": "justify-center",
+            "mobile_text_alignment": "text-right",
+            "desktop_content_x_alignment": "items-center",
+            "desktop_content_y_alignment": "justify-center",
+            "desktop_text_alignment": "text-right",
+            "logo_width": 200,
+            "title": "",
+            "title_color": "#000000",
+            "cta_url": "",
+            "cta_text": "",
+            "cta_color": "",
+            "cta_color_background": "",
+            "cta_color_hover": "",
+            "cta_color_background_hover": "",
+            "cta_off_mobile": false,
+            "cta_off_desktop": false,
+            "text": "",
+            "text_color": "#000000"
+          }
+        }
+      },
+      "block_order": [
+        "slide_EpJEWX"
+      ],
+      "settings": {
+        "enable_autoplay": true,
+        "autoplay_speed": "7000"
+      }
+    },
+    "title_GCRbz8": {
+      "type": "title",
+      "disabled": true,
+      "custom_css": [],
+      "settings": {
+        "title": "GET READY TO SET SAIL!",
+        "title_color": "#1c2e36",
+        "subtitle": "",
+        "subtitle_color": "#161515"
+      }
+    },
+    "78c1257d-423e-4fb1-98a2-225c6220b3bd": {
+      "type": "instagram",
+      "custom_css": [],
+      "settings": {
+        "title": "Sign up to be the first to know",
+        "embed": "<div class=\"klaviyo-form-VbfyhQ\"></div>"
+      }
+    },
+    "article_content_FCdHhp": {
+      "type": "article-content",
+      "disabled": true,
+      "custom_css": [
+        "p {text-align: center;}"
+      ],
+      "settings": {
+        "paragraphs": "<p>The first-ever One Piece x RSVLTS collab is about to set sail! Sign up now to unlock early access and insider tips to ensure you grab Gol D. Roger’s treasure first and become King of the Pirates</p>",
+        "grid_width_mobile": 1,
+        "grid_width_desktop": 1
+      }
+    },
+    "title_Hzh4aH": {
+      "type": "title",
+      "settings": {
+        "title": "",
+        "title_color": "#1c2e36",
+        "subtitle": "In the meantime... You might like these too",
+        "subtitle_color": "#161515"
+      }
+    },
+    "collection_carousel_VAGfbN": {
+      "type": "collection-carousel",
+      "settings": {
+        "title": "",
+        "title_color": "#1c2e36",
+        "subtitle": "",
+        "subtitle_color": "#161515",
+        "collection": "a-goofy-movie",
+        "collection_text_color": "#161515",
+        "number_of_products_shown": 12,
+        "collection_url_cta": false
+      }
+    },
+    "collection_carousel_dbU6cV": {
+      "type": "collection-carousel",
+      "settings": {
+        "title": "Disney",
+        "title_color": "#1C2E36",
+        "subtitle": "",
+        "subtitle_color": "#161515",
+        "collection": "disney",
+        "collection_text_color": "#161515",
+        "number_of_products_shown": 12,
+        "collection_url_cta": false
+      }
+    }
+  },
+  "order": [
+    "hero_38ELJj",
+    "title_GCRbz8",
+    "78c1257d-423e-4fb1-98a2-225c6220b3bd",
+    "article_content_FCdHhp",
+    "title_Hzh4aH",
+    "collection_carousel_VAGfbN",
+    "collection_carousel_dbU6cV"
+  ]
+}

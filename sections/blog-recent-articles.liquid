@@ -1,0 +1,51 @@
+<section class="blog-recent-articles tabletp:px-16 tabletp:flex">
+  <div class="blog-recent-articles__first tabletp:w-[60%] relative overflow-hidden">
+    {% for article in blogs[blog.handle].articles limit: 1 %}
+      <a href="{{ article.url }}" class="blog-recent-first__link-wrapper group block min-h-[350px]">
+        <div class="blog-recent-first__img absolute z-[-2] bg-cover bg-center bg-no-repeat h-full w-full group-focus:scale-110 desktop:group-hover:scale-110 transition-transform" style="background-image: url('{{ article.image | img_url: 'master' }}');"></div>
+        <div class="blog-recent-first__info-wrapper absolute flex flex-col {% if article.tags != blank %}justify-between {% else %}justify-end {% endif %} w-full h-full">
+          {% if article.tags != blank %}
+            <span class="blog-recent-first__tag p-8 m-8 min-w-[126px] max-w-max blog-article-tag">{{ article.tags[0] }}</span>
+          {% endif %}
+          <p class="blog-recent-first__title p-16 tabletp:mr-[128px] text-white text-18 leading-[1.33]">{{ article.title }}</p>
+        </div>
+      </a>
+    {% endfor %}
+  </div>
+  <div class="blog-recent-articles__rest tabletp:w-[40%] tabletp:ml-16">
+    <div class="blog-recent-articles__keyword h3 px-16 py-12 leading-[1.1] text-black tabletp:pt-0 tabletp:px-0">{{ section.settings.keyword }}</div>
+    <div class="blog-recent-rest__articles-wrapper scroll-container scrollbar--hide px-16 flex overflow-x-auto tabletp:px-0 tabletp:flex-col tabletp:gap-16 tabletp:overflow-x-hidden">
+      {% for article in blogs[blog.handle].articles limit: 3 offset: 1 %}
+        <a href="{{ article.url }}" class="blog-recent-rest__article-card min-w-[95%] flex tabletp:px-0 group">
+          <div class="blog-recent-rest__article-img w-[40%] min-h-[91px] bg-cover bg-center tabletl:w-[35%] widescreen:w-[30%]" style="background-image: url('{{ article.image | img_url: 'master' }}');"></div> 
+          <div class="blog-recent-rest__article-content w-[60%] text-black px-16 tabletl:w-[65%] widescreen:w-[70%]">
+            {% if article.tags != blank %}
+              <span class="blog-recent-rest__article-tag min-w-[92px] max-w-max p-4 my-8 blog-article-tag">{{ article.tags[0] }}</span>
+            {% endif %}
+            <p class="blog-recent-rest__article-excerpt leading-[1.24] group-focus:text-gray desktop:group-hover:text-gray">
+              {%- if article.excerpt.size > 0 -%}
+                {{ article.excerpt | strip_html | truncatewords: 12 }}
+              {%- else -%}
+                {{ article.content | strip_html | truncatewords: 12 }}
+              {%- endif -%}
+            </p>
+          </div>
+        </a>  
+      {% endfor %}
+    </div>
+    
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Blog Recent Articles",
+  "settings": [
+    {
+      "type": "text",
+      "id": "keyword",
+      "label": "Keyword"
+    }
+  ]
+}
+{% endschema %}

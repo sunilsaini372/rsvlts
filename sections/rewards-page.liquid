@@ -1,0 +1,239 @@
+{% if customer %}
+  {% assign join_link = '#smile-home' %}
+  {% assign join_text = 'REWARDS' %}
+{% else %}
+  {% assign join_link = routes.account_register_url %}
+  {% assign join_text = 'JOIN NOW' %}
+{% endif %}
+
+<div class="rewards-page">
+  <section class="rewards__hero-banner--bg diagonal-border--bottom bg-blue-dark text-white pt-[84px] pb-[88px]">
+    <div class="rewards__hero-banner px-16 max-w-screen-tabletp mx-auto">
+      {% if section.settings.hero_banner_img != blank %}
+        <div class="rewards-hero__img">{% render 'lazy-image', image: section.settings.hero_banner_img %}</div>
+      {% endif %}
+      {% if section.settings.hero_banner_heading != blank %}
+        <h2 class="rewards-hero__heading text-48 text-center leading-[1.04] mt-28 mb-8 tabletl:mt-20 tabletl:mb-16">{{ section.settings.hero_banner_heading }}</h2>
+      {% endif %}
+      {% if section.settings.hero_banner_subheading != blank %}
+        <h2 class="rewards-hero__subheading text-30 text-center leading-[1]">{{ section.settings.hero_banner_subheading }}</h2>
+      {% endif %}
+      <div class="rewards-hero__btns-container text-center">
+        <a href="{{ join_link }}" class="btn btn--blue-light inline-block mt-32">{{ join_text }}</a>
+        {% unless customer %}
+          <p class="mt-16">Already have an account? <a href="#smile-home" class="underline font-700 focus:no-underline desktop:hover:no-underline">Sign In</a></p>
+        {% endunless %}
+      </div>
+    </div>
+  </section>
+    
+  <section class="rewards__info text-blue px-16 py-[56px] max-w-screen-tabletl mx-auto">
+    {% if section.settings.info_heading != blank %}
+      <h2 class="rewards-info__heading text-48 text-center leading-[1.13] px-16 max-w-screen-tabletp mx-auto">{{ section.settings.info_heading }}</h2>
+    {% endif %}
+    <div class="rewards-info__earn-container">
+      {% if section.settings.earn_heading != blank %}
+        <div class="rewards-info__earn-heading h3 mt-[56px] mb-40 text-center">{{ section.settings.earn_heading }}</div>
+      {% endif %}
+      {% if section.blocks != blank %}
+        <ul class="rewards-info__earn-grid grid grid-cols-2 gap-x-16 gap-y-32 tabletp:grid-cols-{{ section.settings.earn_grid }}">
+          {% for block in section.blocks %}
+            {% case block.type %}
+              {% when 'earn' %}
+                {% render 'rewards-icon-block', image: block.settings.earn_img, text: block.settings.earn_text %}
+            {% endcase %}
+          {% endfor %}
+        </ul>
+      {% endif %}
+    </div>
+    <div class="rewards-info__spend-container">
+      {% if section.settings.spend_heading != blank %}
+        <div class="rewards-info__spend-heading h3 mt-[56px] mb-40 text-center">{{ section.settings.spend_heading }}</div>
+      {% endif %}
+      {% if section.blocks != blank %}
+        <ul class="rewards-info__spend-grid grid grid-cols-2 gap-x-16 gap-y-32 tabletp:grid-cols-{{ section.settings.spend_grid }}">
+          {% for block in section.blocks %}
+            {% case block.type %}
+              {% when 'spend' %}
+              {% render 'rewards-icon-block', image: block.settings.spend_img, text: block.settings.spend_text %}
+            {% endcase %}
+          {% endfor %}
+        </ul>
+      {% endif %}
+    </div>
+  </section>
+  
+  <section class="rewards__refer-banner text-white relative diagonal-border--top-bottom">
+    {% if section.settings.refer_img != blank %}
+      <div class="rewards-refer__bg absolute z-[-1] w-full h-full bg-cover bg-no-repeat {% if section.settings.refer_img_desktop != blank %}bg--desktop{% endif %}"
+        style="--refer-image: url('{{ section.settings.refer_img | img_url: 'master' }}'); --refer-image-desktop: url('{{ section.settings.refer_img_desktop | img_url: 'master' }}');"></div>
+    {% endif %}
+    <div class="rewawrds-refer__content-wrapper text-center px-16 py-[100px] tabletl:py-72">
+      {% if section.settings.refer_heading != blank %}
+        <div class="rewards-refer__heading h3 mb-8">{{ section.settings.refer_heading }}</div>
+      {% endif %}
+      {% if section.settings.refer_content != blank %}
+        <div class="rewards-refer__content text-16 leading-[1.33] max-w-screen-tabletp mx-auto">{{ section.settings.refer_content }}</div>
+      {% endif %}
+      {% if section.settings.refer_cta_link != blank %}
+        <a href="{{ section.settings.refer_cta_link }}" class="rewards-refer__cta btn btn--white inline-block mt-[60px] tabletp:mt-24">{{ section.settings.refer_cta_text }}</a>
+      {% endif %}
+    </div>
+  </section>
+
+  <section class="rewards__join-banner px-24 pt-36 pb-[56px] tabletl:pt-[56px] tabletl:pb-36">
+    {% if section.settings.join_heading != blank %}
+      <h2 class="rewards-join__heading text-48 leading-[1.13] text-center max-w-[700px] mx-auto">{{ section.settings.join_heading }}</h2>
+    {% endif %}
+    <div class="rewards-join__btns-container mt-24 {% if customer %}text-center {% else %}grid grid-cols-2 gap-12 max-w-375 mx-auto {% endif %} tabletp:mt-32">
+      <a href="{{ join_link }}" class="rewards-join__btn btn btn--blue-light inline-block text-center {% unless customer %}px-24{% endunless %}">{{ join_text }}</a>
+      {% unless customer %}
+        <a href="{{ section.settings.refer_cta_link }}" class="rewards-join__btn btn btn--blue inline-block text-center px-24">SIGN IN</a>
+      {% endunless %}
+    </div>  
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Rewards Page",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Hero Banner"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_banner_img",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "hero_banner_heading",
+      "label": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "hero_banner_subheading",
+      "label": "Subheading"
+    },
+    {
+      "type": "header",
+      "content": "Information"
+    },
+    {
+      "type": "text",
+      "id": "info_heading",
+      "label": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "earn_heading",
+      "label": "Earn Heading"
+    },
+    {
+      "type": "range",
+      "id": "earn_grid",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "label": "Earn Grid Width on Desktop",
+      "default": 5
+    },
+    {
+      "type": "text",
+      "id": "spend_heading",
+      "label": "Spend Heading"
+    },
+    {
+      "type": "range",
+      "id": "spend_grid",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "label": "Spend Grid Width on Desktop",
+      "default": 4
+    },
+    {
+      "type": "header",
+      "content": "Refer Banner"
+    },
+    {
+      "type": "image_picker",
+      "id": "refer_img",
+      "label": "Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "refer_img_desktop",
+      "label": "Image - Desktop",
+      "info": "Optional"
+    },
+    {
+      "type": "text",
+      "id": "refer_heading",
+      "label": "Heading"
+    },
+    {
+      "type": "html",
+      "id": "refer_content",
+      "label": "Content"
+    },
+    {
+      "type": "url",
+      "id": "refer_cta_link",
+      "label": "CTA Link"
+    },
+    {
+      "type": "text",
+      "id": "refer_cta_text",
+      "label": "CTA Text"
+    },
+    {
+      "type": "header",
+      "content": "Join Banner"
+    },
+    {
+      "type": "text",
+      "id": "join_heading",
+      "label": "Heading"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "Earn",
+      "type": "earn",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "earn_img",
+          "label": "Image",
+          "info": "Consistent image size recommended"
+        },
+        {
+          "type": "richtext",
+          "id": "earn_text",
+          "label": "Text"
+        }
+      ]
+    },
+    {
+      "name": "Spend",
+      "type": "spend",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "spend_img",
+          "label": "Image",
+          "info": "Consistent image size recommended"
+        },
+        {
+          "type": "richtext",
+          "id": "spend_text",
+          "label": "Text"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

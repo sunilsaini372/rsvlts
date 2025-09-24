@@ -1,0 +1,44 @@
+{%- capture carousel_options -%}
+  {
+    "cellAlign": "left",
+    "wrapAround": false,
+    "selectedAttraction": 0.2,
+    "friction": 0.8,
+    "lazyLoad": true
+  }
+{%- endcapture -%}
+
+{% assign category_handles = collection.metafields.custom.collection_navigation_linklist_handle.value %}
+{% assign alt_image_checkbox = collection.metafields.seed.product_alt_image_checkbox %}
+
+<s-carousel class="collection-header__categories block pl-8 py-12 landscape:px-8 desktop:py-32" data-options='{{carousel_options}}' data-alt-checkbox="{{alt_image_checkbox}}" data-category="{{category_handles}}">
+  <div class="" js-carousel>
+    {% for item in category_handles %}
+      {% assign category_collection = collections[item.handle] %}
+      {% assign image = category_collection.products.first.featured_image %}
+      {% if category_collection.metafields.seed.collection_alt_image != blank %}
+        {% assign product_alt_image = category_collection.metafields.seed.collection_alt_image | img_url: 'master' %}
+      {% else %}
+        {% assign product_alt_image = false %}
+      {% endif %}
+      {% if category_collection.products.size > 1 %}
+      <div class="collection-header__categories-item w-[30%] landscape:w-[188px] px-8 rounded" js-carousel-slide data-alt-image="{{product_alt_image}}" data-alt-checkbox="{{alt_image_checkbox}}">
+        <div class="rounded-full border p-4 desktop:p-8 overflow-hidden">
+          <a href="{{ category_collection.url }}">
+            {% if alt_image_checkbox == true and product_alt_image != false %}
+              {% render 'lazy-image', image: product_alt_image, type: 
+                'external' img_classes: 'rounded-full border border-gray' %}
+            {% else %}
+              {% render 'lazy-image', image: image, img_classes: 'rounded-full border border-gray' %}
+            {% endif %}
+          </a>
+        </div>
+
+        <a class="text-[12px] flex justify-center pt-12 text-center" href="{{ category_collection.url }}" >
+          {{ item.title }}
+        </a>
+      </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+</s-carousel>

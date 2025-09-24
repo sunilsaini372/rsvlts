@@ -1,0 +1,21 @@
+<article class="article text-black" itemscope itemtype="http://schema.org/BlogPosting">
+  {% if article.image != blank %}
+    <div class="article__image bg-cover bg-center" style="background-image: url('{{ article.image | img_url: 'master' }}');"></div>
+  {% endif %}
+  <header class="article__header px-16 max-w-screen-tabletp mx-auto pt-32 tabletl:pt-40">
+    <h1 class="article__title h4 leading-[1.2] mb-8">{{ article.title }}</h1>
+    <span class="article__author !text-12 tabletl:!text-14">{{ article.author }} | </span>
+    <span class="article__date !text-12 tabletl:!text-14">{{ article.published_at | date: "%m.%d.%y" }}</span>
+  </header>
+  <div class="article__content px-16 max-w-screen-tabletp mx-auto leading-[1.71]">
+    {{ article.content }}
+  </div>
+</article>
+
+
+{% schema %}
+{
+  "name": "Blog Post",
+  "tag": "section"
+}
+{% endschema %}

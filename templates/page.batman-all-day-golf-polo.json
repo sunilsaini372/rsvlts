@@ -1,0 +1,413 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "1657055791b9c455eb": {
+      "type": "banner",
+      "settings": {
+        "mobile_bg": true,
+        "video": "https://cdn.shopify.com/videos/c/o/v/d79392953638480a8e1dc10494cbf9c1.mp4",
+        "gradient": false,
+        "image_legal": "",
+        "mobile_content_x_alignment": "items-center",
+        "mobile_content_y_alignment": "justify-center",
+        "mobile_text_alignment": "text-center",
+        "desktop_content_x_alignment": "items-start",
+        "desktop_content_y_alignment": "justify-center",
+        "desktop_text_alignment": "text-center",
+        "mask": false,
+        "secondary": false,
+        "logo_width": 250,
+        "background_color": "",
+        "title": "",
+        "title_color": "rgba(0,0,0,0)",
+        "cta_url": "",
+        "cta_text": "",
+        "cta_color": "",
+        "cta_off_mobile": true,
+        "cta_off_desktop": true,
+        "text": "",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "hide_title": false
+      }
+    },
+    "16570559453a3db390": {
+      "type": "logo-carousel",
+      "settings": {
+        "enable_autoplay": true,
+        "autoplay_speed": "7000",
+        "logo_1": "shopify://shop_images/Empire-Strikes-Back.png",
+        "logo_url_1": "shopify://pages/star-wars",
+        "logo_2": "shopify://shop_images/A-New-Hope.png",
+        "logo_url_2": "shopify://pages/star-wars",
+        "logo_3": "shopify://shop_images/Book-of-Boba-PNG-Logo.png",
+        "logo_url_3": "shopify://pages/star-wars",
+        "logo_4": "shopify://shop_images/Mandalorian-Logo.png",
+        "logo_url_4": "shopify://pages/star-wars",
+        "logo_5": "shopify://shop_images/Return-of-the-Jed.png",
+        "logo_url_5": "shopify://pages/star-wars",
+        "logo_6": "shopify://shop_images/Wookie.png",
+        "logo_url_6": "shopify://pages/star-wars",
+        "logo_7": "shopify://shop_images/The-Phantom-Menace.png",
+        "logo_url_7": "shopify://pages/star-wars",
+        "logo_8": "shopify://shop_images/Star-Wars-Visions-PNG.png",
+        "logo_url_8": "shopify://pages/star-wars",
+        "logo_9": "shopify://shop_images/Revenge.png",
+        "logo_url_9": "shopify://pages/star-wars",
+        "logo_10": "shopify://shop_images/Star-Wars.png",
+        "logo_url_10": "shopify://pages/star-wars",
+        "logo_url_11": "",
+        "logo_url_12": "",
+        "logo_url_13": "",
+        "logo_url_14": "",
+        "logo_url_15": "",
+        "logo_url_16": "",
+        "logo_url_17": "",
+        "logo_url_18": "",
+        "logo_url_19": "",
+        "logo_url_20": "",
+        "logo_url_21": "",
+        "logo_url_22": "",
+        "logo_url_23": "",
+        "logo_url_24": "",
+        "logo_url_25": "",
+        "logo_url_26": "",
+        "logo_url_27": "",
+        "logo_url_28": "",
+        "logo_url_29": "",
+        "logo_url_30": "",
+        "logo_url_31": "",
+        "logo_url_32": ""
+      }
+    },
+    "16570567956a4fe510": {
+      "type": "collection-carousel",
+      "settings": {
+        "title": "A long time ago in a galaxy far, far away....",
+        "title_color": "#1c2e36",
+        "subtitle": "Shop our best sellers",
+        "subtitle_color": "#161515",
+        "collection": "star-wars",
+        "collection_text_color": "#161515"
+      }
+    },
+    "16570563358e94065b": {
+      "type": "collection-tabs",
+      "blocks": {
+        "2f2012f2-4f26-46d5-8373-8fa784dec436": {
+          "type": "collection",
+          "settings": {
+            "collection": "star-wars-new",
+            "title": "New Arrivals",
+            "featured_product": "",
+            "cta_text": "View Products",
+            "featured_collection": "star-wars",
+            "featured_collection_image": "shopify://shop_images/Star-Wars---Classic-Collection---Series-5---Website_Mobile_v3.jpg",
+            "logo_svg": "",
+            "featured_collection_header": "",
+            "featured_collection_text": "",
+            "featured_collection_cta_text": "Shop New Star Wars"
+          }
+        },
+        "81ec82be-d529-478b-89e6-293f901f6326": {
+          "type": "collection",
+          "settings": {
+            "collection": "comic-con-collection",
+            "title": "SDCC",
+            "featured_product": "",
+            "cta_text": "View Products",
+            "featured_collection": "mens-star-wars-hybrid-shorts",
+            "featured_collection_image": "shopify://shop_images/Star-Wars---May-the-4th-Series-2---Star-Wars---12-Parsecs---Men-Swim-002.jpg",
+            "logo_svg": "",
+            "featured_collection_header": "",
+            "featured_collection_text": "",
+            "featured_collection_cta_text": "Shop Star Wars Shorts"
+          }
+        },
+        "5d8953f3-bdb8-42c6-89e9-602d6cc98977": {
+          "type": "collection",
+          "settings": {
+            "collection": "star-wars-youth",
+            "title": "Youth",
+            "featured_product": "",
+            "cta_text": "View Products",
+            "featured_collection": "star-wars-youth",
+            "featured_collection_image": "shopify://shop_images/Star-Wars---Ewok-This-Way---Youth-Kunu-001.jpg",
+            "logo_svg": "",
+            "featured_collection_header": "",
+            "featured_collection_text": "",
+            "featured_collection_cta_text": "Shop Star Wars Youth"
+          }
+        },
+        "db052d82-b501-438a-8839-17f2e7e9f56f": {
+          "type": "collection",
+          "settings": {
+            "collection": "star-wars-kunu-koolers",
+            "title": "Koozies",
+            "featured_product": "",
+            "featured_product_image": "shopify://shop_images/Star_Wars_-_Koozies_004.jpg",
+            "cta_text": "View Products",
+            "featured_collection": "star-wars-kunu-koolers",
+            "featured_collection_image": "shopify://shop_images/Star_Wars_-_Koozies_004.jpg",
+            "logo_svg": "",
+            "featured_collection_header": "",
+            "featured_collection_text": "",
+            "featured_collection_cta_text": "Shop Star Wars Koozies"
+          }
+        }
+      },
+      "block_order": [
+        "2f2012f2-4f26-46d5-8373-8fa784dec436",
+        "81ec82be-d529-478b-89e6-293f901f6326",
+        "5d8953f3-bdb8-42c6-89e9-602d6cc98977",
+        "db052d82-b501-438a-8839-17f2e7e9f56f"
+      ],
+      "settings": {
+        "title": "Complete the Collection",
+        "title_color": "#1c2e36",
+        "subtitle": "",
+        "subtitle_color": "#161515"
+      }
+    },
+    "1657056881402d217c": {
+      "type": "featured-reviews",
+      "blocks": {
+        "92ed9156-863a-4385-8493-770cceb208b4": {
+          "type": "Review",
+          "settings": {
+            "image": "shopify://shop_images/VJ_WNa5_2_mid.jpg",
+            "name": "Casey M. [Verified Review)",
+            "quote": "<p>I bought this shirt for my boyfriend and he loved it! This was his first shirt from the brand and the fabric was different than other shirts he has but he really likes it! And the pattern was so fun!</p>",
+            "stars": 5
+          }
+        },
+        "30b11b6d-3b5a-438f-84b6-4b006b5ef89e": {
+          "type": "Review",
+          "settings": {
+            "image": "shopify://shop_images/EJNRtC-t3_mid.jpg",
+            "name": "Mike H. [Verified Review]",
+            "quote": "<p>The lightsabers POP against the black background. Beautiful shirt for such an iconic battle.</p>",
+            "stars": 5
+          }
+        },
+        "a15ae545-b6ae-4a44-8286-957321407c3b": {
+          "type": "Review",
+          "settings": {
+            "image": "shopify://shop_images/Screen_Shot_2022-07-05_at_5.38.01_PM.jpg",
+            "name": "Aaron L. [Verified Review]",
+            "quote": "<p>I wore this shirt the entire day of an amusement park… no undershirt needed… it just was pure comfort.. I’m converting my upper attire to all RSVLT shirts.</p>",
+            "stars": 5
+          }
+        }
+      },
+      "block_order": [
+        "92ed9156-863a-4385-8493-770cceb208b4",
+        "30b11b6d-3b5a-438f-84b6-4b006b5ef89e",
+        "a15ae545-b6ae-4a44-8286-957321407c3b"
+      ],
+      "settings": {
+        "title": "Don't Just Take Our Word For It",
+        "title_color": "#1c2e36",
+        "subtitle": "10,000+ 5-Star Ratings, And Counting.",
+        "subtitle_color": "#161515",
+        "cta_link": "",
+        "cta_text": ""
+      }
+    },
+    "1657117981a0bf7f2d": {
+      "type": "performance-style",
+      "blocks": {
+        "8d38551c-0db1-489b-aaee-9d67a17f8538": {
+          "type": "style",
+          "settings": {
+            "icon": "shopify://shop_images/breathe_256x256_a01df79c-fc05-48b1-852c-5afc086e5952.webp",
+            "icon_width": "71",
+            "icon_width_mobile": "56",
+            "text": "Breathability",
+            "text_color": "#ffffff"
+          }
+        },
+        "20ca2d11-9988-4f32-99ee-543c4bccddb4": {
+          "type": "style",
+          "settings": {
+            "icon": "shopify://shop_images/stretch_1280x_7d9dc7b0-c2db-42c2-8df8-4d21013b2dbf.webp",
+            "icon_width": "56",
+            "icon_width_mobile": "56",
+            "text": "Stretchable",
+            "text_color": "#ffffff"
+          }
+        },
+        "75785ca1-ca07-4795-bf08-11eb16c594d0": {
+          "type": "style",
+          "settings": {
+            "icon": "shopify://shop_images/comfy_1280x_4023a37e-f193-4ef8-ab2b-782f2eaa3678.webp",
+            "icon_width": "82",
+            "icon_width_mobile": "56",
+            "text": "Comfy Fit",
+            "text_color": "#ffffff"
+          }
+        },
+        "871fa0d5-18f9-4891-92cb-b539aff2de46": {
+          "type": "style",
+          "settings": {
+            "icon": "shopify://shop_images/moist_1280x_d0c36fed-2c6d-4245-92f1-270d6c3ceb66.webp",
+            "icon_width": "65",
+            "icon_width_mobile": "56",
+            "text": "Moisture Tech",
+            "text_color": "#ffffff"
+          }
+        },
+        "2974e8f9-3403-4d26-9966-95e69e470033": {
+          "type": "style",
+          "settings": {
+            "icon": "shopify://shop_images/seam_1280x_429b0677-863f-4a3c-ac40-9095fc8aa43a.webp",
+            "icon_width": "80",
+            "icon_width_mobile": "56",
+            "text": "Comfy Seams",
+            "text_color": "#ffffff"
+          }
+        }
+      },
+      "block_order": [
+        "8d38551c-0db1-489b-aaee-9d67a17f8538",
+        "20ca2d11-9988-4f32-99ee-543c4bccddb4",
+        "75785ca1-ca07-4795-bf08-11eb16c594d0",
+        "871fa0d5-18f9-4891-92cb-b539aff2de46",
+        "2974e8f9-3403-4d26-9966-95e69e470033"
+      ],
+      "settings": {
+        "background_color": "#000000",
+        "title": "THE KUNUFLEX™ SHIRT. A LIFE-CHANGER.",
+        "title_color": "#ffffff",
+        "text": "<p>We've spent years tinkering away on the perfect shirt. And we've done it. </p><p>Our signature KUNUFLEX™ button down is the lightest, softest, stretchiest shirt you'll ever put on. It hugs where it needs to, drapes in the right places, and won't even shrink in the wash. Put it on once and it's the only thing you'll ever want to wear again.</p>",
+        "text_color": "#ffffff"
+      }
+    },
+    "1657057185293eeb11": {
+      "type": "collection-cta",
+      "blocks": {
+        "a4010cc3-3b40-4a83-bbaf-3ca82600c936": {
+          "type": "cta",
+          "settings": {
+            "cta_image": "shopify://shop_images/Screen_Shot_2022-07-05_at_5.41.23_PM.jpg",
+            "cta_text": "RSVLTS will be making its official debut at this year’s San Diego Comic Con (July 21-24)!",
+            "cta_text_type": "text",
+            "cta_link": "https://www.rsvlts.com/blogs/news/rsvlts-san-diego-comic-con-2022",
+            "cta_link_text": "More details",
+            "cta_link_type": "button",
+            "cta_tag": ""
+          }
+        }
+      },
+      "block_order": [
+        "a4010cc3-3b40-4a83-bbaf-3ca82600c936"
+      ],
+      "settings": {
+        "remove_top": true,
+        "title": "The Latest News",
+        "title_color": "#1c2e36",
+        "subtitle": "",
+        "subititle_color": "#161515"
+      }
+    },
+    "16571182741039292b": {
+      "type": "instagram",
+      "settings": {
+        "title": "#RSVLTS",
+        "embed": "<script src=\"//foursixty.com/media/scripts/fs.embed.v2.5.js\" data-feed-id=\"rsvlts\" data-theme=\"sizes_v2_5\" data-open-links-in-same-page=\"true\" data-page-size=\"21\"></script>\n  <style>.fs-has-links::after { padding:5px 7.5px;border:1px solid #ffffff;color:#ffffff;content:\"SHOP IT\"; } .fs-has-links:hover:after { background-color:#ffffff;color:rgba(0, 0, 0, 0.8); } .fs-wrapper div.fs-text-container .fs-entry-title, div.fs-detail-title { font-family:trade-gothic-next, sans-serif;font-style:normal;font-weight:normal;font-size:14px; } div.fs-text-container .fs-entry-date, div.fs-detail-container .fs-post-info, div.fs-wrapper div.fs-has-links::after, .fs-text-product, .fs-overlink-text { font-family:bebas-neue, sans-serif;font-style:normal;font-weight:normal;font-size:14px; } .fs-wrapper div.fs-text-container * { color:#ffffff; } .fs-wrapper div.fs-text-container { background-color:rgba(0, 0, 0, 0.8);margin:0px; } div.fs-entry-date { display:none; } div.fs-entry-title { display:none; } .fs-sizes_v2_5.fs-wrapper div.fs-timeline-entry { margin:1px; } </style>"
+      }
+    },
+    "16571183201f9df84b": {
+      "type": "banner",
+      "settings": {
+        "mobile_bg": true,
+        "video": "",
+        "image_mobile": "shopify://shop_images/Screen-Shot-2022-03-27-at-9.46.23-AM_1280x_e7ce917a-4ea8-4e41-8873-3a9f6f196988.webp",
+        "image_desktop": "shopify://shop_images/Screen-Shot-2022-03-27-at-9.46.23-AM_1280x_e7ce917a-4ea8-4e41-8873-3a9f6f196988.webp",
+        "gradient": true,
+        "image_legal": "",
+        "mobile_content_x_alignment": "items-center",
+        "mobile_content_y_alignment": "justify-center",
+        "mobile_text_alignment": "text-center",
+        "desktop_content_x_alignment": "items-center",
+        "desktop_content_y_alignment": "justify-center",
+        "desktop_text_alignment": "text-center",
+        "mask": true,
+        "secondary": false,
+        "logo": "shopify://shop_images/RSVLTS_Logo_-_White_-_RGB.png",
+        "logo_width": 199,
+        "background_color": "",
+        "title": "Our Mission",
+        "title_color": "#fffbfb",
+        "cta_url": "",
+        "cta_text": "",
+        "cta_color": "",
+        "cta_off_mobile": false,
+        "cta_off_desktop": false,
+        "text": "RSVLTS (ROSE-UH-VELTS) is an apparel brand born from a love of sports, pop culture, and above all, having a kickass time. This is clothing for the bold and fun, for those who Dare Mighty Things.",
+        "text_color": "#fdfcfc"
+      }
+    },
+    "1659020553e08a6be9": {
+      "type": "hero",
+      "blocks": {
+        "ae0ca8a8-e556-4f33-9f20-d85fbcfb3fac": {
+          "type": "slide",
+          "settings": {
+            "video": "<iframe width=\"560\" height=\"315\" src=\"https://www.youtube.com/embed/8DoPegeymjc\" title=\"YouTube video player\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture\" allowfullscreen></iframe>",
+            "gradient": false,
+            "image_legal": "",
+            "mobile_content_x_alignment": "items-center",
+            "mobile_content_y_alignment": "justify-center",
+            "mobile_text_alignment": "text-right",
+            "desktop_content_x_alignment": "items-center",
+            "desktop_content_y_alignment": "justify-center",
+            "desktop_text_alignment": "text-right",
+            "title": "",
+            "title_color": "#000000",
+            "cta_url": "",
+            "cta_text": "",
+            "cta_color": "",
+            "cta_off_mobile": false,
+            "cta_off_desktop": false,
+            "text": "",
+            "text_color": "#000000"
+          }
+        }
+      },
+      "block_order": [
+        "ae0ca8a8-e556-4f33-9f20-d85fbcfb3fac"
+      ],
+      "settings": {
+        "enable_autoplay": true,
+        "autoplay_speed": "7000"
+      }
+    }
+  },
+  "order": [
+    "1657055791b9c455eb",
+    "main",
+    "16570559453a3db390",
+    "16570567956a4fe510",
+    "16570563358e94065b",
+    "1657056881402d217c",
+    "1657117981a0bf7f2d",
+    "1657057185293eeb11",
+    "16571182741039292b",
+    "16571183201f9df84b",
+    "1659020553e08a6be9"
+  ]
+}

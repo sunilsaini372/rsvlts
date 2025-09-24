@@ -1,0 +1,50 @@
+
+  .hero-carousel{
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 1s ease;
+    -webkit-transition: opacity 1s ease;
+  }
+  
+  .hero-carousel.slick-initialized {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .hero-carousel .slick-dots {
+    bottom: 10px;
+  }
+
+  .hero-carousel .slick-dots li{
+    margin: 0
+  }
+
+  .hero-carousel .slick-dots li button{
+    background-color: transparent;
+    border-radius: 50%;    
+  }
+
+  .hero-carousel .slick-dots li button:before{
+    color: transparent;
+    border: 1px solid white;
+    border-radius: 50%;
+    opacity: 1;
+    width: 10px;
+    height: 10px;
+  }
+
+  .hero-carousel .slick-dots li.slick-active button:before {
+    opacity: 1;
+    color: transparent;
+    background-color: #fff;
+}
+
+
+img.lazy-load {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  
+  img[src]:not(.lazy-load) {
+    opacity: 1;
+  }

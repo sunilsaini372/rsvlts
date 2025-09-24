@@ -1,0 +1,241 @@
+<style>
+    .icon-with-text-main {
+
+      padding: 80px 0;
+
+  }
+
+    .icon-with-text-inner {
+
+      display: grid;
+
+      grid-template-columns: 1fr 1fr 1fr;
+
+      gap: 25px;
+
+      text-align: center;
+
+      max-width: 1300px;
+
+      margin-inline: auto;
+
+  }
+
+   .icon-with-text-inner .icon-with-text-single .icon-box {
+
+      max-width: 200px;
+
+      margin-inline: auto;
+
+      margin-top: 15px;
+
+      margin-bottom: 15px;
+
+  }
+
+   .icon-with-text-inner .icon-with-text-single .icon-box  img {
+
+      border-radius: 100%;
+
+  }
+
+    .icon-with-text-single .button-box a {
+
+      display: inline-block;
+
+      border: 1px solid #161515;
+
+      margin-top: 20px;
+
+      padding: 12px 48px;
+
+      color: #161515;
+
+      min-width: 200px;
+
+      text-align: center;
+
+      text-transform: uppercase;
+
+      transition: all 0.5s ease;
+
+  }
+
+    .icon-with-text-single .button-box a:hover {
+
+      background-color: #161515;
+
+      color: #fff;
+
+  }
+
+    .icon-with-text-single h4.subtitle {
+
+      word-break: break-all;
+
+      font-family: trade-gothic-next, sans-serif;
+
+      text-transform: unset;
+
+      font-size: 18px;
+
+  }
+
+    @media only screen and (max-width: 768px) {
+
+      .icon-with-text-inner {
+
+      display: grid;
+
+      grid-template-columns: 1fr;
+
+      gap: 30px;
+
+  }
+
+    }
+</style>
+
+<div class="icon-with-text-main px-16 py-32">
+  <div class="icon-with-text-inner">
+    {% for block in section.blocks %}
+      <div class="icon-with-text-single">
+        <div class="icon-with-text-single-inner">
+          {% if block.settings.title != blank %}
+            <h2 class="title">{{ block.settings.title }}</h2>
+          {% endif %}
+
+          {% if block.settings.sub_title != blank %}
+            <h4 class="subtitle">{{ block.settings.sub_title }}</h4>
+          {% endif %}
+
+          {% if block.settings.icon != blank %}
+            <div class="icon-box">
+            <a href="{{ block.settings.icon_link }}" >
+            <img src="{{ block.settings.icon | img_url: 'large' }}">
+            </a>
+            </div>
+          {% endif %}
+
+          {% if block.settings.btn_link != blank %}
+            <div class="button-box">
+              <a href="{{ block.settings.btn_link }}">{{ block.settings.btn_text }}</a>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+{% schema %}
+
+{
+
+  "name": "Landing Icon with text",
+
+  "tag": "section",
+
+  "settings": [
+
+  ],
+
+  "blocks": [
+
+     {
+
+       "name": "text",
+
+       "type": "text",
+
+       "settings": [
+
+         {
+
+           "type": "text",
+
+           "id": "title",
+
+           "label": "Title"
+
+         },
+
+         {
+
+           "type": "text",
+
+           "id": "sub_title",
+
+           "label": "Sub Title"
+
+         },
+
+         {
+
+           "type": "image_picker",
+
+           "id": "icon",
+
+           "label": "Icon"
+
+         },
+         {
+           "type": "url",
+           "id": "icon_link",
+           "label": "Icon Link"
+        },
+
+         {
+
+           "type": "text",
+
+           "id": "btn_text",
+
+           "label": "Button text"
+
+         },
+
+         {
+
+           "type": "url",
+
+           "id": "btn_link",
+
+           "label": "Button link"
+
+         }
+
+       ]
+
+     }
+
+  ],
+
+  "presets": [
+
+    {
+
+      "name": "Landing Icon with text",
+
+      "blocks": [
+
+        {
+
+          "type": "text"
+
+        },
+
+        {
+
+          "type": "text"
+
+        }
+
+      ]
+
+    }
+
+  ]
+
+}
+{% endschema %}

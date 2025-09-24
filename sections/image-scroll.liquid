@@ -1,0 +1,29 @@
+<div class="image-scroll h-header">
+  <div {% render 'lazy-background-image', image: section.settings.image_desktop, alt: section.settings.image_desktop.alt, img_classes: 'image-scroll__image image-desktop hidden desktop:block h-full bg-fixed bg-top bg-no-repeat bg-cover' %}></div>
+
+  <div {% render 'lazy-background-image', image: section.settings.image_mobile, alt: section.settings.image_mobile.alt, img_classes: 'image-scroll__image image-mobile desktop:hidden h-full bg-fixed bg-top bg-no-repeat bg-cover' %}></div>
+</div>
+
+{% schema %}
+{
+  "name": "Image Scroll",
+  "tag": "section",
+  "settings": [
+    {
+        "type": "image_picker",
+        "id": "image_mobile",
+        "label": "Image (Mobile)"
+    },
+    {
+        "type": "image_picker",
+        "id": "image_desktop",
+        "label": "Image (Desktop)"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Image Scroll"
+    }
+  ]
+}
+{% endschema %}

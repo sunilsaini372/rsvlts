@@ -1,0 +1,777 @@
+<script>
+
+    function updateProgressBar(){
+        let total_active_slots = document.querySelectorAll(".bundle-builder-product__selected.active");
+        let total_occupied_slots =  document.querySelectorAll(".bundle-builder-product__selected.active:not(.available)");
+        let progress = (total_occupied_slots.length/total_active_slots.length)*100;
+        let progress_bar = document.querySelector('.progress-bar__progress');
+        let total_slots = document.querySelector('.total-bundles');
+        let added_slots = document.querySelector('.added-bundles');
+        let total_slots_2 = document.querySelector('.total-active-slots');
+        let added_slots_2 = document.querySelector('.total-added-slots');
+        total_slots.innerHTML = total_occupied_slots.length;
+        added_slots.innerHTML = total_active_slots.length;
+        total_slots_2.innerHTML = total_occupied_slots.length;
+        added_slots_2.innerHTML = total_active_slots.length;
+        if(progress){
+            progress_bar.style.opacity = '1';
+        }else{
+            progress_bar.style.opacity = '0';
+        }
+        progress_bar.style.width =  progress + '%';
+    }
+
+    function toggleBundleWidget(){
+        let target = this.event.target.closest('.bundle-builder__widget');
+        if(target.classList.contains('bundle-collapse')){
+            target.classList.remove('bundle-collapse');
+        }else{
+            target.classList.add('bundle-collapse');
+        }
+
+    }
+const elements = document.querySelectorAll(".bundle-builder-product__selected, .bundle-builder-product__message");
+
+elements.forEach(element => {
+    element.addEventListener('click', () => {
+        toggleBundleWidget();
+    });
+});
+
+
+    function showMessageSlot(){
+        let available_active_slot = document.querySelectorAll(".bundle-builder-product__selected.active");
+        let available_slot = document.querySelectorAll(".bundle-builder-product__selected");
+              let bundle_products = document.querySelectorAll('.bundle-builder-product__selected:not(.available)');
+            console.log("available_slot",available_active_slot.length)
+            if(available_active_slot.length < 4 || available_slot.length < 4){
+                document.querySelector(".bundle-builder-product__message").classList.add('message-slot');
+            }else{
+                document.querySelector(".bundle-builder-product__message").classList.remove('message-slot');
+            }
+          
+       
+    }
+   
+    function updateTotalPrice(){
+        let total_price = 0;
+        let bundle_products = document.querySelectorAll('.bundle-builder-product__selected:not(.available)');
+        
+   for (var i = 0; i < bundle_products.length; ++i) {
+    let priceElement = bundle_products[i].querySelector('.price__last span');
+    if (priceElement) {
+        let price = parseFloat(priceElement.innerHTML.replace("$", ""));
+        total_price += price;
+    } else {
+        console.warn(`Missing price span in element index ${i}`, bundle_products[i]);
+    }
+}
+
+      console.log("total_price",total_price);
+        let current_discount = document.querySelector(`.bundle-builder__buttons input:checked`).getAttribute('data-discount');
+        
+        let final_price = (1 - current_discount/100) * total_price;
+
+        let actual_price = document.querySelector('.actual-price');
+        let discounted_price = document.querySelector('.discounted-price');
+        actual_price.innerHTML = "$" + total_price.toLocaleString("en", { minimumFractionDigits: 2 });
+        discounted_price.innerHTML ="$" + final_price.toLocaleString("en", { minimumFractionDigits: 2 });
+
+        if(total_price == 0){
+            actual_price.innerHTML = "";
+        }
+    }
+
+    function updateAtc(){
+        let available_slots = document.querySelectorAll(".bundle-builder-product__selected.active.available");
+        let atc_btn_wrapper = document.querySelector('.bundle__atc');
+        let atc_btn = document.querySelector('.bundle__atc button');
+        if(available_slots.length == 0){
+            atc_btn.removeAttribute("disabled");
+            atc_btn_wrapper.classList.add('active');
+            atc_btn.innerHTML = `ADD TO CART`;
+        }else{
+            atc_btn.setAttribute("disabled", "disabled");
+            atc_btn_wrapper.classList.remove('active');
+            atc_btn.innerHTML = `ADD ${available_slots.length} MORE ITEM`; 
+        }
+    }
+
+    function slotUpdate(){
+        let pack_no = Number(this.event.target.getAttribute('data-pack'));
+        let discount = Number(this.event.target.getAttribute('data-discount'));
+        let persent_off = document.querySelector(".persent-off");
+        persent_off.innerHTML = discount;
+        for(var i=1; i<=4;++i){
+            let slot = document.querySelector(`.product-slot__${i}`);
+            if(i <= pack_no){
+                slot.classList.add('active'); 
+            }else{
+                slot.classList.remove('active');
+                
+                if(slot.querySelector('.product-card__bundle')){
+                    let product_id = slot.querySelector('input[name="product-id"]').value;
+                    let find_product = document.querySelector(`#ajaxSection input[value='${product_id}']`).closest('.product-added');
+                    let current_qty = find_product.getAttribute('data-qty');
+                    current_qty = Number(current_qty.replace("Qty: ", ""));
+                    if(current_qty == 1){
+                        find_product.classList.remove('product-added');
+                        find_product.removeAttribute('data-qty');
+                    }else{
+                        current_qty = current_qty -1;
+                        find_product.setAttribute('data-qty', "Qty: "+current_qty);
+                    }
+                }
+                slot.querySelector('.product-card__bundle')?.remove();
+                slot.classList.add('available');
+            }
+        }
+        updateTotalPrice();
+        updateAtc();
+        showMessageSlot();
+        updateProgressBar();
+    }
+document.addEventListener('DOMContentLoaded', function () {
+  const forms = document.querySelectorAll('.bundle-form');
+  forms.forEach(function (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+    });
+  });
+});
+   function addProductInSlot() {
+    let product_card = this.event.target.closest('.bundle-product-card-wrapper');
+    let available_slot = document.querySelector(".bundle-builder-product__selected.active.available");
+    let clone_product_card = product_card.cloneNode(true);
+
+    // Remove old event listener from image if needed
+    let img_a = clone_product_card.querySelector('.card-image');
+    if (img_a) img_a.removeAttribute('onclick');
+
+    // Get all selects from original and clone
+    let original_selects = product_card.querySelectorAll('select');
+    let cloned_selects = clone_product_card.querySelectorAll('select');
+
+    // Collect selected option names for displaying later
+    let selected_option_names = [];
+
+    original_selects.forEach((originalSelect, index) => {
+        let selectedIndex = originalSelect.selectedIndex;
+        let selectedOption = originalSelect.options[selectedIndex];
+        selected_option_names.push(selectedOption.innerHTML);
+
+        // Set selected option on cloned select
+        if (cloned_selects[index]) {
+            cloned_selects[index].selectedIndex = selectedIndex;
+            cloned_selects[index].setAttribute('onchange', 'bundleVariantUpdate()');
+        }
+    });
+
+    // Update button label inside the clone
+    let buttonLabel = clone_product_card.querySelector('button .clipper');
+    if (buttonLabel) {
+        buttonLabel.innerHTML = selected_option_names.join(' / ');
+    }
+
+    let proceedAdding = true;
+
+    if (!available_slot) {
+        let current_pack = document.querySelector(".bundle-builder__buttons input:checked");
+        let next_pack_no = Number(current_pack.getAttribute("data-pack")) + 1;
+        let next_pack = document.querySelector(`.bundle-builder__buttons input[data-pack='${next_pack_no}']`);
+        if (next_pack) {
+            next_pack.click();
+            available_slot = document.querySelector(".bundle-builder-product__selected.active.available");
+        } else {
+            proceedAdding = false;
+        }
+    }
+
+    if (proceedAdding && available_slot) {
+        clone_product_card.classList.remove('product-added');
+        available_slot.appendChild(clone_product_card);
+        available_slot.classList.remove('available');
+        product_card.classList.add('product-added');
+
+        let added_qty = product_card.getAttribute('data-qty');
+        if (added_qty) {
+            added_qty = added_qty.replace("Qty: ", "");
+            added_qty = Number(added_qty) + 1;
+            product_card.setAttribute('data-qty', "Qty: " + added_qty);
+        } else {
+            product_card.setAttribute('data-qty', "Qty: 1");
+        }
+    }
+
+    updateTotalPrice();
+    updateAtc();
+    showMessageSlot();
+    updateProgressBar();
+}
+
+
+  function removeBundleItem(event){
+    let slot = event.target.closest('.bundle-builder-product__selected');
+    let bundleItem = slot.querySelector('.product-card__bundle');
+    let product_id = bundleItem.querySelector('input[name="product-id"]').value;
+    // let find_product = document.querySelector(`#ajaxSection input[value='${product_id}']`).closest('.product-added');
+    // let current_qty = find_product.getAttribute('data-qty');
+    // current_qty = Number(current_qty.replace("Qty: ", ""));
+    
+   
+
+    bundleItem.remove();
+
+    let current_slot_num = Number(slot.getAttribute("data-slot"));
+    let next_slot_num = current_slot_num + 1;
+
+    while (next_slot_num <= 4) {
+        let next_slot = document.querySelector(`.product-slot__${next_slot_num}`);
+        if (!next_slot.classList.contains('available')) {
+            let next_bundle_item = next_slot.querySelector(".product-card__bundle");
+            let clone = next_bundle_item.cloneNode(true);
+            next_bundle_item.remove();
+            slot.appendChild(clone);
+            slot.classList.remove('available');
+            next_slot.classList.add('available');
+            slot = next_slot;
+            next_slot_num++;
+        } else {
+            break;
+        }
+    }
+
+    slot.classList.add('available');
+
+    // Optionally navigate to previous pack
+    let current_pack = document.querySelector(".bundle-builder__buttons input:checked");
+    let prev_pack_no = Number(current_pack.getAttribute("data-pack")) - 1;
+    let prev_pack = document.querySelector(`.bundle-builder__buttons input[data-pack='${prev_pack_no}']`);
+    if (prev_pack) prev_pack.click();
+
+    // Update UI
+    updateTotalPrice();
+    updateAtc();
+    showMessageSlot();
+    updateProgressBar();
+}
+
+ 
+    function bundleVariantUpdate(){
+        let select = this.event.target;
+        let selected_index = select.options.selectedIndex;
+        let selected_option = select.options[selected_index];
+        let price = selected_option.getAttribute("data-price");
+        let price_element = select.closest("x-grid").querySelector('.cartPriceAdd span');
+        price_element.innerHTML = price;
+        updateTotalPrice();
+        updateAtc();
+    }
+
+    // function imageRemoveFocus(event){
+    //     if(event.type == "touchend"){
+           
+    //     }
+    // }
+
+    // function imageTouchAddBundle(event){
+    //     if(event.type == "touchstart"){
+    //         let target = event.target.closest('.product-card__bundle');
+    //         target.querySelector('button[name="add"]')?.click();
+    //     }
+    // }
+
+    function imageClickAddBundle(){
+        if(this.event.type=="click"){
+            let target = this.event.target.closest('.product-card__bundle');
+            target.querySelector('button[name="add"]')?.click();
+        }
+    }
+
+async function addBundleInCart() {
+  const selectedCards = document.querySelectorAll('.bundle-builder-product__selected.active:not(.available)');
+  const items = [];
+
+  selectedCards.forEach(card => {
+    const productCardEl = card.querySelector('.bundle-product-card-wrapper');
+    const productData = JSON.parse(productCardEl.getAttribute('data-product'));
+
+    const selectedOptions = [];
+
+    card.querySelectorAll('.productSelect').forEach((select, i) => {
+      selectedOptions[i] = select.value;
+    });
+
+    const matchedVariant = productData.variants.find(v =>
+      selectedOptions.every((val, i) => v[`option${i + 1}`] === val)
+    );
+
+    if (matchedVariant) {
+      items.push({
+        id: matchedVariant.id,
+        quantity: 1
+      });
+    }
+  });
+
+  const formData = { items };
+  const atcBtn = document.querySelector(".bundle__atc.active button");
+  atcBtn.innerHTML = "PROCESSING ...";
+
+  try {
+    const response = await fetch(window.Shopify.routes.root + 'cart/add.js', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(formData)
+    });
+
+    const result = await response.json();
+
+    const url = new URL(window.location.href);
+    url.searchParams.set('viewcart', 'true');
+    window.location.href = url.toString();
+  } catch (error) {
+    console.error('Error:', error);
+  } finally {
+    atcBtn.innerHTML = "ADD TO CART";
+  }
+}
+
+
+function updateBundleProductCount() {
+  const countEl = document.getElementById('size-count');
+  let visibleCount = 0;
+
+  document.querySelectorAll('.bundle-product-card-wrapper').forEach(card => {
+    if (card.style.display !== 'none') visibleCount++;
+  });
+
+  countEl.textContent = visibleCount;
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  // updateBundleProductCount();
+
+  document.querySelectorAll('.bundle-builder__all-sizes-dropdown-size').forEach(button => {
+    button.addEventListener('click', () => {
+      const selectedSize = button.dataset.size;
+
+      const allButtons = document.querySelectorAll('.bundle-builder__all-sizes-dropdown-size');
+      const isActive = button.classList.contains('active');
+
+      // Reset active state
+      allButtons.forEach(btn => btn.classList.remove('active'));
+
+      if (isActive) {
+        document.querySelectorAll('.bundle-product-card-wrapper').forEach(card => {
+          card.style.display = '';
+        });
+        updateBundleProductCount();
+        return;
+      }
+
+      button.classList.add('active');
+
+      let visibleCount = 0;
+
+      document.querySelectorAll('.bundle-product-card-wrapper').forEach(card => {
+        const select = card.querySelector('select[id^="Option0"]');
+        let showCard = false;
+
+        if (select) {
+          const matchingOption = [...select.options].find(opt => opt.getAttribute('value') === selectedSize && !opt.disabled);
+
+          if (matchingOption) {
+            matchingOption.selected = true;
+            showCard = true;
+            select.dispatchEvent(new Event('change'));
+          }
+        }
+
+        card.style.display = showCard ? '' : 'none';
+        if (showCard) visibleCount++;
+      });
+
+      updateBundleProductCount();
+    });
+  });
+});
+
+window.collectionHandle = "{{ collection.handle }}";
+  
+  async function fetchCollectionProducts(handle, page = 1, products = []) {
+  const limit = 500; // max products per page
+  const response = await fetch(`/collections/${handle}/products.json?limit=${limit}&page=${page}`);
+  const data = await response.json();
+
+  products = products.concat(data.products);
+
+  if (data.products.length === limit) {
+    // possibly more products, fetch next page recursively
+    return fetchCollectionProducts(handle, page + 1, products);
+  } else {
+    return products;
+  }
+}
+
+function splitTitle(title) {
+  let main = title;
+  let subtitle = '';
+
+  if (title.includes('—')) {
+    [main, subtitle] = title.split('—');
+  } else if (title.includes('–')) {
+    [main, subtitle] = title.split('–');
+  } else if (title.includes('-')) {
+    [main, subtitle] = title.split('-');
+  }
+
+  main = main.trim();
+  if (main.length > 30) {
+    main = main.slice(0, 30) + '...';
+  }
+
+  subtitle = subtitle?.trim() || '';
+
+  return { title: main, subtitle };
+}
+
+function formatMoney(amount, currency) {
+  const formatted = new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: currency,
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 2
+  }).format(amount);
+
+  return formatted;
+}
+function createProductCard(product, index) {
+  const { title, subtitle } = splitTitle(product.title);
+  const currency = product.currency || 'USD';
+  
+  // Price for first variant (you can customize later)
+  const price = product.variants[0]?.price || 0;
+
+  // Variants exist? (for selects)
+  const variantsAvailable = product.variants.length > 1;
+
+  // Create card container
+  const card = document.createElement('div');
+  card.className = "bundle-product-card-wrapper";
+   card.setAttribute('data-product-index', index);
+card.setAttribute('data-product', JSON.stringify(product));
+    card.style.display = 'none';
+const allVariantsSoldOut = product.variants.every(variant => !variant.available);
+
+const variantSelectors = (product.options || [])
+  .map((optionObject, optionIndex) => {
+    const optionName = optionObject.name;
+    const valuesSet = new Set();
+
+    product.variants.forEach((variant) => {
+      const optionKey = `option${optionIndex + 1}`;
+      const optionValue = variant[optionKey];
+      if (optionValue) valuesSet.add(optionValue);
+    });
+
+    const values = Array.from(valuesSet);
+
+    const optionsHTML = values
+      .map(value => {
+        let soldOut = true;
+
+        product.variants.forEach(variant => {
+          const optionKey = `option${optionIndex + 1}`;
+          const optionValue = variant[optionKey];
+          if (optionValue === value && variant.available) {
+            soldOut = false;
+          }
+        });
+
+        return `<option value="${value}" ${soldOut ? 'disabled' : ''}>${value}</option>`;
+      })
+      .join("");
+
+    return `
+      <div class="select">
+        <label for="Option${optionIndex}-${product.id}">${optionName}</label>
+        <select
+          id="Option${optionIndex}-${product.id}"
+          name="options[${optionName}]"
+          class="productSelect"
+          data-option-index="${optionIndex}"
+        >
+          ${optionsHTML}
+        </select>
+      </div>
+    `;
+  })
+  .join("");
+
+
+  
+   card.innerHTML = `
+   <product-card class="product-card relative block bundle-product-card product-card__bundle" >
+    <div class="product-card__image collection-button active relative block">
+      <div class="relative card-image">
+        <div class="product-card__image-featured" js-product-info="">
+          <div class="carousel js-flickity" data-flickity='{ "pageDots": true, "prevNextButtons": false }'>
+            ${product.images.map(img => `
+            <picture class="lazypicture block w-full">
+              <img src="${img.src}" alt="${product.title}" />
+              </picture>
+            `).join('')}
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="product-card__info-wrapper">
+            <div class="product-card__info text-16 mt-8">
+        <div class="product-card__info_title-wrapper">
+          <p class="product-card__title font-700 desktop:text-16 pb-4 desktop:pb-5">
+            <span class="block">${title}</span>
+            <span class="block text-14">${subtitle}</span>
+          </p>
+          <p class="product-card__vendor desktop:text-14 text-14 pb-4 desktop:pb-8">
+            <span class="block">${product.vendor}</span>
+          </p>
+        </div>
+        <div class="product-card__price flex float-left desktop:text-16 text-16">
+        <div class="price__last">
+          <span>${formatMoney(price, currency)}</span>
+          </div>
+        </div>
+      </div>
+       <ajax-cart-product-form>
+       <form class="form bundle-form" data-product-id="${product.id}" novalidate>
+       
+          <div class="actions bundle-card-footer" columns="2">
+            <div class="variant-wrapper ${product.variants.length > 1 ? '' : 'variants-not-available'}">
+              ${variantSelectors}
+            </div>
+            <div class="button-wrapper" ${product.variants.length == 1 ? 'span="row"' : ''}>
+              <button class="is-primary" type="button" onclick="addProductInSlot()" ${allVariantsSoldOut ? 'disabled' : ''}>
+                <span class="cartPriceAdd">
+                  <div class="clipper">${allVariantsSoldOut ? 'SOLD OUT' : 'ADD'}</div>
+                </span>
+              </button>
+            </div>
+          </div>
+          <input type="hidden" name="product-id" value="${product.id}">
+        </form>
+        </ajax-cart-product-form>
+  </div>
+  </product-card>
+  `;
+
+  return card;
+}
+let page = 1; // Start from the very first page
+let loading = false;
+let hasMore = true;
+let productIndex = 0; // ✅ Global index tracker
+
+async function fetchCollectionProducts(handle, page = 1) {
+  const res = await fetch(`/collections/${handle}/products.json?page=${page}`);
+  if (!res.ok) throw new Error('Failed to fetch products');
+  const data = await res.json();
+  return data.products;
+}
+
+async function loadMoreProducts() {
+  if (loading || !hasMore) return;
+  loading = true;
+
+    const spinner = document.getElementById('product-loading-spinner');
+  spinner.style.display = 'flex'; // Show spinner
+
+  try {
+    const products = await fetchCollectionProducts(window.collectionHandle, page);
+    if (products.length === 0) {
+      hasMore = false;
+      spinner.style.display = 'flex';
+      return;
+    }
+
+    const container = document.getElementById('ajaxSection');
+    const newCards = [];
+
+    for (const product of products) {
+      const card = createProductCard(product, productIndex++);
+      container.appendChild(card); // append hidden
+      newCards.push(card);
+    }
+
+    // 👇 Wait for all images to load
+    await waitForImagesToLoad(newCards);
+
+    // 👇 Now show cards after they're fully ready
+    newCards.forEach(card => {
+      card.style.display = ''; // or 'block' if needed
+      card.classList.add('show');
+    });
+
+    // 👇 Init Flickity on sliders
+    const sliders = container.querySelectorAll('.js-flickity');
+    sliders.forEach(slider => {
+      if (!slider.classList.contains('flickity-enabled')) {
+        $(slider).flickity({
+          cellAlign: 'left',
+          contain: true,
+          prevNextButtons: false
+        });
+      }
+    });
+
+    page++;
+  } catch (error) {
+    console.error('Failed to load more products:', error);
+  } finally {
+    loading = false;
+    spinner.style.display = 'none'; // Hide spinner
+  }
+}
+
+
+  function waitForImagesToLoad(elements) {
+  const imagePromises = [];
+
+  elements.forEach(el => {
+    const images = el.querySelectorAll('img');
+    images.forEach(img => {
+      if (!img.complete) {
+        imagePromises.push(
+          new Promise(resolve => {
+            img.onload = img.onerror = resolve;
+          })
+        );
+      }
+    });
+  });
+
+  return Promise.all(imagePromises);
+}
+function setupInfiniteScroll() {
+  const ajaxContainer = document.getElementById('ajaxSection');
+
+  function onScrollDesktop() {
+    const scrollPosition = ajaxContainer.scrollTop + ajaxContainer.clientHeight;
+    const threshold = ajaxContainer.scrollHeight - 100;
+    if (scrollPosition >= threshold) {
+      loadMoreProducts();
+    }
+  }
+
+  function onScrollMobile() {
+    const scrollPosition = window.scrollY + window.innerHeight;
+    const threshold = document.documentElement.scrollHeight - 500;
+    if (scrollPosition >= threshold) {
+      loadMoreProducts();
+    }
+  }
+
+  function bindScroll() {
+    if (window.innerWidth > 768) {
+      window.addEventListener('scroll', onScrollMobile);
+      ajaxContainer.removeEventListener('scroll', onScrollDesktop); // cleanup
+    } else {
+      window.addEventListener('scroll', onScrollMobile);
+      ajaxContainer.removeEventListener('scroll', onScrollDesktop); // cleanup
+    }
+  }
+
+  bindScroll();
+
+  // Re-bind if window is resized
+  window.addEventListener('resize', () => {
+    bindScroll();
+  });
+}
+function initProductsLazyLoad() {
+  // setupInfiniteScroll(); // Start scroll listener
+  // loadMoreProducts();    // Load first batch
+}
+
+// document.addEventListener('DOMContentLoaded', initProductsLazyLoad);
+
+
+
+// 👇 Call the function when needed
+// renderAllProductsFrom51();
+
+// renderCollectionProducts();
+function initFlickity(carousel) {
+  // Avoid re-initializing if already initialized
+  if (carousel.flickityInstance) {
+    carousel.flickityInstance.destroy();
+  }
+
+  const flickityInstance = new Flickity(carousel, {
+    cellAlign: 'left',
+    contain: true,
+    prevNextButtons: false
+  });
+
+  carousel.flickityInstance = flickityInstance;
+}
+
+function updateVisibleProductCount() {
+  const ajaxSection = document.getElementById('ajaxSection');
+  const totalVisibleCards = ajaxSection.querySelectorAll('.bundle-product-card-wrapper').length;
+  const counterEl = document.querySelector('.products-showing');
+  if (counterEl) {
+    counterEl.textContent = totalVisibleCards;
+  }
+}
+
+// Get the section where products live
+const ajaxSection = document.getElementById('ajaxSection');
+
+const observer = new MutationObserver((mutations) => {
+  mutations.forEach((mutation) => {
+    mutation.addedNodes.forEach((node) => {
+      if (node.nodeType === 1) {
+        // Check if it's a new product card or contains product cards
+        if (node.matches('.bundle-product-card-wrapper') || node.querySelector('.bundle-product-card-wrapper')) {
+          const carousels = node.querySelectorAll('.carousel');
+          carousels.forEach(initFlickity);
+        }
+
+        // If it's just a carousel added directly
+        if (node.classList.contains('carousel')) {
+          initFlickity(node);
+        }
+      }
+    });
+  });
+
+  // Update product count after DOM changes
+  updateVisibleProductCount();
+});
+
+// Start observing the product grid section
+if (ajaxSection) {
+  observer.observe(ajaxSection, {
+    childList: true,
+    subtree: true
+  });
+
+  // Initial update on page load
+  updateVisibleProductCount();
+}
+
+</script>
+
+<script>
+  window.addEventListener("klaviyoForms", function(e) {
+      if(e.detail.type == "close"){
+          let form_wrapper = document.querySelector('div[aria-label="POPUP Form"]');
+          console.log(form_wrapper);
+          form_wrapper.setAttribute("id", "klaviyo_popup_form");
+      }
+  });
+</script>
+

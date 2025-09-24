@@ -1,0 +1,54 @@
+{%- comment -%}
+ * snippet: filter--value.liquid
+ * ----------------------------
+ * Display filter value
+ * @param {Object} filter - Filter Object
+ * @param {Object} value - Value Object
+ * @param {Number} index - forloop.index
+{%- endcomment -%}
+
+<div class="filter-value">
+  {% assign value_label = value.label | downcase %}
+  {% if value_label == 'out of stock' %}
+    {% break %}
+  {% endif %}
+    {% unless filter.label contains 'Popular Filter' %}
+      <label for="{{ id }}" class="filter-value__label flex items-center select-none cursor-pointer pl-32 relative block{% if value.count == 0 and value.active == false %} disabled opacity-30 {% endif %}">
+        {% assign label = value.label | escape %}
+        {% if label contains 'Extra ' %}
+          {% assign label = label | replace: 'Extra ', 'X' %}
+        {% endif %}
+        {% if label contains 'Small' %}
+          {% assign label = label | replace: 'Small', 'S' %}
+        {% endif %}
+        {% if label contains 'Medium' %}
+          {% assign label = label | replace: 'Medium', 'M' %}
+        {% endif %}
+        {% if label contains 'Large' %}
+          {% assign label = label | replace: 'Large', 'L' %}
+        {% endif %}
+        {{ label }}
+        <input type="checkbox"
+          name="{{ value.param_name }}"
+          value="{{ value.value }}"
+          id="{{ id }}"
+          class="mr-8 absolute opacity-0 w-full h-16 left-0 cursor-pointer z-[1]"
+          {% if value.active %}checked{% endif %}
+          {% if value.count == 0 and value.active == false %}disabled{% endif %}
+        >
+        <span class="absolute top-[3px] left-0 w-16 h-16 bg-white border border-black"></span>
+        <span class="checkmark absolute top-[5px] left-[2px] w-12 h-12 bg-black border border-black hidden"></span>
+      </label>
+    {% else %}
+      <label for="{{ id }}" class="filter-value__label flex items-center select-none cursor-pointer relative block{% if value.count == 0 and value.active == false %} disabled opacity-30 {% endif %}">
+        <input type="checkbox"
+          name="{{ value.param_name }}"
+          value="{{ value.value }}"
+          id="{{ id }}"
+          class="mr-8 absolute opacity-0 w-auto left-0 cursor-pointer z-[1]"
+          {% if value.active %}checked{% endif %}
+          {% if value.count == 0 and value.active == false %}disabled{% endif %}>
+          <span class="checkmark--popular-filter min-w-[100px] text-center btn mx-8 p-8 text-black border-gray-light bg-gray-light text-12 capitalize">{{ value.label | escape }}</span>
+        </label>
+    {% endunless %}
+</div>

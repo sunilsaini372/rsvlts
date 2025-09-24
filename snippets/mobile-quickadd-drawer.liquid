@@ -1,0 +1,8 @@
+<s-drawer id="MobileQuickAddDrawer" class="mobile-quickadd-drawer pt-32 pb-[60px] px-20" position="bottom" open="[js-open-mobile-quickadd]" close="[js-close-mobile-quickadd]">
+  <button class="mobile-quickadd-drawer__btn w-24 h-24 bg-white flex justify-center items-center absolute top-24 right-24" js-close-mobile-quickadd>
+    <div class="mobile-quickadd-drawer__btn--close w-8">{% render 'icon-close' %}</div>
+  </button>
+  <div class="mobile-quickadd-drawer__content" js-mobile-quickadd-content>
+    {% comment %}Content rendered by product-card.js{% endcomment %}
+  </div>
+</s-drawer>

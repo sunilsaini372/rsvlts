@@ -1,0 +1,30 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-404",
+      "settings": {
+        "bg_color": "#161515",
+        "img": "shopify://shop_images/RSVLTS-404_Page_Graphic-Teddy_Astronaut_f529c93f-7a9b-4cf9-9508-b1055f964c6e.png",
+        "heading": "THIS IS SOMEWHAT EMBARRASSING, ISN’T IT?",
+        "subheading": "It looks like nothing was found at this location. Maybe try a search?",
+        "collection_title": "Popular Items",
+        "collection_title_color": "#ffffff",
+        "collection": "star-wars",
+        "collection_text_color": "#ffffff",
+        "products_shown": 12
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

@@ -1,0 +1,34 @@
+<div class="custom-stars flex mt-16">
+  {% assign whole_stars = stars | floor %}
+  {% assign half_star = false %}
+  {% assign empty_stars = false %}
+
+  {% if whole_stars < stars %}
+    {% assign half_star = true %}
+  {% endif %}
+
+  {% if whole_stars <= 4 %}
+    {% assign empty_stars = true %}
+    {% assign empty_stars_count = 5 | minus: stars | floor %}
+  {% endif %}
+
+  {% for star in (1..whole_stars) %}
+    <div class="custom-stars__star full w-[18px] landscape:w-[22px] mr-4 text-red">
+      {% render 'icon-star' %}
+    </div>
+  {% endfor %}
+
+  {% if half_star %}
+    <div class="custom-stars__star half w-[18px] landscape:w-[22px] mr-4 text-red">
+      {% render 'icon-star-half' %}
+    </div>
+  {% endif %}
+
+  {% if empty_stars %}
+    {% for empty in (1..empty_stars_count) %}
+      <div class="custom-stars__star empty w-[18px] landscape:w-[22px] mr-4 text-red">
+        {% render 'icon-star-empty' %}
+      </div>
+    {% endfor %}
+  {% endif %}
+</div>

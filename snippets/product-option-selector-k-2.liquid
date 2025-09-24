@@ -1,0 +1,114 @@
+{%- comment -%}
+  Snippet for rendering <product-options> component markup.
+  Handles product options like size and length, and checks availability before selection.
+{%- endcomment -%}
+
+{% assign first_available_variant = product.variants | where: "available", true | first %}
+
+{% case type %}
+
+  {% when 'select' %}
+    <div class="product-option">
+      {% capture input_id %}option-{{ option.name }}-{{ section.id }}-{{ product.id }}{% endcapture %}
+      <label for="{{ input_id }}">{{ option.name }}</label> 
+      <select
+        id="{{ input_id }}"
+        js-product-option-selector
+        data-index="option{{ option.position }}"
+      >
+        {% assign option_key = 'option' | append: option.position %}
+        {% for value in option.values %}
+          <option
+            value="{{ value | escape }}"
+            {% if first_available_variant[option_key] == value %}
+              selected="selected"
+            {% endif %}
+          >
+            {{ value }}
+          </option>
+        {% endfor %}
+      </select>
+    </div>
+
+  {% when 'swatch' %}
+
+<div class="product-option {% if product.options.size > 1 %} multi-opt {% endif %} var-opt-{{ product.options.size }} option-{{ option.name }} py-16 {% if option.name == 'Color' %}order-1{% else %}order-2{% endif %}">
+  <div class="product-option__swatch product-swatch relative">
+
+    {% assign option_key = 'option' | append: option.position %}
+
+    {% if option.name == 'Size' or option.name == 'Style' or option.name == 'Length' or option.name == 'Denominations' %}
+      <h4 class="product-swatch__header text-blue">{{ option.name }}</h4>
+      {% if option.name == 'Size' and size_guide == true %}
+        {% render 'size-guide', product: product %}
+      {% endif %}
+
+      <div class="product-swatch__container pt-8 desktop:pt-28 flex flex-wrap gap-y-8" data-option="{{ option.name }}">
+        {% for value in option.values %}
+          {% capture input_id %}sub-{{ currentProducts.id }}-{{ product.title | handleize }}-swatch-{{ option.id }}-{{ value | handleize }}-{{ section_id }}-{{ product.id }}{% endcapture %}
+          {% capture radio_name %}sub-{{ currentProducts.id }}-{{ product.title | handleize }}-swatch-{{ option.name | handleize }}-{{ section_id }}-{{ product.id }}{% endcapture %}
+
+          {%- assign sold_out = true -%}
+          {% assign related_values = '' %}
+          {% for variant in product.variants %}
+            {% assign current_value = variant[option_key] %}
+          
+            {% if current_value == value and variant.available %}
+              {% assign sold_out = false %}
+              {% for i in (1..product.options.size) %}
+                {% assign other_key = 'option' | append: i %}
+                {% if i != option.position %}
+                  {% assign related_value = variant[other_key] %}
+                  {% unless related_values contains related_value %}
+                    {% assign related_values = related_values | append: related_value | append: ',' %}
+                  {% endunless %}
+                {% endif %}
+              {% endfor %}
+            {% endif %}
+          {% endfor %}
+          {% assign related_values_array = related_values | split: ',' | uniq %}
+          {% assign related_values_string = related_values_array | join: ',' %}
+
+          <div class="product-swatch__group pr-8 pr-swatch">
+            <input
+              class="product-swatch__input hidden {% if first_available_variant[option_key] == value %}checked{% endif %}"
+              id="{{ input_id }}"
+              type="radio"
+              name="{{ radio_name }}"
+              value="{{ value }}"
+              {% if first_available_variant[option_key] == value %}
+                checked="checked"
+              {% endif %}
+              data-index="option{{ option.position }}"
+              js-product-swatch-input
+              js-product-option-selector
+              data-available-values="{{ related_values_string | replace: '"', '' }}"
+            >
+
+            <label
+              for="{{ input_id }}"
+              aria-label="{{ value }}"
+              title="{{ value }} "
+              class="product-swatch__label min-w-[66px] text-center relative block py-12 px-20 border rounded-sm whitespace-nowrap hover:cursor-pointer {% if sold_out %}swatch__soldout border-gray-medium text-gray-medium{% else %}border-gray-dark text-gray-dark{% endif %} {% if first_available_variant[option_key] == value %} swatch__selected{% endif %}"
+              data-available-values="{{ related_values_string | replace: '"', '' }}"
+            >
+              {{ value }}
+            </label>
+          </div>
+        {% endfor %}
+      </div>
+
+      {% if option.name == 'Denominations' %}
+      <style>
+        .product__form.fixed-form.fixed-form-sticky {
+          transform: translateY(0);
+          display: none !important;
+        }
+      </style>
+      {% endif %}
+
+    {% endif %}
+  </div>
+</div>
+
+{% endcase %}

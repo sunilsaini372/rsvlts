@@ -1,0 +1,57 @@
+<style>
+  .title_with_text_inner {
+    max-width: 1200px;
+    margin-inline: auto;
+    text-align: center;
+}
+</style>
+<section class="title_with_text px-16 pt-32">
+  <div class="title_with_text_inner">
+  {% if section.settings.title != blank %}
+    <h2 class="title" style="color: {{ section.settings.title_color }};">
+      {{ section.settings.title }}
+    </h2>
+  {% endif %}
+  {% if section.settings.desc != blank %}
+  <div class="description_box" style="color: {{ section.settings.desc_color }};">
+    {{ section.settings.desc }}
+  </div>
+    
+  {% endif %}
+    </div>
+</section>
+
+{% schema %}
+  {
+    "name": "Title with Text",
+    "settings": [
+      {
+        "type": "text",
+        "id": "title",
+        "label": "Title"
+      },
+      {
+        "type": "color",
+        "id": "title_color",
+        "label": "Title Color",
+        "default": "#1C2E36"
+      },
+      {
+        "type": "richtext",
+        "id": "desc",
+        "label": "Description"
+      },
+      {
+        "type": "color",
+        "id": "desc_color",
+        "label": "Description Color",
+        "default": "#161515"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Title with Text"
+      }
+    ]
+  }
+{% endschema %}

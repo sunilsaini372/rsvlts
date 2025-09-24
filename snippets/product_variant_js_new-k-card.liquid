@@ -1,0 +1,462 @@
+<script src="https://code.jquery.com/jquery-3.7.1.slim.min.js" integrity="sha256-kmHvs0B+OpCW5GVHUNjv9rOmY0IvSIRcf7zGUDTDQM8=" crossorigin="anonymous"></script>
+
+<script>
+
+  $(document).ready(function() {
+
+
+  $(document).on('click', '.pr-swatch', function () {
+  // Add class to this swatch's label
+  $(this).find('input[type="radio"]').addClass('checked');
+  
+  // Remove class from siblings' labels
+  $(this).siblings('.pr-swatch').find('input[type="radio"]').removeClass('checked');
+});
+    
+  $(document).on('click', '.pr-swatch-color', function () {
+  var selId = $(this).data('swseid');
+  var $container = $(this).closest('.collection-grid__grid-item');
+
+  $container.find('.product-card').each(function () {
+    var $card = $(this);
+    if ($card.data('prinnid') == selId) {
+      $card.show();
+      
+        $card.addClass('quickadd-desktop-open');
+
+    } else {
+      $card.hide();
+    
+        $card.removeClass('quickadd-desktop-open');
+       
+    }
+  });
+}); 
+
+    
+//     function updateMatching(fromOption, toOption) {
+//   $(`.var-opt-2.multi-opt.option-${fromOption} .pr-swatch input.checked + label`).each(function () {
+//     const availableValues = $(this).attr('data-available-values');
+//     const $container = $(this).closest('.product-card__options');
+//     const $targets = $container.find(`.var-opt-2.multi-opt.option-${toOption} .pr-swatch input[type="radio"]`);
+//     const $quickAdd = $container.closest('.product-card__quickadd');
+//     const $atc = $quickAdd.find('.product-card__atc');
+
+//     let valuesArray = [];
+
+//     if (!availableValues || availableValues.trim() === '') {
+      
+//       $container.find(`.var-opt-2.multi-opt.option-${toOption} .pr-swatch .product-swatch__label`)
+//         .removeClass('matching')
+//         .addClass('no-matching');
+
+     
+//       const $selected = $container.find(`.var-opt-2.multi-opt.option-${toOption} input[type="radio"]:checked`).next('label');
+//       $selected.addClass('no-matching').removeClass('matching');
+
+     
+//       $atc.addClass('atc-disabled').text('Sold Out').attr('tabindex', '-1');
+//       return;
+//     }
+
+//     valuesArray = availableValues
+//       .split(',')
+//       .map(v => v.trim())
+//       .filter(v => v.length > 0);
+
+
+//     $container.find(`.var-opt-2.multi-opt.option-${toOption} .pr-swatch .product-swatch__label`)
+//       .removeClass('matching no-matching');
+
+   
+//     $targets.each(function () {
+//       const val = $(this).val();
+//       const $label = $(this).next('label');
+
+//       if (valuesArray.includes(val)) {
+//         $label.addClass('matching').removeClass('no-matching');
+//       } else {
+//         $label.removeClass('matching').addClass('no-matching');
+//       }
+//     });
+
+    
+//     const $selected = $container.find(`.var-opt-2.multi-opt.option-${toOption} .pr-swatch input[type="radio"].checked`);
+//     const selectedVal = $selected.val();
+//     const $selectedLabel = $selected.next('label');
+
+//     if (!valuesArray.includes(selectedVal)) {
+//       $selectedLabel.addClass('no-matching').removeClass('matching');
+//     } else {
+//       $selectedLabel.addClass('matching').removeClass('no-matching');
+//     }
+
+  
+//     const $sizeSelectedLabel = $container.find('.var-opt-2.multi-opt.option-Size input[type="radio"].checked').next('label');
+//     const $lengthSelectedLabel = $container.find('.var-opt-2.multi-opt.option-Length input[type="radio"].checked').next('label');
+
+//     const bothInvalid =
+//       $sizeSelectedLabel.length &&
+//       $lengthSelectedLabel.length &&
+//       (
+//         $sizeSelectedLabel.hasClass('no-matching') ||
+//         !$sizeSelectedLabel.attr('data-available-values') ||
+//         $sizeSelectedLabel.attr('data-available-values').trim() === ''
+//       ) &&
+//       (
+//         $lengthSelectedLabel.hasClass('no-matching') ||
+//         !$lengthSelectedLabel.attr('data-available-values') ||
+//         $lengthSelectedLabel.attr('data-available-values').trim() === ''
+//       );
+ 
+//     if (bothInvalid) {
+//       $atc.addClass('atc-disabled').text('Sold Out').attr('tabindex', '-1');
+//     } else {
+//       $atc.removeClass('atc-disabled').text('Add to Cart').attr('tabindex', '0');
+//     }
+//   });
+// }
+
+    
+
+// updateMatching('Length', 'Size');
+// updateMatching('Size', 'Length');
+
+// $(document).on('click', '.multi-opt.option-Length .pr-swatch input + label', function () {
+//   setTimeout(() => {
+//     updateMatching('Length', 'Size');
+//   }, 0);
+// });
+
+//     $(document).on('click', '.multi-opt.option-Size .pr-swatch input + label', function () {
+//   setTimeout(() => {
+//     updateMatching('Size', 'Length');
+//   }, 0);
+// });
+
+
+    function updateAllOptions() {
+  $('.product-card__options').each(function () {
+    const $container = $(this);
+    const $quickAdd = $container.closest('.product-card__quickadd');
+    const $atc = $quickAdd.find('.product-card__atc');
+
+    const $allOptions = $container.find('.product-option.multi-opt');
+
+    const varOptClass = $container.attr('class') || '';
+    const match = varOptClass.match(/var-opt-(\d)/);
+    const optionCount = match ? parseInt(match[1]) : $allOptions.length;
+
+    const selectedByOption = {};
+
+    // Step 1: Collect selected values
+    $allOptions.each(function () {
+      const optClass = $(this).attr('class').match(/option-([^\s]+)/);
+      if (!optClass) return;
+
+      const optionName = optClass[1];
+      const $input = $(this).find('input[type="radio"]:checked');
+      const val = $input.val();
+      if (val) {
+        selectedByOption[optionName] = val;
+      } 
+    });
+
+    // Step 2: Reset matching states
+    $allOptions.find('.product-swatch__label').removeClass('matching no-matching');
+
+    // Step 3: Set matching / no-matching labels
+    $allOptions.each(function () {
+      const $option = $(this);
+      const optClass = $option.attr('class').match(/option-([^\s]+)/);
+      if (!optClass) return;
+
+      const currentOption = optClass[1];
+
+      $option.find('input[type="radio"]').each(function () {
+        const $input = $(this);
+        const $label = $input.next('label');
+        const available = $label.attr('data-available-values') || '';
+        const values = available.split(',').map(v => v.trim()).filter(Boolean);
+
+        let isMatch = true;
+        for (const [otherOpt, otherVal] of Object.entries(selectedByOption)) {
+          if (otherOpt === currentOption) continue;
+          if (!values.includes(otherVal)) {
+            isMatch = false;
+            break;
+          }
+        }
+
+        if (isMatch) {
+          $label.addClass('matching').removeClass('no-matching');
+        } else {
+          $label.addClass('no-matching').removeClass('matching');
+        }
+      });
+    });
+
+    // Step 4: Add to Cart Logic
+    let isValid = true;
+    const totalSelected = Object.keys(selectedByOption).length;
+
+    if (totalSelected < optionCount) {
+      isValid = false;
+    } else if (optionCount === 2) {
+      // Special simplified check for 2-option products
+      const [opt1, val1] = Object.entries(selectedByOption)[0];
+      const [opt2, val2] = Object.entries(selectedByOption)[1];
+
+      const $label1 = $container.find(`.product-option.option-${opt1} input[type="radio"][value="${val1}"]`).next('label');
+      const $label2 = $container.find(`.product-option.option-${opt2} input[type="radio"][value="${val2}"]`).next('label');
+
+      const allowed1 = ($label1.attr('data-available-values') || '').split(',').map(v => v.trim());
+      const allowed2 = ($label2.attr('data-available-values') || '').split(',').map(v => v.trim());
+
+      if (!allowed1.includes(val2) && !allowed2.includes(val1)) {
+        isValid = false;
+      }
+    } else {
+      // Standard 3+ option validation
+      for (const [opt1, val1] of Object.entries(selectedByOption)) {
+        const $label = $container.find(`.product-option.option-${opt1} input[type="radio"][value="${val1}"]`).next('label');
+        const available = $label.attr('data-available-values') || '';
+        const allowed = available.split(',').map(v => v.trim());
+
+        for (const [opt2, val2] of Object.entries(selectedByOption)) {
+          if (opt1 === opt2) continue;
+          if (!allowed.includes(val2)) {
+            isValid = false;
+            break;
+          }
+        }
+
+        if (!isValid) break;
+      }
+    }
+ 
+    // Step 5: Toggle ATC Button
+    if (isValid) {
+      $atc.removeClass('atc-disabled').text('Add to Cart').attr('tabindex', '0');
+    } else {
+      $atc.addClass('atc-disabled').text('Sold Out').attr('tabindex', '-1');
+    }
+  });
+}
+
+// Trigger on page load
+updateAllOptions();
+
+// Re-run on swatch click
+$(document).on('click', '.product-option.multi-opt .pr-swatch input + label', function () {
+  setTimeout(updateAllOptions, 0);
+});
+
+
+
+
+
+$(document).on('click', '.multi-opt.product-card__quickadd-desktop-btn--open', function () {
+
+  $(this).closest('.product-card').addClass('quickadd-desktop-open');
+
+  });
+
+$(document).on('click', '.product-card__quickadd-desktop-btn--close , .product-card__atc', function () {
+ 
+  $(this).closest('.product-card').removeClass('quickadd-desktop-open');
+
+  }); 
+  
+  
+});
+ 
+
+  
+</script>
+
+
+<style>
+{% comment %} 
+.product-swatch__group input.checked + label{
+    --tw-bg-opacity: 1;
+    --tw-text-opacity: 1;
+    background-color: rgb(55 52 52 / var(--tw-bg-opacity));
+    color: rgb(255 255 255 / var(--tw-text-opacity));
+} {% endcomment %}
+
+  .pr-swatch .no-matching {
+    opacity: 0.5;
+    position: relative !important;
+}
+
+.pr-swatch .no-matching:before {
+    content: "";
+    background: linear-gradient(to bottom right, transparent calc(50% - .5px), #ccc calc(50% - .5px), #ccc calc(50% + .5px), transparent calc(50% + .5px));
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    z-index: 9;
+    left: 0;
+    display: block !important;
+}
+
+  .atc-disabled {
+    pointer-events: none;
+    opacity: .5;
+}
+
+
+  .product-swatch__container {
+    padding-top: 5px !important;
+}
+
+.product-color-option .product-swatch__group {
+    width: 44px !important;
+    border: 1px solid #1615151F;
+    height: 44px !important;
+    cursor: pointer !important;
+  border-radius: 2px;
+}
+
+.product-option {
+    padding-bottom: 0 !important;
+    padding-top: 10px  !important;
+}
+
+.product-swatch__label {
+    padding: 8px 3px !important;
+    min-width: 55px !important;
+}
+
+button.product-card__atc {
+    margin: 10px 0 !important;
+}
+
+       product-card:not(.pr-multi)   .cursor-not-allowed {
+    pointer-events: none !important;
+    opacity: .5;
+}
+
+quick-add.product-card__quickadd {
+    padding-top: 0 !important;
+}
+
+quick-add.product-card__quickadd button.product-card__quickadd-desktop-btn {
+    width: 18px !important;
+    height: 18px !important;
+    top: 12px !important;
+    z-index:3;
+}
+
+  h4.product-swatch__header.pr-quk-add {
+    padding-top: 10px;
+}
+  .product-card__quickadd .product-swatch__header {
+    font-size: 16px !important;
+}
+
+
+.img-quickadd .product-card__image-featured {
+    max-width: 80px;
+}
+
+.pr-title-qa > h5 {
+    font-weight: 800;
+    line-height: 1.5;
+    letter-spacing: 0px;
+    vertical-align: middle;
+    font-size: 14px !important;
+}
+
+.qa-price-rate .price__regular {
+    font-weight: 700;
+}
+
+.qa-price-rate {
+    display: flex;
+    justify-content: space-between;
+}
+
+ {% comment %} .product-swatch__group input.checked + .product-swatch__label.matching:before ,
+  .product-swatch__group input:not(.checked) + .product-swatch__label.matching:before {
+    display: none !important;
+}
+
+.product-swatch__group input.checked + .product-swatch__label.matching   {
+    opacity: 1 !important;
+background-color: rgb(55 52 52 / var(--tw-bg-opacity)) !important;
+    color: rgb(255 255 255 / var(--tw-text-opacity)) !important;
+} {% endcomment %}
+
+.product-swatch__group input:not(.checked)  + .product-swatch__label.matching {
+    opacity: 1 !important;
+    --tw-text-opacity: 1 !important;
+    color: rgb(55 52 52 / var(--tw-text-opacity)) !important;
+}
+
+
+  
+
+  @media (max-width:1025px){
+
+    
+  .img-quickadd {
+    display: flex;
+    column-gap: 11px;
+    align-items: center;
+}
+    
+  
+  button.product-card__quickadd-desktop-btn {
+  width: 2rem !important;
+  height: 2rem !important;
+  right: 1rem !important;
+  bottom: 0 !important;
+}
+
+.product-card__quickadd-desktop-btn--open {
+  width: 1.25rem !important;
+  height: 1.25rem !important;
+}
+
+
+    .product-card.quickadd-desktop-open .product-card__quickadd {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+}
+
+.product-card .product-card__quickadd{
+    position: fixed;
+    display: block  !important;
+    pointer-events: none;
+    opacity: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: white;
+    z-index: 10000;
+    padding: 15px 15px 0;
+}
+
+quick-add button.product-card__quickadd-desktop-btn {
+    position: absolute;
+   
+}
+
+    product-card.product-card.quickadd-desktop-open:before {
+    content: '';
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    z-index: 999;
+    background: black;
+    opacity: 0.4;
+}
+    
+  }
+  
+</style>

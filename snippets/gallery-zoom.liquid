@@ -1,0 +1,10 @@
+<s-modal id="GalleryZoomModal" class="product__galleryzoom" open="[js-open-gallery-zoom]" close="[js-close-gallery-zoom]">
+  <div class="product-galleryzoom__container w-screen">
+    <button class="product-galleryzoom__close absolute w-16 top-24 right-24 text-blue focus:text-red desktop:hover:text-red" js-close-gallery-zoom>
+      {% render 'icon-close' %}
+    </button>
+    <div class="">
+      {% render 'lazy-image', image: image %}
+    </div>
+  </div>
+</s-modal>

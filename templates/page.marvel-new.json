@@ -1,0 +1,459 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "1657055791b9c455eb": {
+      "type": "banner",
+      "settings": {
+        "mobile_bg": true,
+        "video": "",
+        "image_mobile": "shopify://shop_images/Marvel_-_Guardians_of_the_Galaxy_-_Series_1_-_Mobile_Launch_A_c6122168-be8a-4e43-8eef-3fd7219622d0.jpg",
+        "image_desktop": "shopify://shop_images/Marvel_-_Guardians_of_the_Galaxy_-_Series_1_-_Desktop_Launch_A_7526d244-eae9-4d11-ae7a-b7aa17803422.jpg",
+        "gradient": false,
+        "image_legal": "© 2022 MARVEL",
+        "mobile_content_x_alignment": "items-center",
+        "mobile_content_y_alignment": "justify-center",
+        "mobile_text_alignment": "text-center",
+        "desktop_content_x_alignment": "items-center",
+        "desktop_content_y_alignment": "justify-center",
+        "desktop_text_alignment": "text-center",
+        "mask": false,
+        "secondary": false,
+        "logo": "shopify://shop_images/Marvel_X_RSVLTS_Logo.png",
+        "logo_width": 250,
+        "background_color": "",
+        "title": "",
+        "title_color": "#000000",
+        "cta_url": "",
+        "cta_text": "",
+        "cta_color": "",
+        "cta_off_mobile": false,
+        "cta_off_desktop": false,
+        "text": "Officially Licensed Gear",
+        "text_color": "#faf8f8"
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "hide_title": false
+      }
+    },
+    "16570559453a3db390": {
+      "type": "logo-carousel",
+      "settings": {
+        "enable_autoplay": true,
+        "autoplay_speed": "7000",
+        "logo_1": "shopify://shop_images/Marvel_Logo_-IM.png",
+        "logo_url_1": "shopify://collections/marvel",
+        "logo_2": "shopify://shop_images/Marvel_Logo_-H.png",
+        "logo_url_2": "shopify://collections/marvel",
+        "logo_3": "shopify://shop_images/Marvel_Logo_-_CA.png",
+        "logo_url_3": "shopify://collections/captain-america",
+        "logo_4": "shopify://shop_images/Marvel_Logo_-_SM.png",
+        "logo_url_4": "shopify://collections/spider-man",
+        "logo_5": "shopify://shop_images/Marvel_Logo_-_BP.png",
+        "logo_url_5": "shopify://collections/black-panther",
+        "logo_6": "shopify://shop_images/Marvel_Logo_-_GOG.png",
+        "logo_url_6": "shopify://collections/guardians-of-the-galaxy",
+        "logo_7": "shopify://shop_images/Marvel_Logo_-_Thor.png",
+        "logo_url_7": "shopify://collections/marvel",
+        "logo_8": "shopify://shop_images/Marvel_Logo_-IM.png",
+        "logo_url_8": "shopify://collections/marvel",
+        "logo_9": "shopify://shop_images/Marvel_Logo_-_CA.png",
+        "logo_url_9": "shopify://collections/marvel",
+        "logo_10": "shopify://shop_images/Marvel_Logo_-_SM.png",
+        "logo_url_10": "shopify://collections/marvel",
+        "logo_url_11": "",
+        "logo_url_12": "",
+        "logo_url_13": "",
+        "logo_url_14": "",
+        "logo_url_15": "",
+        "logo_url_16": "",
+        "logo_url_17": "",
+        "logo_url_18": "",
+        "logo_url_19": "",
+        "logo_url_20": "",
+        "logo_url_21": "",
+        "logo_url_22": "",
+        "logo_url_23": "",
+        "logo_url_24": "",
+        "logo_url_25": "",
+        "logo_url_26": "",
+        "logo_url_27": "",
+        "logo_url_28": "",
+        "logo_url_29": "",
+        "logo_url_30": "",
+        "logo_url_31": "",
+        "logo_url_32": ""
+      }
+    },
+    "16570567956a4fe510": {
+      "type": "collection-carousel",
+      "settings": {
+        "title": "Shop our Marvel best sellers",
+        "title_color": "#1c2e36",
+        "subtitle": "Avengers, assemble!",
+        "subtitle_color": "#161515",
+        "collection": "marvel-greatest-hits",
+        "collection_text_color": "#161515",
+        "collection_url_cta": false
+      }
+    },
+    "16570563358e94065b": {
+      "type": "collection-tabs",
+      "blocks": {
+        "2f2012f2-4f26-46d5-8373-8fa784dec436": {
+          "type": "collection",
+          "settings": {
+            "collection": "marvel",
+            "title": "New Arrivals",
+            "featured_product": "",
+            "cta_text": "View Products",
+            "featured_collection": "marvel",
+            "featured_collection_image": "shopify://shop_images/Marvel_-_Black_Panther_-_Series_1_-_Website_-_Mobile_Launch_1_9ed08568-f207-46d7-b59e-bd1218d9ea72.jpg",
+            "logo_svg": "",
+            "featured_collection_header": "",
+            "featured_collection_text": "",
+            "featured_collection_cta_text": "Shop New Marvel"
+          }
+        },
+        "81ec82be-d529-478b-89e6-293f901f6326": {
+          "type": "collection",
+          "settings": {
+            "collection": "dare-mighty-tees-xi",
+            "title": "Marvel T-Shirts",
+            "featured_product": "",
+            "cta_text": "View Products",
+            "featured_collection": "dare-mighty-tees-xi",
+            "featured_collection_image": "shopify://shop_images/03-27-2022_-_Dare_Mighty_Tees_Launch_-_Marvel_Week_Mobile_cc24202e-0648-4185-a254-1308daa562db.jpg",
+            "logo_svg": "",
+            "featured_collection_header": "",
+            "featured_collection_text": "",
+            "featured_collection_cta_text": "Shop Marvel T-Shirts"
+          }
+        },
+        "5d8953f3-bdb8-42c6-89e9-602d6cc98977": {
+          "type": "collection",
+          "settings": {
+            "collection": "marvel-boxers",
+            "title": "Boxers",
+            "featured_product": "",
+            "cta_text": "View Products",
+            "featured_collection": "marvel-boxers",
+            "featured_collection_image": "shopify://shop_images/5ba72b04-fcc8-47d0-8437-90e7f2681fff.png",
+            "logo_svg": "",
+            "featured_collection_header": "",
+            "featured_collection_text": "",
+            "featured_collection_cta_text": "Shop Marvel Boxers"
+          }
+        },
+        "db052d82-b501-438a-8839-17f2e7e9f56f": {
+          "type": "collection",
+          "settings": {
+            "collection": "marvel-all-day-golf-polos",
+            "title": "Golf Polos",
+            "featured_product": "",
+            "featured_product_image": "shopify://shop_images/Breakfast_Balls_-_Marvel_-_Website_-_Mobile_f8b29369-3719-42b5-bfbc-e5ee6f55f85f.jpg",
+            "cta_text": "View Products",
+            "featured_collection": "marvel-all-day-golf-polos",
+            "featured_collection_image": "shopify://shop_images/Breakfast_Balls_-_Marvel_-_Website_-_Mobile_f8b29369-3719-42b5-bfbc-e5ee6f55f85f.jpg",
+            "logo_svg": "",
+            "featured_collection_header": "",
+            "featured_collection_text": "",
+            "featured_collection_cta_text": "Shop Marvel Golf Polos"
+          }
+        }
+      },
+      "block_order": [
+        "2f2012f2-4f26-46d5-8373-8fa784dec436",
+        "81ec82be-d529-478b-89e6-293f901f6326",
+        "5d8953f3-bdb8-42c6-89e9-602d6cc98977",
+        "db052d82-b501-438a-8839-17f2e7e9f56f"
+      ],
+      "settings": {
+        "title": "Complete the Collection",
+        "title_color": "#1c2e36",
+        "subtitle": "",
+        "subtitle_color": "#161515"
+      }
+    },
+    "16603172995d549cfc": {
+      "type": "collection-carousel",
+      "settings": {
+        "title": "Spider-Man Greatest Hits",
+        "title_color": "#1c2e36",
+        "subtitle": "All The Classics",
+        "subtitle_color": "#161515",
+        "collection": "spider-man",
+        "collection_text_color": "#161515",
+        "collection_url_cta": true
+      }
+    },
+    "3d96c579-dfd0-429c-b218-a458a6b511f9": {
+      "type": "collection-carousel",
+      "settings": {
+        "title": "Black Panther Greatest Hits",
+        "title_color": "#1C2E36",
+        "subtitle": "All The Classics",
+        "subtitle_color": "#161515",
+        "collection": "black-panther",
+        "collection_text_color": "#161515",
+        "collection_url_cta": true
+      }
+    },
+    "e5918638-ffb7-4d5b-bbc8-ecf37e85a9c6": {
+      "type": "collection-carousel",
+      "settings": {
+        "title": "Captain America Greatest Hits",
+        "title_color": "#1C2E36",
+        "subtitle": "All The Classics!",
+        "subtitle_color": "#161515",
+        "collection": "captain-america",
+        "collection_text_color": "#161515",
+        "collection_url_cta": true
+      }
+    },
+    "f962a54d-e74a-43f3-ac77-ec48dd02a7c4": {
+      "type": "collection-carousel",
+      "settings": {
+        "title": "Guardians of the Galaxy Greatest Hits",
+        "title_color": "#1C2E36",
+        "subtitle": "All The Classics!",
+        "subtitle_color": "#161515",
+        "collection": "guardians-of-the-galaxy",
+        "collection_text_color": "#161515",
+        "collection_url_cta": true
+      }
+    },
+    "b0f2d52f-8682-4050-a37f-d2af545276e7": {
+      "type": "collection-carousel",
+      "settings": {
+        "title": "Marvel Swim Shorts",
+        "title_color": "#1C2E36",
+        "subtitle": "Jump in, the water's fine!",
+        "subtitle_color": "#161515",
+        "collection": "marvel-hybrid-shorts",
+        "collection_text_color": "#161515",
+        "collection_url_cta": true
+      }
+    },
+    "1657056881402d217c": {
+      "type": "featured-reviews",
+      "blocks": {
+        "92ed9156-863a-4385-8493-770cceb208b4": {
+          "type": "Review",
+          "settings": {
+            "image": "shopify://shop_images/VJ_WNa5_2_mid.jpg",
+            "name": "Casey M. [Verified Review)",
+            "quote": "<p>I bought this shirt for my boyfriend and he loved it! This was his first shirt from the brand and the fabric was different than other shirts he has but he really likes it! And the pattern was so fun!</p>",
+            "stars": 5
+          }
+        },
+        "30b11b6d-3b5a-438f-84b6-4b006b5ef89e": {
+          "type": "Review",
+          "settings": {
+            "image": "shopify://shop_images/EJNRtC-t3_mid.jpg",
+            "name": "Mike H. [Verified Review]",
+            "quote": "<p>The lightsabers POP against the black background. Beautiful shirt for such an iconic battle.</p>",
+            "stars": 5
+          }
+        },
+        "a15ae545-b6ae-4a44-8286-957321407c3b": {
+          "type": "Review",
+          "settings": {
+            "image": "shopify://shop_images/Screen_Shot_2022-07-05_at_5.38.01_PM.jpg",
+            "name": "Aaron L. [Verified Review]",
+            "quote": "<p>I wore this shirt the entire day of an amusement park… no undershirt needed… it just was pure comfort.. I’m converting my upper attire to all RSVLT shirts.</p>",
+            "stars": 5
+          }
+        }
+      },
+      "block_order": [
+        "92ed9156-863a-4385-8493-770cceb208b4",
+        "30b11b6d-3b5a-438f-84b6-4b006b5ef89e",
+        "a15ae545-b6ae-4a44-8286-957321407c3b"
+      ],
+      "settings": {
+        "title": "Don't Just Take Our Word For It",
+        "title_color": "#1c2e36",
+        "subtitle": "10,000+ 5-Star Ratings, And Counting.",
+        "subtitle_color": "#161515",
+        "cta_link": "",
+        "cta_text": ""
+      }
+    },
+    "1657117981a0bf7f2d": {
+      "type": "performance-style",
+      "blocks": {
+        "8d38551c-0db1-489b-aaee-9d67a17f8538": {
+          "type": "style",
+          "settings": {
+            "icon": "shopify://shop_images/breathe_256x256_a01df79c-fc05-48b1-852c-5afc086e5952.webp",
+            "icon_width": "71",
+            "icon_width_mobile": "56",
+            "text": "Breathability",
+            "text_color": "#ffffff"
+          }
+        },
+        "20ca2d11-9988-4f32-99ee-543c4bccddb4": {
+          "type": "style",
+          "settings": {
+            "icon": "shopify://shop_images/stretch_1280x_7d9dc7b0-c2db-42c2-8df8-4d21013b2dbf.webp",
+            "icon_width": "56",
+            "icon_width_mobile": "56",
+            "text": "Stretchable",
+            "text_color": "#ffffff"
+          }
+        },
+        "75785ca1-ca07-4795-bf08-11eb16c594d0": {
+          "type": "style",
+          "settings": {
+            "icon": "shopify://shop_images/comfy_1280x_4023a37e-f193-4ef8-ab2b-782f2eaa3678.webp",
+            "icon_width": "82",
+            "icon_width_mobile": "56",
+            "text": "Comfy Fit",
+            "text_color": "#ffffff"
+          }
+        },
+        "871fa0d5-18f9-4891-92cb-b539aff2de46": {
+          "type": "style",
+          "settings": {
+            "icon": "shopify://shop_images/moist_1280x_d0c36fed-2c6d-4245-92f1-270d6c3ceb66.webp",
+            "icon_width": "65",
+            "icon_width_mobile": "56",
+            "text": "Moisture Tech",
+            "text_color": "#ffffff"
+          }
+        },
+        "2974e8f9-3403-4d26-9966-95e69e470033": {
+          "type": "style",
+          "settings": {
+            "icon": "shopify://shop_images/seam_1280x_429b0677-863f-4a3c-ac40-9095fc8aa43a.webp",
+            "icon_width": "80",
+            "icon_width_mobile": "56",
+            "text": "Comfy Seams",
+            "text_color": "#ffffff"
+          }
+        }
+      },
+      "block_order": [
+        "8d38551c-0db1-489b-aaee-9d67a17f8538",
+        "20ca2d11-9988-4f32-99ee-543c4bccddb4",
+        "75785ca1-ca07-4795-bf08-11eb16c594d0",
+        "871fa0d5-18f9-4891-92cb-b539aff2de46",
+        "2974e8f9-3403-4d26-9966-95e69e470033"
+      ],
+      "settings": {
+        "background_color": "#000000",
+        "title": "THE KUNUFLEX™ SHIRT. A LIFE-CHANGER.",
+        "title_color": "#ffffff",
+        "text": "<p>We've spent years tinkering away on the perfect shirt. And we've done it. </p><p>Our signature KUNUFLEX™ button down is the lightest, softest, stretchiest shirt you'll ever put on. It hugs where it needs to, drapes in the right places, and won't even shrink in the wash. Put it on once and it's the only thing you'll ever want to wear again.</p>",
+        "text_color": "#ffffff"
+      }
+    },
+    "1657057185293eeb11": {
+      "type": "collection-cta",
+      "blocks": {
+        "a4010cc3-3b40-4a83-bbaf-3ca82600c936": {
+          "type": "cta",
+          "settings": {
+            "cta_image": "shopify://shop_images/Screen_Shot_2022-07-05_at_5.41.23_PM.jpg",
+            "cta_text": "RSVLTS will be making its official debut at this year’s San Diego Comic Con (July 21-24)!",
+            "cta_text_type": "text",
+            "cta_link": "https://www.rsvlts.com/blogs/news/rsvlts-san-diego-comic-con-2022",
+            "cta_link_text": "More details",
+            "cta_link_type": "button",
+            "cta_tag": ""
+          }
+        },
+        "d38894a6-f11e-4f06-a833-8a3a868fc02e": {
+          "type": "cta",
+          "settings": {
+            "cta_image": "shopify://shop_images/Screen_Shot_2022-08-12_at_11.24.18_AM.jpg",
+            "cta_text": "First ever San Diego Comic-Con in the books for RSVLTS, and we’re still reeling from the absolute awesomeness that was San Diego Comic-Con!",
+            "cta_text_type": "text",
+            "cta_link": "https://www.instagram.com/p/CgmhZ1KgILT/",
+            "cta_link_text": "Watch Our Recap Video",
+            "cta_link_type": "button",
+            "cta_tag": ""
+          }
+        }
+      },
+      "block_order": [
+        "a4010cc3-3b40-4a83-bbaf-3ca82600c936",
+        "d38894a6-f11e-4f06-a833-8a3a868fc02e"
+      ],
+      "settings": {
+        "remove_top": true,
+        "title": "The Latest News",
+        "title_color": "#1c2e36",
+        "subtitle": "",
+        "subititle_color": "#161515"
+      }
+    },
+    "16571182741039292b": {
+      "type": "instagram",
+      "settings": {
+        "title": "#RSVLTS",
+        "embed": "<script src=\"//foursixty.com/media/scripts/fs.embed.v2.5.js\" data-feed-id=\"rsvlts\" data-theme=\"sizes_v2_5\" data-open-links-in-same-page=\"true\" data-page-size=\"21\"></script>\n  <style>.fs-has-links::after { padding:5px 7.5px;border:1px solid #ffffff;color:#ffffff;content:\"SHOP IT\"; } .fs-has-links:hover:after { background-color:#ffffff;color:rgba(0, 0, 0, 0.8); } .fs-wrapper div.fs-text-container .fs-entry-title, div.fs-detail-title { font-family:trade-gothic-next, sans-serif;font-style:normal;font-weight:normal;font-size:14px; } div.fs-text-container .fs-entry-date, div.fs-detail-container .fs-post-info, div.fs-wrapper div.fs-has-links::after, .fs-text-product, .fs-overlink-text { font-family:bebas-neue, sans-serif;font-style:normal;font-weight:normal;font-size:14px; } .fs-wrapper div.fs-text-container * { color:#ffffff; } .fs-wrapper div.fs-text-container { background-color:rgba(0, 0, 0, 0.8);margin:0px; } div.fs-entry-date { display:none; } div.fs-entry-title { display:none; } .fs-sizes_v2_5.fs-wrapper div.fs-timeline-entry { margin:1px; } </style>"
+      }
+    },
+    "16571183201f9df84b": {
+      "type": "banner",
+      "settings": {
+        "mobile_bg": true,
+        "video": "",
+        "image_mobile": "shopify://shop_images/Screen-Shot-2022-03-27-at-9.46.23-AM_1280x_e7ce917a-4ea8-4e41-8873-3a9f6f196988.webp",
+        "image_desktop": "shopify://shop_images/Screen-Shot-2022-03-27-at-9.46.23-AM_1280x_e7ce917a-4ea8-4e41-8873-3a9f6f196988.webp",
+        "gradient": true,
+        "image_legal": "",
+        "mobile_content_x_alignment": "items-center",
+        "mobile_content_y_alignment": "justify-center",
+        "mobile_text_alignment": "text-center",
+        "desktop_content_x_alignment": "items-center",
+        "desktop_content_y_alignment": "justify-center",
+        "desktop_text_alignment": "text-center",
+        "mask": true,
+        "secondary": false,
+        "logo": "shopify://shop_images/RSVLTS_Logo_-_White_-_RGB.png",
+        "logo_width": 199,
+        "background_color": "",
+        "title": "Our Mission",
+        "title_color": "#fffbfb",
+        "cta_url": "",
+        "cta_text": "",
+        "cta_color": "",
+        "cta_off_mobile": false,
+        "cta_off_desktop": false,
+        "text": "RSVLTS (ROSE-UH-VELTS) is an apparel brand born from a love of sports, pop culture, and above all, having a kickass time. This is clothing for the bold and fun, for those who Dare Mighty Things.",
+        "text_color": "#fdfcfc"
+      }
+    }
+  },
+  "order": [
+    "1657055791b9c455eb",
+    "main",
+    "16570559453a3db390",
+    "16570567956a4fe510",
+    "16570563358e94065b",
+    "16603172995d549cfc",
+    "3d96c579-dfd0-429c-b218-a458a6b511f9",
+    "e5918638-ffb7-4d5b-bbc8-ecf37e85a9c6",
+    "f962a54d-e74a-43f3-ac77-ec48dd02a7c4",
+    "b0f2d52f-8682-4050-a37f-d2af545276e7",
+    "1657056881402d217c",
+    "1657117981a0bf7f2d",
+    "1657057185293eeb11",
+    "16571182741039292b",
+    "16571183201f9df84b"
+  ]
+}

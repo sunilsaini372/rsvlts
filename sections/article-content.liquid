@@ -1,0 +1,81 @@
+<section class="article-content text-black px-16 max-w-screen-tabletp mx-auto leading-[1.71]">
+  {% if section.settings.paragraphs != blank %}
+    <div class="article-content__paragraphs">{{ section.settings.paragraphs }}</div>
+  {% endif %}
+  {% if section.blocks != blank %}
+    <div class="article-content__grid my-12 grid gap-16 grid-cols-{{ section.settings.grid_width_mobile }} tabletp:grid-cols-{{ section.settings.grid_width_desktop }}">
+      {% for block in section.blocks %}
+        <a {% if block.settings.url != blank %}href="{{ block.settings.url }}"{% endif %} class="article-content__img-link block group">
+          {% if block.settings.image != blank %}
+            <div class="article-content__img">{% render 'lazy-image', image: block.settings.image %}</div>
+          {% endif %}
+          {% if block.settings.title != blank %}
+            <div class="article-content__img-title mt-8 font-700 group-focus:text-gray desktop:group-hover:text-gray">{{ block.settings.title }}</div>
+          {% endif %}
+        </a>
+      {% endfor %}
+    </div>
+  {% endif %}
+</section>
+
+
+{% schema %}
+{
+  "name": "Article Content",
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "richtext",
+      "id": "paragraphs",
+      "label": "Content Paragraphs"
+    },
+    {
+      "type": "range",
+      "id": "grid_width_mobile",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "label": "Images Grid Width - Mobile",
+      "default": 1
+    },
+    {
+      "type": "range",
+      "id": "grid_width_desktop",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "label": "Images Grid Width - Desktop",
+      "default": 1
+    }
+  ],
+  "blocks": [
+    {
+      "name": "Article Content Image",
+      "type": "image",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Image Title"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "CTA Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Article Content",
+      "category": "Article"
+    }
+  ]
+}
+{% endschema %}

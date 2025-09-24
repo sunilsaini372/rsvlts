@@ -1,0 +1,45 @@
+
+<product-recommendations class="product-recommendations block max-w-[1700px] mx-auto relative" data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit=4">
+    {% if recommendations.performed and recommendations.products_count > 0 %}
+      <h2 class="product-recommendations__heading max-w-375 mx-auto text-blue text-center text-30 desktop:text-36">{{ section.settings.heading | escape }}</h2>
+      {%- capture carousel_options -%}
+        {
+          "cellAlign": "left"
+        }
+      {%- endcapture -%}
+
+      <s-carousel class="product-recommendations__carousel block mt-16" data-options='{{carousel_options}}' data-init="belowDesktop">
+          <div class="w-full p-16 desktop:mt-32 desktop:mb-24 desktop:p-24 desktop:grid desktop:grid-cols-4 gap-16" js-carousel>
+            {% for recommendation in recommendations.products %}
+            <div class="w-2/3 mr-16 desktop:w-full" js-carousel-slide>
+              {% render 'product-card-carousal',
+                product: recommendation, quickadd:true
+              %}
+            </div>
+          {% endfor %}
+          </div>
+      </s-carousel>
+    {% endif %}
+  </product-recommendations>
+  
+  {% schema %}
+  {
+    "name": "Product recommendations",
+    "tag": "section",
+    "class": "spaced-section py-24",
+    "settings": [
+      {
+        "type": "text",
+        "id": "heading",
+        "default": "Related Products",
+        "label": "Heading"
+      }
+    ],
+    "presets": [
+    {
+      "name": "Product recommendations"
+    }
+  ]
+  }
+  {% endschema %}
+  

@@ -1,0 +1,421 @@
+{% assign announcementBlocks = section.blocks | where: 'type', 'announcement' %}
+{% assign currentCountryBlocks = announcementBlocks  | map: 'settings' | where: 'country', localization.country.iso_code %}
+{% if currentCountryBlocks.size > 1 %}
+<section style="display:none;" class="announcement-bar slider relative">
+    <div class="announcement-nav announcement-nav--prev !hidden">
+      {% include 'icon-chevron-lg' %}
+    </div>
+    <div class="announcement-nav announcement-nav--next">
+      {% include 'icon-chevron-lg' %}
+    </div>
+      <div class="main-carousel">
+        {% for block in announcementBlocks %}
+          {% if block.settings.country == localization.country.iso_code %}
+            <div
+              style="background-color: {% if block.settings.background_color %}{{ block.settings.background_color }} {% else %} #000 {% endif %}"
+              class="carousel-cell px-[40px] w-full text-center"
+              >
+              <div
+                style="color:{% if block.settings.text_color %} {{block.settings.text_color}} {% else %} #fff {% endif %}"
+                id="announcement-{{ forloop.index }}"
+                class="announcement__text relative inline-block text-center w-auto py-8 text-16">
+                {{ block.settings.announcement }}
+              </div>
+          </div>
+          {% endif %}
+        {% endfor %}
+    </div>
+</section>
+{% elsif currentCountryBlocks.size == 1 %}
+<section class="announcement-bar">
+  <div class="block w-full sticky top-0">
+    {% for block in announcementBlocks %}
+        {% if block.settings.country == localization.country.iso_code %}
+        <div
+          style="background-color: {% if block.settings.background_color %}{{ block.settings.background_color }} {% else %} #000 {% endif %}"
+          class="w-full text-center"
+          >
+          <div
+            style="color:{% if block.settings.text_color %} {{block.settings.text_color}} {% else %} #fff {% endif %}"
+            id="announcement-{{ forloop.index }}"
+            class="announcement__text relative inline-block text-center w-full py-8 text-16">
+            {{ block.settings.announcement }}
+            <button class="absolute right-16 top-16 w-[10px] text-white hover:text-blue-light focus:text-blue-light" js-collapsable-close>{% render 'icon-close' %}</button>
+          </div>
+        </div>
+        {% endif %}
+    {% endfor %}
+  </div>
+  </section>
+{% endif %}
+
+<header class="site-header relative z-[5]">
+	{% comment %} Mobile {% endcomment %}
+  <div class="site-header__mobile flex justify-between items-center px-16 py-8 desktop:hidden">
+    <a href="{{ routes.root_url }}" class="site-header__mobile-logo w-[118px] justify-self-center hover:opacity-75 focus:opacity-75">
+      {% if page.metafields.seed.page_logo != blank %}
+        {% render 'lazy-image', image: page.metafields.seed.page_logo.value, alt: shop.name %}
+      {% else %}
+        {% if section.settings.logo_svg != blank %}
+          {{ section.settings.logo_svg }}
+        {% elsif section.settings.logo_image != blank %}
+          {% render 'lazy-image', image: section.settings.logo_image, alt: shop.name %}
+        {% else %}
+          {% render 'icon-logo' %}
+        {% endif %}
+      {% endif %}
+    </a>
+
+    <div class="site-header__mobile-icons-right flex justify-self-end gap-12 text-blue-dark">
+      <div class="site-header__destkop-wishlist relative w-[22px] flex justify-center items-center hover:text-red focus:text-red">
+        <!-- include 'wishlist-link' -->
+      </div>
+
+      <button class="cart-drawer-btn site-header__mobile-cart w-24 relative hover:text-red focus:text-red" js-cart-drawer-open>
+        {% render 'icon-cart' %}
+          <div js-cart-counter
+          class="absolute -top-4 -right-12 text-[8px] h-16 w-16 text-white bg-red rounded-full flex justify-center items-center">
+          {{ cart.item_count }}</div>
+      </button>    
+
+	    <div class="site-header__mobile-menu-container flex ml-12">
+	      <button id="header-open-nav" class="site-header__mobile-menu w-20 text-blue-dark hover:text-red focus:text-red" js-open-mobile-nav>{% render 'icon-hamburger' %}</button>
+	      <button id="header-close-nav" class="site-header__mobile-close w-20 text-blue-dark hidden hover:text-red focus:text-red" js-close-mobile-nav>{% render 'icon-close' %}</button>
+	    </div>
+    </div>
+  </div>
+
+  <div class="site-header__destkop hidden gap-x-16 justify-between items-center px-24 pt-16 w-auto desktop:flex">
+    <div class="site-header__desktop-logo-container w-full">
+      <a href="{{ routes.root_url }}" class="site-header__destkop-logo block w-[118px] max-w-full justify-self-start hover:opacity-75 focus:opacity-75">
+	      {% if page.metafields.seed.page_logo != blank %}
+	        {% render 'lazy-image', image: page.metafields.seed.page_logo.value, alt: shop.name %}
+	      {% else %}
+	        {% if section.settings.logo_svg != blank %}
+	          {{ section.settings.logo_svg }}
+	        {% elsif section.settings.logo_image != blank %}
+	          {% render 'lazy-image', image: section.settings.logo_image, alt: shop.name %}
+	        {% else %}
+	          {% render 'icon-logo' %}
+	        {% endif %}
+	      {% endif %}
+      </a>
+    </div>
+
+    <div class="site-header__destkop-icons-right flex flex-row justify-self-end items-center gap-16 text-blue-dark w-auto">
+      <predictive-search class="w-[188px] mr-8">
+        <form action="{{ routes.search_url }}" method="get" role="search" class="w-full flex flex-row flex-wrap items-center border border-black">
+          <div class="search-form__container flex bg-gray-light px-12 w-full">
+            <label for="desktop-search" class="desktop-search__icon inline-block w-20 text-white my-auto">
+             {% render 'icon-search' %}
+            </label>
+            <input
+              id="desktop-search"
+              class="desktop-search-input px-16 py-8 bg-gray-light h-32 w-full text-blue-dark"
+              type="search"
+              name="q"
+              value="{{ search.terms | escape }}"
+                role="combobox"
+                aria-expanded="false"
+                aria-owns="predictive-search-results-list"
+                aria-controls="predictive-search-results-list"
+                aria-haspopup="listbox"
+                aria-autocomplete="list"
+                autocorrect="off"
+                autocomplete="off"
+                autocapitalize="off"
+                spellcheck="false"
+                placeholder="Search"
+            >
+            <input name="options[prefix]" type="hidden" value="last">
+            <span style="display: none;" class="desktop_clear_search" title="clear">
+              <img src="https://cdn.shopify.com/s/files/1/0069/7692/files/close_2.png?v=1724586203">
+            </span>
+          </div>
+          <div class="hidden top-[102px] bg-white absolute left-0 w-screen overflow-y-scroll" style="max-height: calc(94vh - var(--header-height));" tabindex="-1" js-predictive-search></div>
+          <input type="submit" value="Search" class="cs-cs-search-desktop" value='search' style="display:none;">
+        </form>
+      </predictive-search>
+
+      <!-- include 'wishlist-link' -->
+
+      <button class="site-header__destkop-account relative w-[22px] hover:text-red focus:text-red" aria-label="Account" title="Account" {% if customer %} js-account-drawer-trigger {% else %} js-account-dropdown-trigger {% endif %}>
+        {% render 'icon-account' %}
+        <div class="desktop-account-dropdown absolute bottom-[-110px] left-0 flex-col bg-white text-gray-medium min-w-[124px] text-12" js-account-dropdown>
+          <a href="#" class="desktop-account-dropdown__link p-8 text-left" js-login-desktop>Sign In</a>
+          <a href="#" class="desktop-account-dropdown__link p-8 text-left" js-register-desktop>Create an Account</a>
+          <a href="#smile-home" class="desktop-account-dropdown__link p-8 text-left">Rewards</a>
+        </div>
+      </button>
+
+      <button class="cart-drawer-btn site-header__destkop-cart w-24 relative hover:text-red focus:text-red {% unless cart.item_count == 0%}mr-12{% endunless %}" js-cart-drawer-open>
+        {% render 'icon-cart' %}
+          <div js-cart-counter
+          class="absolute -top-4 -right-12 text-[8px] h-16 w-16 text-white bg-red rounded-full flex justify-center items-center cart-item-code">
+          {{ cart.item_count }}</div>
+      </button>
+
+      {% render 'country-selector--header', list_id: 'CountryList', mobile: false %}
+
+    </div>
+  </div>
+
+  <div class="site-header__menu tabletl:col-span-1 widescreen:col-span-3 font-tradeGothicNext hidden desktop:flex desktop:justify-between desktop:items-center">
+    <ul class="site-header__menu-items items-center justify-start flex flex-wrap flex-row space-around px-8" style="--nav_highlight: {{settings.nav_highlight_color}}">
+      {% case localization.country.iso_code %}
+        {% when "US", "CA" %}
+          {% assign header_nav = linklists[settings.main_menu] %}
+        {% when "MX" %}
+          {% assign header_nav = linklists[settings.mexico_menu] %}
+        {% when "JP" %}
+          {% assign header_nav = linklists[settings.japan_menu] %}
+        {% else %}
+          {% assign header_nav = linklists[settings.international_menu] %}
+      {% endcase %}
+
+      {% for link in header_nav.links %}
+	      <li class="site-header__menu-item group p-16">
+	        <a class="site-header__menu-link font-700 uppercase no-underline relative" href="{{ link.url }}">
+	          {{ link.title }}
+	        </a>
+
+	        {% if link.links != blank %}
+						{% assign hasChildMegaMenuImage = false %}
+						{% for childlink in link.links %}
+							{% if childlink.object.metafields.seed.mega_menu_image != blank %}
+								{% assign hasChildMegaMenuImage = true %}
+								{% break %}
+							{% endif %}
+						{% endfor %}
+
+		        <div class="site-header__menu-item__section hidden group-hover:block group-focus:block bg-white border-b border-t border-gray w-full right-0 h-100vh absolute top-full">
+		          <div class="site-header__menu-container pt-32 px-24 pb-44 flex {% if hasChildMegaMenuImage %}justify-center{% else %}justify-start{% endif %}">
+
+		          	{% comment %}
+		            {% if link.title == 'SHOP' %}
+			            <ul class="site-header__section-highlight justify-self-center pr-36 mr-36 border-r border-gray-light">
+			              {% for link in linklists[settings.highlight_menu].links %}
+			              {% unless link.title == 'LOGIN/REGISTER' %}
+			                <li
+			                  class="site-header__section-highlight-header {% unless forloop.first %}pt-8{% endunless %}">
+			                  <a class="site-header__section-highlight-link site-header__link" href="{{ link.url }}">{{ link.title }}</a>
+			                </li>
+			              {% endunless %}
+			              {% endfor %}
+			            </ul>
+		            {% endif %}
+		            {% endcomment %}
+
+		            <nav class="site-header__section-menu w-full max-w-screen-tabletl col-span-2 col-start-2 grid grid-cols-8 mx-auto">
+		              {% if link.links.size > 1 %}
+		                {% for child_link in link.links %}
+		                  {% if child_link.links != blank %}
+		                    <ul class="site-header__section-menu-item pl-36">
+		                      <li class="site-header__section-menu-header">
+		                        <a class="site-header__section-menu-header-link site-header__link no-underline font-700" href="{{ child_link.url }}">
+		                          {{ child_link.title }}
+		                        </a>
+		                      </li>
+		                      {% for grandchild_link in child_link.links %}
+				                    {% if grandchild_link.title == '<!-- start row -->' %}
+				                    	<li class="site-header__section-menu-gc-header-title mt-16 mb-4 border-b border-[#BABABA]"></li>
+				                    {% else %}
+			                        <li class="site-header__section-menu-gc-header-title font-400 pt-4">
+			                          <a class="site-header__section-menu-gc-header-link site-header__link text-12" href="{{ grandchild_link.url }}">
+			                            {{ grandchild_link.title }}
+			                          </a>
+			                        </li>
+				                    {% endif %}
+		                      {% endfor %}
+		                    </ul>
+		                  {% else %}
+		                    {% if child_link.title == '<!-- start column -->' %}
+		                      <ul class="site-header__section-menu-item pl-36">
+		                      {% continue %}
+		                    {% endif %}
+		                    {% if child_link.title == '<!-- end column -->' %}
+		                      </ul>
+		                      {% continue %}
+		                    {% else %}
+													{% if child_link.object.metafields.seed.mega_menu_image != blank %}
+														<li class="site-header__section-menu-gc-header-title font-400 mx-12 mb-40 w-max justify-self-center">
+														  <a class="site-header__section-menu-gc-header-link site-header__link text-14 flex flex-col justify-between items-center h-full" href="{{ child_link.url }}">
+													  		{% assign collection_image = child_link.object.metafields.seed.mega_menu_image.value | img_url: '315x' %}
+													  		<div class="w-[96px] h-auto flex justify-center items-center mx-auto mb-16">
+													  			{% comment %}{% render 'lazy-image', type: 'external' image: collection_image , alt: child_link.object.title %}{% endcomment %}
+													  			<img mmmm src="{{ collection_image }}" alt="{{ child_link.object.title }}">
+													  		</div>
+														    <p class="text-center">{{ child_link.title }}</p>
+														  </a>
+														</li>
+													{% else %}
+                                                      {% if child_link.object.metafields.custom.mega_menu_image != blank %}
+                                                       <li class="site-header__section-menu-gc-header-title font-400 mx-12 mb-40 w-max justify-self-center">
+														  <a class="site-header__section-menu-gc-header-link site-header__link text-14 flex flex-col justify-between items-center h-full" href="{{ child_link.url }}">
+													  		{% assign page_image = child_link.object.metafields.custom.mega_menu_image | img_url: '315x' %}
+													  		<div class="w-[96px] h-auto flex justify-center items-center mx-auto mb-16">
+													  			{% comment %}{% render 'lazy-image', type: 'external' image: collection_image , alt: child_link.object.title %}{% endcomment %}
+													  			<img hhhh src="{{ page_image }}" alt="{{ child_link.object.title }}">
+													  		</div>
+														    <p class="text-center">{{ child_link.title }}</p>
+														  </a>
+														</li>
+                                                         {% else %}
+														<li class="site-header__section-menu-gc-header-title font-400 w-full pt-8 mx-12 mb-16 first-of-type:pt-0{% if child_link.title contains 'Shop All' %} col-span-full ml-0{% endif %}">
+			                        <a class="site-header__section-menu-gc-header-link site-header__link text-12" href="{{ child_link.url }}">
+			                          {{ child_link.title }}
+			                        </a>
+			                      </li>
+                                  {% endif %}
+													{% endif %}
+		                    {% endif %}
+		                  {% endif %}
+		                {% endfor %}
+		              {% endif %}
+		            </nav>
+		          </div>
+		        </div>
+	        {% endif %}
+	      </li>
+      {% endfor %}
+    </ul>
+
+    <ul class="site-header__menu-items items-center justify-end flex flex-wrap flex-row space-around px-8" style="--nav_highlight: {{settings.nav_highlight_color}}">
+      {% case localization.country.iso_code %}
+        {% when "US", "CA" %}
+          {% assign footer_nav = linklists[settings.footer_menu] %}
+          {% when "MX" %}
+          {% assign footer_nav = linklists[settings.mexico_footer_menu] %}
+          {% when "JP" %}
+          {% assign footer_nav = linklists[settings.japan_footer_menu] %}
+        {% else %}
+          {% assign footer_nav = linklists[settings.international_footer_menu] %}
+      {% endcase %}
+			{% for link in footer_nav.links %}
+				<li class="site-header__menu-item group p-16">
+					<a class="site-header__menu-link font-700 uppercase no-underline relative" href="{{ link.url }}">
+						{{ link.title }}
+					</a>
+				</li>
+			{% endfor %}
+    </ul>
+
+  </div>
+</header>
+
+{% schema %}
+  {
+    "name": "Header",
+    "class": "fixed top-0 bg-white w-full",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "logo_image",
+        "label": "Logo Image"
+      },
+      {
+        "type": "html",
+        "id": "logo_svg",
+        "label": "Logo SVG",
+        "info": "Will always override image"
+      }
+    ],
+    "blocks": [
+      {
+        "name": "Image ",
+        "type": "image",
+        "settings": [
+          {
+            "type": "image_picker",
+            "id": "image",
+            "label": "Image"
+          },
+          {
+            "type": "text",
+            "id": "link_text",
+            "label": "Link Text",
+            "info": "This must match the name of the parent link of the megamenu the image belongs too, this way you can assign diff images to diff megamenus."
+          },
+          {
+            "type": "text",
+            "id": "text",
+            "label": "Image Title"
+          },
+          {
+            "type": "url",
+            "id": "url",
+            "label": "collection URL"
+          }
+        ]
+      },
+      {
+        "type": "announcement",
+        "name": "Announcement",
+        "settings": [
+          {
+            "type": "text",
+            "id": "announcement",
+            "label": "Announcement Text"
+          },
+          {
+            "type": "select",
+            "id": "country",
+            "label": "Country",
+            "options": [
+              {
+                "value": "US",
+                "label": "United States"
+              },
+              {
+                "value": "CA",
+                "label": "Canada"
+              },
+              {
+                "value": "MX",
+                "label": "Mexico"
+              },
+              {
+                "value": "AU",
+                "label": "Australia"
+              },
+              {
+                "value": "GB",
+                "label": "United Kingdom"
+              },
+              {
+                "value": "IM",
+                "label": "Isle of Man"
+              },
+              {
+                "value": "GG",
+                "label": "Guernsey"
+              },
+              {
+                "value": "JE",
+                "label": "Jersey"
+              },
+              {
+                "value": "JP",
+                "label": "Japan"
+              }
+              
+            ],
+            "default": "US"
+          },
+          {
+            "type": "color",
+            "id": "text_color",
+            "label": "Text Color",
+            "default": "#fff"
+          },
+          {
+            "type": "color",
+            "id": "background_color",
+            "label": "Background Color",
+            "default": "#000"
+          }
+        ]
+      }
+    ]
+  }
+{% endschema %}

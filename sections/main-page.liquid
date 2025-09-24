@@ -1,0 +1,27 @@
+{% if section.settings.hide_title == true %}
+  {% assign hide_title = true %}
+{% endif %}
+
+<div class="page px-16 py-20 max-w-screen-tabletp mx-auto desktop:py-32">
+  <h1 class="page__title text-48 leading-[1.05] mb-32 desktop:text-center {% if hide_title %}hide-page-title{% endif %}" {% if hide_title %}aria-label="{{ page.title | escape }}"{% endif %}>
+    {{ page.title | escape }}
+  </h1>
+  <div class="page__content rte">
+    {{ page.content }}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Page",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "hide_title",
+      "label": "Hide The Page Title",
+      "default": false
+    }
+  ]
+}
+{% endschema %}

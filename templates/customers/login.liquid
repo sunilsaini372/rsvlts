@@ -1,0 +1,121 @@
+<section class="account account--login w-full max-w-480 mx-auto px-32 py-40 tabletl:self-center">
+  <section class="account-login__returning text-black">
+    {%- form 'recover_customer_password', id: 'recover', class: 'account-login__forgot hidden' -%}
+      {% assign recover_success = form.posted_successfully? %}
+      <h2 class="account-login__title text-36 text-center">RESET PASSWORD</h2>
+      <p class="account-login__subtitle text-center text-12 mb-24 desktop:mb-16">We will send you an email to reset your password.</p>
+  
+      {%- if form.errors -%}
+        <ul class="form__errors">
+          {% for field in form.errors %}
+            <li class="">
+              {% if field == 'form' %}
+                {{ form.errors.messages[field] }}
+              {% else %}
+                {{ form.errors.translated_fields[field] | capitalize }} - {{ form.errors.messages[field] }}
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      {%- endif -%}
+  
+      <div class="account-login__email relative mt-32 desktop:mt-16">
+        <label for="RecoverEmail" class="form__label visually-hidden">
+          Email Address
+        </label>
+        <input type="email"
+          value=""
+          name="email"
+          id="RecoverEmail"
+          class="form__element py-[14px]"
+          autocorrect="off"
+          autocapitalize="off"
+          autocomplete="email"
+          {% if form.errors %}
+            aria-invalid="true"
+            aria-describedby="RecoverEmail-email-error"
+            autofocus
+          {% endif %}
+          placeholder="Email Address"
+        >
+      </div>
+  
+      <div class="account-login__login-buttons text-center">
+        <button class="account-login__btn btn btn--black w-full my-16">Submit</button>
+        <a href="#login" class="account-login__btn--link underline font-700 focus:no-underline desktop:hover:no-underline">Cancel</a>
+      </div>
+    {%- endform -%}
+  
+    {%- form 'customer_login', id: 'login', class: 'account-login__login', novalidate: 'novalidate' -%}
+      <h2 class="account-login__title text-36 text-center">SIGN IN</h2>
+      {%- if recover_success == true -%}
+        <p class="account-login__subtitle text-center text-12">We've sent you an email with a link to update your password.</p>
+      {%- endif -%}
+      {%- if form.errors -%}
+        <ul class="form__errors mt-24 desktop:mt-16">
+          {% for field in form.errors %}
+            <li class="">
+              {% if field == 'form' %}
+                {{ form.errors.messages[field] }}
+              {% else %}
+                {{ form.errors.translated_fields[field] | capitalize }} - {{ form.errors.messages[field] }}
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      {%- endif -%}
+  
+      <div class="account-login__email relative mt-28 desktop:mt-16">
+        <label for="CustomerEmail" class="form__label visually-hidden">
+          Email Address
+        </label>        
+        <input
+          type="email"
+          name="customer[email]"
+          id="CustomerEmail"
+          class="form__element py-[14px]"
+          autocomplete="email"
+          autocorrect="off"
+          autocapitalize="off"
+          {% if form.errors contains 'form' %}
+            aria-invalid="true"
+          {% endif %}
+          placeholder="Email Address"
+        >
+      </div>
+  
+      <show-password>
+        <div class="account-login__password relative mt-28 desktop:mt-8">
+          <label for="CustomerPassword" class="form__label visually-hidden">
+            Password
+          </label>          
+          <input
+            type="password"
+            value=""
+            name="customer[password]"
+            id="CustomerPassword"
+            class="form__element py-[14px]"
+            autocomplete="current-password"
+            {% if form.errors contains 'form' %}
+              aria-invalid="true"
+            {% endif %}
+            placeholder="Password"
+            js-password-input
+          >
+        </div>
+  
+        <div class="account-login__login-buttons mt-16">
+          <div class="flex justify-between">
+            <div class="account-login__show-password flex items-center"><input type="checkbox" id="ShowLoginPassword" js-show-password><label for="ShowLoginPassword" class="ml-8">Show Password</label></div>
+            <a href="#recover" class="account-login__btn--link underline focus:no-underline desktop:hover:no-underline">Forgot Password?</a>
+          </div>
+          
+          <input type="submit" class="account-login__btn btn btn--black w-full my-16" value="LET'S GO">
+          <div class="text-center">Don't have an account? <a href="{{routes.account_register_url}}" class="account-login__link underline font-700 focus:no-underline desktop:hover:no-underline">Sign Up</a></div>
+        </div>
+      </show-password>
+
+    {%- endform -%}
+    <a href="#smile-home" class="mt-[192px] block btn text-center w-[242px] mx-auto tabletl:mt-72">RSVLTS REWARDS</a>
+  </section>
+</section>

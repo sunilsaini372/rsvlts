@@ -1,0 +1,185 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "16421094820bdbf2cb": {
+      "type": "banner",
+      "settings": {
+        "mobile_bg": false,
+        "video": "",
+        "image_mobile": "shopify://shop_images/Smithso-nian-4x5.jpg",
+        "image_desktop": "shopify://shop_images/Smithsonian-16x9.jpg",
+        "gradient": false,
+        "image_legal": "",
+        "mobile_content_x_alignment": "items-center",
+        "mobile_content_y_alignment": "justify-center",
+        "mobile_text_alignment": "text-center",
+        "desktop_content_x_alignment": "items-center",
+        "desktop_content_y_alignment": "justify-center",
+        "desktop_text_alignment": "text-center",
+        "mask": true,
+        "secondary": false,
+        "logo": "shopify://shop_images/Smithsonian_Logo_-_4c_White_040cf316-fbaf-4745-93ea-87bb6828f31a.png",
+        "background_color": "",
+        "title": "Suit Up",
+        "title_color": "#ffffff",
+        "cta_url": "shopify://collections/smithsonian-air-and-space",
+        "cta_text": "Shop Boldly Go",
+        "cta_color": "",
+        "cta_off_mobile": true,
+        "cta_off_desktop": true,
+        "text": "",
+        "text_color": "#000000"
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "hide_title": true
+      }
+    },
+    "b1002cad-0bc8-4f9d-8e75-66eac56c7028": {
+      "type": "title",
+      "settings": {
+        "title": "Suit Up",
+        "title_color": "#1c2e36",
+        "subtitle": "The Smithsonian’s National Air and Space Museum contains the world’s largest collection of spacesuits, with over 250. Among them are Neil Armstrong’s Apollo 11 suit, which he wore when he became the first person to explore the surface of the Moon, and other spacesuits from both U.S. and Russian missions. The museum also houses never-flown engineering, prototype, and test suits--the result of decades of collaborations between astronauts, engineers, and physicians to create suitable attire that protects the wearer but allows them to do meaningful work in space.",
+        "subtitle_color": "#161515"
+      }
+    },
+    "1642572858da8c73f3": {
+      "type": "banner",
+      "settings": {
+        "mobile_bg": false,
+        "video": "",
+        "image_mobile": "shopify://shop_images/Untitled-2_1e3d9f17-09a7-443a-a057-4c0c22ff4f26.jpg",
+        "image_desktop": "shopify://shop_images/Untitled-2_1e3d9f17-09a7-443a-a057-4c0c22ff4f26.jpg",
+        "gradient": false,
+        "image_legal": "",
+        "mobile_content_x_alignment": "items-center",
+        "mobile_content_y_alignment": "justify-end",
+        "mobile_text_alignment": "text-left",
+        "desktop_content_x_alignment": "items-start",
+        "desktop_content_y_alignment": "justify-end",
+        "desktop_text_alignment": "text-center",
+        "mask": true,
+        "secondary": false,
+        "background_color": "",
+        "title": "",
+        "title_color": "#fafafa",
+        "cta_url": "",
+        "cta_text": "Learn More on Smithsonian Institute",
+        "cta_color": "",
+        "cta_off_mobile": true,
+        "cta_off_desktop": true,
+        "text": "",
+        "text_color": "#ffffff"
+      }
+    },
+    "9b7d38f8-a96f-485f-9a13-a7f1ef589d9d": {
+      "type": "title",
+      "settings": {
+        "title": "",
+        "title_color": "#1c2e36",
+        "subtitle": "The Smithsonian Institution and RSVLTS (rose-uh-velts) are pleased to announce a collaboration that seeks to excite, stimulate, and educate. Together, we have curated a collection that’s about more than just apparel. Each shirt in this unique line is adorned with a placket QR code that leads to an educational landing page which highlights the significance of its design. We hope this project is used as a catalyst to teach, learn, and spark the everlasting curiosity that embodies the Smithsonian.",
+        "subtitle_color": "#161515"
+      }
+    },
+    "ed27b326-3b08-4a8a-93f2-c6af901b4b7d": {
+      "type": "banner",
+      "settings": {
+        "mobile_bg": false,
+        "video": "",
+        "image_mobile": "shopify://shop_images/download_3.webp",
+        "image_desktop": "shopify://shop_images/download_3.webp",
+        "gradient": false,
+        "image_legal": "",
+        "mobile_content_x_alignment": "items-center",
+        "mobile_content_y_alignment": "justify-center",
+        "mobile_text_alignment": "text-right",
+        "desktop_content_x_alignment": "items-center",
+        "desktop_content_y_alignment": "justify-center",
+        "desktop_text_alignment": "text-right",
+        "mask": false,
+        "secondary": false,
+        "background_color": "",
+        "title": "",
+        "title_color": "#000000",
+        "cta_url": "",
+        "cta_text": "",
+        "cta_color": "",
+        "cta_off_mobile": false,
+        "cta_off_desktop": false,
+        "text": "",
+        "text_color": "#000000"
+      }
+    },
+    "5a3503ce-d9cf-4fbc-ae4d-e17d957265b1": {
+      "type": "title",
+      "settings": {
+        "title": "CHECK OUT THE SMITHSONIAN x RSVLTS COLLECTION",
+        "title_color": "#1c2e36",
+        "subtitle": "",
+        "subtitle_color": "#161515"
+      }
+    },
+    "16425723421b6dc4d4": {
+      "type": "collection-cta",
+      "blocks": {
+        "74008d88-9301-4fac-b2ef-20730cc72302": {
+          "type": "cta",
+          "settings": {
+            "cta_image": "shopify://shop_images/smithsonian-short-sleeve-shirt-smithsonian-air-and-space-suit-up-kunuflex-short-sleeve-shirt-34533817712798.jpg",
+            "cta_text": "Smithsonian Air and Space \"Suit Up\" – KUNUFLEX Short Sleeve Shirt",
+            "cta_text_type": "title",
+            "cta_link": "https://www.rsvlts.com/products/smithsonian-air-space-suit-up-kunuflex-short-sleeve-shirt",
+            "cta_link_text": "SHOP NOW",
+            "cta_link_type": "button",
+            "cta_tag": ""
+          }
+        },
+        "e177b438-4fef-41cc-8df1-4dc36b6db633": {
+          "type": "cta",
+          "settings": {
+            "cta_image": "shopify://shop_images/Smithsonian_-_Air_Space_-_Series_1_-_Website_-_Collection_-_Mobile.jpg",
+            "cta_text": "Smithsonian Air and Space x RSVLTS",
+            "cta_text_type": "title",
+            "cta_link": "shopify://collections/smithsonian-air-and-space",
+            "cta_link_text": "GRAB THE Collection",
+            "cta_link_type": "button",
+            "cta_tag": ""
+          }
+        }
+      },
+      "block_order": [
+        "74008d88-9301-4fac-b2ef-20730cc72302",
+        "e177b438-4fef-41cc-8df1-4dc36b6db633"
+      ],
+      "settings": {
+        "remove_top": true,
+        "title": "",
+        "title_color": "#1c2e36",
+        "subtitle": "",
+        "subititle_color": "#161515"
+      }
+    }
+  },
+  "order": [
+    "16421094820bdbf2cb",
+    "main",
+    "b1002cad-0bc8-4f9d-8e75-66eac56c7028",
+    "1642572858da8c73f3",
+    "9b7d38f8-a96f-485f-9a13-a7f1ef589d9d",
+    "ed27b326-3b08-4a8a-93f2-c6af901b4b7d",
+    "5a3503ce-d9cf-4fbc-ae4d-e17d957265b1",
+    "16425723421b6dc4d4"
+  ]
+}

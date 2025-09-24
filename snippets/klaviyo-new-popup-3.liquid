@@ -1,0 +1,75 @@
+<style>
+  .product_atc {
+    display: none !important;
+  }
+  .laviyo-new-popup {
+    width: 100%;
+}
+  .fixed-product-form select {
+    min-width: 140px;
+  }
+  .fixed-form .fixed-product-form__option.select-field:after {
+    right: -40px;
+  }
+  .klaviyo-form-WF43ef.klaviyo-form {
+    width: 380px;
+}
+  .klaviyo-form-WF43ef.klaviyo-form input, .klaviyo-form-UaA82t.klaviyo-form input {
+    padding-left: 15px !important;
+}
+  .klaviyo-form-WF43ef.klaviyo-form span[role="alert"] {
+    display: inline-block;
+    min-width: 140px;
+    text-align: center;
+}
+  .laviyo-new-popup h2 {
+    font-weight: 600;
+    text-align: center;
+}
+  .laviyo-new-popup .text-box {
+    text-align: center;
+}
+  @media only screen and (max-width: 574px) {
+    .fixed-form .fixed-product-form__option.select-field:after {
+    right: -10px;
+  }
+    .klaviyo-form-WF43ef.klaviyo-form {
+    width: 100%;
+}
+    .kaviyo-new-popup {
+      width: 350px;
+      padding: 30px;
+    }
+  }
+</style>
+<div class="klaviyo-new-popup-main klaviyo-new-popup-main_notify_new_3">
+  <div class="laviyo-new-popup kaviyo-new-popup">
+    <span class="close-popup">+</span>
+    <div class="popup-inner">
+      <h2>{{ product.title }}</h2>
+      <div class="text-box">Register Now To Get Early Access</div>
+      <div class="klaviyo-form-UaA82t"></div>
+      
+    </div>
+  </div>
+</div>
+<script>
+  $('.new-klaviyo-open-pop').click(function(){
+    $('.klaviyo-new-popup-main_notify_new_3').addClass('klaviyo-new-popup-main-open');
+  })
+
+  $('.klaviyo-new-popup-main').click(function(event){
+    if (event.target === this) {
+      // Check if the click occurred on the element itself, not on its children
+      $(this).removeClass('klaviyo-new-popup-main-open');
+    }
+  });
+
+  $('.laviyo-new-popup span.close-popup').click(function(){
+    $('.klaviyo-new-popup-main').removeClass('klaviyo-new-popup-main-open');
+  })
+  $(document).ready(function(){
+    $('.fixed-product-form__atc').hide();
+    $('.product_atc').hide();
+  })
+</script>

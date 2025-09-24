@@ -1,0 +1,55 @@
+<section class="download px-16 py-32">
+  {% if section.settings.title != blank %}
+    <h2 class="download-title text-center mb-16">
+      {{ section.settings.title }}
+    </h2>
+  {% endif %}
+  <div class="download-items grid grid-cols-2 gap-20 max-w-[300px] mx-auto pb-16">
+    {% for block in section.blocks %}
+      <div class="download-items__item w-full">
+        <a class="download-items__item-link block focus:opacity-70 desktop:hover:opacity-70 transition-opacity" href="{{ block.settings.url }}">
+          <div class="download-items__item-img">
+            {{ block.settings.image }}
+          </div>
+        </a>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+  {
+    "name": "Download",
+    "settings": [
+      {
+        "type": "text",
+        "id": "title",
+        "label": "Title"
+      }
+    ],
+    "blocks": [
+      {
+        "name": "App Store",
+        "type": "app_store",
+        "settings": [
+          {
+            "type": "html",
+            "id": "image",
+            "label": "SVG Image"
+          },
+          {
+            "type": "url",
+            "id": "url",
+            "label": "App Store URL"
+          }
+        ]
+      }
+    ],
+    "max_blocks": 2,
+    "presets": [
+      {
+        "name": "Download"
+      }
+    ]
+  }
+{% endschema %}

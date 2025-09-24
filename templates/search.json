@@ -1,0 +1,120 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-search",
+      "settings": {}
+    },
+    "a3bf7294-2712-4b5b-bb9b-5ff6a1505c8c": {
+      "type": "search-collection-carousel",
+      "settings": {
+        "title": "trending",
+        "title_color": "#1c2e36",
+        "subtitle": "",
+        "subtitle_color": "#161515",
+        "collection": "new-arrivals",
+        "autoplay_slider": true,
+        "collection_text_color": "#161515",
+        "products_shown": 12,
+        "collection_url_cta": false
+      }
+    },
+    "collection_carousel_XVgGDV": {
+      "type": "collection-carousel",
+      "disabled": true,
+      "settings": {
+        "title": "TRENDING",
+        "title_color": "#1c2e36",
+        "subtitle": "",
+        "subtitle_color": "#161515",
+        "collection": "greatest-hits",
+        "collection_text_color": "#161515",
+        "number_of_products_shown": 12,
+        "collection_url_cta": true
+      }
+    },
+    "bc1f440d-18e4-4b31-9663-15f3705be201": {
+      "type": "search-image-blocks",
+      "blocks": {
+        "template--16560644456606__bc1f440d-18e4-4b31-9663-15f3705be201-image-1": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/one-piece-short-sleeve-shirt-one-piece-suuuper-kunuflex-short-sleeve-shirt-one-piece-suuuper-kunuflex-short-sleeve-shirt-39161437454494.jpg",
+            "sub_title": "Shop Men's",
+            "link": "shopify://collections/mens"
+          }
+        },
+        "template--16560644456606__bc1f440d-18e4-4b31-9663-15f3705be201-image-2": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Star_Wars_-_Rebel_Rides_-_Kunu_010.jpg",
+            "sub_title": "Shop star wars",
+            "link": "shopify://collections/star-wars"
+          }
+        },
+        "template--16560644456606__bc1f440d-18e4-4b31-9663-15f3705be201-image-3": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/disney-performance-hoodie-disney-s-fantasia-sketches-in-the-stars-performance-hoodie-disney-s-fantasia-sketches-in-the-stars-performance-hoodie-39128359764126.jpg",
+            "sub_title": "Shop Hoodies",
+            "link": "shopify://collections/hoodies"
+          }
+        }
+      },
+      "block_order": [
+        "template--16560644456606__bc1f440d-18e4-4b31-9663-15f3705be201-image-1",
+        "template--16560644456606__bc1f440d-18e4-4b31-9663-15f3705be201-image-2",
+        "template--16560644456606__bc1f440d-18e4-4b31-9663-15f3705be201-image-3"
+      ],
+      "disabled": true,
+      "settings": {
+        "title": ""
+      }
+    },
+    "page_about_text_cta_F8BBfG": {
+      "type": "page-about-text-cta",
+      "disabled": true,
+      "settings": {
+        "enable_autoplay": true,
+        "padding_half": false,
+        "autoplay_speed": "7000",
+        "quote": "",
+        "no_margin": false,
+        "header": "Still Looking?",
+        "text": "",
+        "cta_text": "",
+        "cta_link": ""
+      }
+    },
+    "collection_carousel_TgiWDB": {
+      "type": "collection-carousel",
+      "disabled": true,
+      "settings": {
+        "title": "New Arrivals",
+        "title_color": "#1c2e36",
+        "subtitle": "",
+        "subtitle_color": "#161515",
+        "collection": "new-arrivals",
+        "collection_text_color": "#161515",
+        "number_of_products_shown": 12,
+        "collection_url_cta": true
+      }
+    }
+  },
+  "order": [
+    "main",
+    "a3bf7294-2712-4b5b-bb9b-5ff6a1505c8c",
+    "collection_carousel_XVgGDV",
+    "bc1f440d-18e4-4b31-9663-15f3705be201",
+    "page_about_text_cta_F8BBfG",
+    "collection_carousel_TgiWDB"
+  ]
+}

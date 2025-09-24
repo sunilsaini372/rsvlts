@@ -1,0 +1,527 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "227c8d2e-9127-4495-8d60-aab861c982a8": {
+      "type": "hero",
+      "blocks": {
+        "76d0e85c-a6d4-43a7-97a8-a293fe502e87": {
+          "type": "slide",
+          "settings": {
+            "video": "",
+            "image_mobile": "shopify://shop_images/Holiday_-_Website_-_Mobile_-_Version_2.jpg",
+            "image_desktop": "shopify://shop_images/Holiday_-_Website_-_Desktop_-_Version_2_1.jpg",
+            "gradient": false,
+            "image_legal": "",
+            "mobile_content_x_alignment": "items-center",
+            "mobile_content_y_alignment": "justify-center",
+            "mobile_text_alignment": "text-right",
+            "desktop_content_x_alignment": "items-center",
+            "desktop_content_y_alignment": "justify-end",
+            "desktop_text_alignment": "text-right",
+            "title": "A Very Rsvlts Holiday Gift Guide",
+            "title_color": "#ffffff",
+            "cta_url": "",
+            "cta_text": "",
+            "cta_color": "",
+            "cta_color_background": "",
+            "cta_color_hover": "",
+            "cta_color_background_hover": "",
+            "cta_off_mobile": false,
+            "cta_off_desktop": false,
+            "text": "",
+            "text_color": "#000000"
+          }
+        }
+      },
+      "block_order": [
+        "76d0e85c-a6d4-43a7-97a8-a293fe502e87"
+      ],
+      "settings": {
+        "enable_autoplay": true,
+        "autoplay_speed": "7000"
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "hide_title": false
+      }
+    },
+    "b425f6dd-42ba-4d2c-a32e-c84b8cae3fa3": {
+      "type": "Square-image-blocks",
+      "blocks": {
+        "13dce013-a0d9-417e-9d12-5d9e1e95eb57": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Gift_Card.jpg",
+            "sub_title": "",
+            "link": "shopify://products/rsvlts-gift-card"
+          }
+        },
+        "826709be-bff7-4c25-93f7-fe48244fb3cd": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/star-wars-short-sleeve-shirt-star-wars-luke-sleepwalker-kunuflex-short-sleeve-shirt-philadelphia-fan-expo-2023-35846881804446.jpg",
+            "sub_title": "BEST SELLERS",
+            "link": "shopify://collections/greatest-hits"
+          }
+        },
+        "d3d936d5-8d58-4661-9fb3-304005bc751d": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/BorlandFlex_-_Flannel_2023_-_Part_2_-_Website_-_Collection_-_Mobile_130a9761-5cbb-431b-b5bf-d0d1c49c4c8b.jpg",
+            "sub_title": "COLD WEATHER ESSENTIALS",
+            "link": "shopify://collections/seasonal-essentials"
+          }
+        },
+        "2128eb70-18d1-41f9-89da-7a5c1ba4d265": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/rsvlts-small-medium-bec-socks-28245697527966.jpg",
+            "sub_title": "STOCKING STUFFERS",
+            "link": "shopify://collections/accessories"
+          }
+        }
+      },
+      "block_order": [
+        "13dce013-a0d9-417e-9d12-5d9e1e95eb57",
+        "826709be-bff7-4c25-93f7-fe48244fb3cd",
+        "d3d936d5-8d58-4661-9fb3-304005bc751d",
+        "2128eb70-18d1-41f9-89da-7a5c1ba4d265"
+      ],
+      "settings": {
+        "title": ""
+      }
+    },
+    "fe1db22b-5dac-4d87-9e5f-8013af04bfb2": {
+      "type": "banner",
+      "disabled": true,
+      "settings": {
+        "top_title": "",
+        "mobile_bg": false,
+        "video": "",
+        "image_mobile": "shopify://shop_images/Gift_Guide_-_Staff_Picks_-_Collection_Banner_-_Mobile.jpg",
+        "image_desktop": "shopify://shop_images/Gift_Guide_-_Staff_Picks_-_Collection_Banner_-_Desktop.jpg",
+        "gradient": false,
+        "image_legal": "",
+        "mobile_content_x_alignment": "items-center",
+        "mobile_content_y_alignment": "justify-start",
+        "mobile_text_alignment": "text-center",
+        "desktop_content_x_alignment": "items-center",
+        "desktop_content_y_alignment": "justify-center",
+        "desktop_text_alignment": "text-center",
+        "mask": true,
+        "secondary": false,
+        "logo": "shopify://shop_images/Gift_Guide_-_Staff_Picks_-_Collection_Banner_-_Logo.png",
+        "logo_width": 200,
+        "background_color": "",
+        "title": "",
+        "title_color": "#000000",
+        "cta_url": "shopify://collections/staff-gift-guide",
+        "cta_text": "SHOP THE GUIDE",
+        "cta_color": "#161515",
+        "cta_color_background": "#ffffff",
+        "cta_color_hover": "#ffffff",
+        "cta_color_background_hover": "#161515",
+        "cta_off_mobile": false,
+        "cta_off_desktop": false,
+        "text": "",
+        "text_color": "#000000"
+      }
+    },
+    "84f69201-491d-41d9-8ff1-2a9f898a8e51": {
+      "type": "Square-image-blocks",
+      "blocks": {
+        "template--16306462949534__84f69201-491d-41d9-8ff1-2a9f898a8e51-image-1": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Steve-Lazer.jpg",
+            "sub_title": "Steve's Picks",
+            "link": "shopify://collections/steves-pick"
+          }
+        },
+        "template--16306462949534__84f69201-491d-41d9-8ff1-2a9f898a8e51-image-2": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/nickelodeon-t-shirt-pete-pete-little-pete-s-ink-long-sleeve-tee-28104584921246.jpg",
+            "sub_title": "Pete's Picks",
+            "link": "shopify://collections/petes-pick"
+          }
+        },
+        "template--16306462949534__84f69201-491d-41d9-8ff1-2a9f898a8e51-image-3": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/rsvlts-crewneck-t-shirt-the-nighthawk-nightshirt-32893758374046.jpg",
+            "sub_title": "Shiner's Picks",
+            "link": "shopify://collections/shriners-picks"
+          }
+        },
+        "template--16306462949534__84f69201-491d-41d9-8ff1-2a9f898a8e51-image-4": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/T055B5KPN-U04DSNSTH54-f58a30527f21-512.jpg",
+            "sub_title": "Megan's Picks",
+            "link": "shopify://collections/megans-picks"
+          }
+        }
+      },
+      "block_order": [
+        "template--16306462949534__84f69201-491d-41d9-8ff1-2a9f898a8e51-image-1",
+        "template--16306462949534__84f69201-491d-41d9-8ff1-2a9f898a8e51-image-2",
+        "template--16306462949534__84f69201-491d-41d9-8ff1-2a9f898a8e51-image-3",
+        "template--16306462949534__84f69201-491d-41d9-8ff1-2a9f898a8e51-image-4"
+      ],
+      "disabled": true,
+      "settings": {
+        "title": "Gift Ideas from our team"
+      }
+    },
+    "instagram_yiN69U": {
+      "type": "instagram",
+      "settings": {
+        "title": "Tis the Season",
+        "embed": "<div class=\"klaviyo-form-SKZLdV\"></div>"
+      }
+    },
+    "9f387c2d-1391-4c65-9d85-238c3ddbc12c": {
+      "type": "collection-tabs",
+      "blocks": {
+        "b9efdfd3-3521-46c3-a333-5b267d306161": {
+          "type": "collection",
+          "settings": {
+            "collection": "mens-new",
+            "title": "HIM",
+            "featured_product": "",
+            "cta_text": "View More",
+            "featured_collection": "mens-new",
+            "featured_collection_image": "shopify://shop_images/Ahh_Real_Monsters_-_Website_Banner_-_MobileRSVLTS.jpg",
+            "enable_gradient": true,
+            "logo_svg": "",
+            "featured_collection_header": "",
+            "featured_collection_text": "",
+            "featured_collection_cta_text": "Shop Collections"
+          }
+        },
+        "d03cc2dd-f8b5-4e60-b792-620a27f8aaee": {
+          "type": "collection",
+          "settings": {
+            "collection": "womens-short-sleeve-shirt",
+            "title": "HER",
+            "featured_product": "",
+            "cta_text": "View More",
+            "featured_collection": "womens-short-sleeve-shirt",
+            "featured_collection_image": "shopify://shop_images/disney-and-pixar-women-s-short-sleeve-shirt-disney100-disney-afternoon-women-s-kunuflex-short-sleeve-shirt-36094307172510.jpg",
+            "enable_gradient": true,
+            "logo_svg": "",
+            "featured_collection_header": "",
+            "featured_collection_text": "",
+            "featured_collection_cta_text": "Shop Collections"
+          }
+        },
+        "3f32058b-f42b-40ea-a070-5fa66453ff0b": {
+          "type": "collection",
+          "settings": {
+            "collection": "matching-sets",
+            "title": "THEM",
+            "featured_product": "",
+            "cta_text": "View More",
+            "featured_collection": "family-matching-sets",
+            "featured_collection_image": "shopify://shop_images/BBC_-_Bluey_-_Series_1_-_Website_-_Mobile_copy.jpg",
+            "enable_gradient": true,
+            "logo_svg": "",
+            "featured_collection_header": "",
+            "featured_collection_text": "",
+            "featured_collection_cta_text": "Shop Collections"
+          }
+        },
+        "ed1745a9-f940-41d5-85d5-010b927c29f4": {
+          "type": "collection",
+          "settings": {
+            "collection": "breakfast-balls",
+            "title": "GOLF LOVER",
+            "featured_product": "",
+            "cta_text": "View More",
+            "featured_collection": "breakfast-balls",
+            "featured_collection_image": "shopify://shop_images/532A7223.jpg",
+            "enable_gradient": true,
+            "logo_svg": "",
+            "featured_collection_header": "",
+            "featured_collection_text": "",
+            "featured_collection_cta_text": "Shop Collections"
+          }
+        }
+      },
+      "block_order": [
+        "b9efdfd3-3521-46c3-a333-5b267d306161",
+        "d03cc2dd-f8b5-4e60-b792-620a27f8aaee",
+        "3f32058b-f42b-40ea-a070-5fa66453ff0b",
+        "ed1745a9-f940-41d5-85d5-010b927c29f4"
+      ],
+      "settings": {
+        "title": "FIND GIFTS FOR",
+        "title_color": "#1c2e36",
+        "subtitle": "",
+        "subtitle_color": "#161515",
+        "hide_featured": true
+      }
+    },
+    "9afe87a3-8aeb-4bac-8d4a-38bc634d5d5f": {
+      "type": "Image-with-text-blocks",
+      "blocks": {
+        "template--16328676835486__9afe87a3-8aeb-4bac-8d4a-38bc634d5d5f-image-1": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Fandom-Icons_Disney-100.png",
+            "badge": "",
+            "collection": "disney",
+            "sub_title": "Disney Lover"
+          }
+        },
+        "template--16328676835486__9afe87a3-8aeb-4bac-8d4a-38bc634d5d5f-image-2": {
+          "type": "image",
+          "settings": {
+            "badge": "",
+            "collection": "marvel",
+            "sub_title": "Marvel Lover"
+          }
+        },
+        "bf9ff474-a54c-42e2-8edc-9a90188683f2": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Fandom-Icons_Harry-Potter_d35fd142-a78b-4fb5-91c9-d712550fb883.png",
+            "badge": "",
+            "collection": "harry-potter",
+            "sub_title": "Harry Potter Lover"
+          }
+        },
+        "643bf9ce-fe91-484c-bbf9-ec7f01d800a9": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Fandom-Icons_TMNT.png",
+            "badge": "",
+            "collection": "tmnt",
+            "sub_title": "TMNT Lover"
+          }
+        },
+        "d730a17a-6a0c-4fd1-afb8-548e2aad5a68": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Fandom-Icons_RSVLTS.png",
+            "badge": "",
+            "collection": "rsvlts",
+            "sub_title": "RSVLTS Lover"
+          }
+        },
+        "61bcba27-9f31-48cf-8153-61fb4d6c4a1b": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Fandom-Icons_Jurassic-Park_7aa4f3ed-39bf-4c49-ace3-e405faa0bc35.png",
+            "badge": "",
+            "collection": "jurassic-park",
+            "sub_title": "Jurassic Park Lover"
+          }
+        },
+        "d47fbb47-f68f-4125-91f3-582d2bb3e00d": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Fandom-Icons_Indiana-Jones.png",
+            "badge": "",
+            "collection": "indiana-jones",
+            "sub_title": "Indiana Jones Lover"
+          }
+        },
+        "bcf0b20b-8fb1-4f64-8c9e-3ae754bb649f": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Fandom-Icons_DC.png",
+            "badge": "",
+            "collection": "dc-comics",
+            "sub_title": "DC Lover"
+          }
+        }
+      },
+      "block_order": [
+        "template--16328676835486__9afe87a3-8aeb-4bac-8d4a-38bc634d5d5f-image-1",
+        "template--16328676835486__9afe87a3-8aeb-4bac-8d4a-38bc634d5d5f-image-2",
+        "bf9ff474-a54c-42e2-8edc-9a90188683f2",
+        "643bf9ce-fe91-484c-bbf9-ec7f01d800a9",
+        "d730a17a-6a0c-4fd1-afb8-548e2aad5a68",
+        "61bcba27-9f31-48cf-8153-61fb4d6c4a1b",
+        "d47fbb47-f68f-4125-91f3-582d2bb3e00d",
+        "bcf0b20b-8fb1-4f64-8c9e-3ae754bb649f"
+      ],
+      "settings": {
+        "title": "Shop by brand"
+      }
+    },
+    "013a03c8-0e90-49d2-b6f8-0b19470a77d7": {
+      "type": "image-with-text-blocks-mobile",
+      "blocks": {
+        "template--16328676835486__013a03c8-0e90-49d2-b6f8-0b19470a77d7-image-1": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Fandom-Icons_Disney-100.png",
+            "badge": "",
+            "collection": "disney",
+            "sub_title": "Disney Lover"
+          }
+        },
+        "template--16328676835486__013a03c8-0e90-49d2-b6f8-0b19470a77d7-image-2": {
+          "type": "image",
+          "settings": {
+            "badge": "",
+            "collection": "marvel",
+            "sub_title": "Marvel Lover"
+          }
+        },
+        "da03b5a8-be55-4c80-acd4-fbf4476bd04c": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Fandom-Icons_Harry-Potter_d35fd142-a78b-4fb5-91c9-d712550fb883.png",
+            "badge": "",
+            "collection": "harry-potter",
+            "sub_title": "Harry Potter Lover"
+          }
+        },
+        "2ff55d16-c5c4-4327-ab5a-e6625adea52b": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Fandom-Icons_TMNT.png",
+            "badge": "",
+            "collection": "tmnt",
+            "sub_title": "TMNT Lover"
+          }
+        },
+        "ad1870b1-bb88-44a3-9577-ec5bdcd969f0": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Fandom-Icons_RSVLTS.png",
+            "badge": "",
+            "collection": "rsvlts",
+            "sub_title": "RSVLTS Lover"
+          }
+        },
+        "2ccea403-cf71-433b-99ad-ed9f85b02e09": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Fandom-Icons_Jurassic-Park_7aa4f3ed-39bf-4c49-ace3-e405faa0bc35.png",
+            "badge": "",
+            "collection": "jurassic-park",
+            "sub_title": "JP Lover"
+          }
+        },
+        "d1581df9-914c-4147-bdf8-4db5ebdd724a": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Fandom-Icons_Indiana-Jones.png",
+            "badge": "",
+            "collection": "indiana-jones",
+            "sub_title": "Indiana Jones Lover"
+          }
+        },
+        "562020c9-7c23-472b-bb6e-9d66c6c161ee": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Fandom-Icons_DC.png",
+            "badge": "",
+            "collection": "dc-comics",
+            "sub_title": "DC Lover"
+          }
+        },
+        "3b5c369c-d280-4b6f-b1d2-2030478f45a6": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Spooky_Szn_Logo.png",
+            "badge": "",
+            "collection": "spooky-season",
+            "sub_title": "Spooky Lover"
+          }
+        }
+      },
+      "block_order": [
+        "template--16328676835486__013a03c8-0e90-49d2-b6f8-0b19470a77d7-image-1",
+        "template--16328676835486__013a03c8-0e90-49d2-b6f8-0b19470a77d7-image-2",
+        "da03b5a8-be55-4c80-acd4-fbf4476bd04c",
+        "2ff55d16-c5c4-4327-ab5a-e6625adea52b",
+        "ad1870b1-bb88-44a3-9577-ec5bdcd969f0",
+        "2ccea403-cf71-433b-99ad-ed9f85b02e09",
+        "d1581df9-914c-4147-bdf8-4db5ebdd724a",
+        "562020c9-7c23-472b-bb6e-9d66c6c161ee",
+        "3b5c369c-d280-4b6f-b1d2-2030478f45a6"
+      ],
+      "settings": {
+        "title": "Shop By Brand"
+      }
+    },
+    "c803e09b-47ee-4b80-80b5-534954248e90": {
+      "type": "instagram",
+      "settings": {
+        "title": "RSVLTS In The Wild",
+        "embed": "<script src=\"//foursixty.com/media/scripts/fs.slider.v2.5.js\" data-feed-id=\"rsvlts\" data-theme=\"slider_v2_5\" data-open-links-in-same-page=\"true\" data-connector-filter=\"31673\" data-cell-size=\"16.666%\"></script>\n<style>.fs-has-links { display:none; } .fs-wrapper { height:auto; } .fs-slider_v2_5  .fs-entry-container { height:0 !important;width:16.666%!important;padding-top:16.666%!important; } .fs-wrapper div.fs-text-container .fs-entry-title, div.fs-detail-title { font-family:Times New Roman, serif;font-style:normal;font-weight:normal;font-size:14px; } div.fs-text-container .fs-entry-date, div.fs-detail-container .fs-post-info, div.fs-wrapper div.fs-has-links::after, .fs-text-product, .fs-overlink-text { font-family:Helvetica Neue, Helvetica, Arial, sans-serif;font-style:normal;font-weight:normal;font-size:14px; } .fs-slider-next-button, .fs-slider-prev-button { opacity:1; } .fs-wrapper { margin:auto;width:calc(100% - 120px); } .fs-wrapper div.fs-text-container * { color:#ffffff; } .fs-wrapper div.fs-text-container { background-color:rgba(0,0,0,0.01);margin:0px; } div.fs-entry-date { display:none; } div.fs-service-icon { display:none; } div.fs-entry-title { display:none; } .fs-slider_v2_5 .fs-wrapper div.fs-timeline-entry { margin:1px; } </style>"
+      }
+    },
+    "30a34e66-76ef-460a-ace8-fb359948dbe9": {
+      "type": "banner",
+      "settings": {
+        "top_title": "",
+        "mobile_bg": false,
+        "video": "",
+        "image_mobile": "shopify://shop_images/RSVLTS_-_Holiday_2023_-_Last_Call_Desktop.jpg",
+        "image_desktop": "shopify://shop_images/RSVLTS_-_Holiday_2023_-_Last_Call_Desktop.jpg",
+        "gradient": false,
+        "image_legal": "",
+        "mobile_content_x_alignment": "items-center",
+        "mobile_content_y_alignment": "justify-center",
+        "mobile_text_alignment": "text-right",
+        "desktop_content_x_alignment": "items-center",
+        "desktop_content_y_alignment": "justify-center",
+        "desktop_text_alignment": "text-right",
+        "mask": false,
+        "secondary": false,
+        "background_color": "",
+        "title": "",
+        "title_color": "#000000",
+        "cta_url": "",
+        "cta_text": "",
+        "cta_color": "",
+        "cta_color_background": "",
+        "cta_color_hover": "",
+        "cta_color_background_hover": "",
+        "cta_off_mobile": false,
+        "cta_off_desktop": false,
+        "text": "",
+        "text_color": "#000000"
+      }
+    },
+    "4cf8bedd-a433-405f-bd07-5e035b83a86a": {
+      "type": "instagram",
+      "settings": {
+        "title": "xmas Shipping Cutoff",
+        "embed": "<div align=\"center\">\n        <img src=\"https://gifcdn.com/d9m6opjib9i6cr32e1p.gif\" alt=\"mailtimers.com\">\n    </div>"
+      }
+    }
+  },
+  "order": [
+    "227c8d2e-9127-4495-8d60-aab861c982a8",
+    "main",
+    "b425f6dd-42ba-4d2c-a32e-c84b8cae3fa3",
+    "fe1db22b-5dac-4d87-9e5f-8013af04bfb2",
+    "84f69201-491d-41d9-8ff1-2a9f898a8e51",
+    "instagram_yiN69U",
+    "9f387c2d-1391-4c65-9d85-238c3ddbc12c",
+    "9afe87a3-8aeb-4bac-8d4a-38bc634d5d5f",
+    "013a03c8-0e90-49d2-b6f8-0b19470a77d7",
+    "c803e09b-47ee-4b80-80b5-534954248e90",
+    "30a34e66-76ef-460a-ace8-fb359948dbe9",
+    "4cf8bedd-a433-405f-bd07-5e035b83a86a"
+  ]
+}

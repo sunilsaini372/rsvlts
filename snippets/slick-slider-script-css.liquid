@@ -1,0 +1,162 @@
+<style>
+  .cs-collection-carousel .slick-dots li button {
+    width: 10px;
+    height: 10px;
+    border: 1px solid #000;
+    display: inline-block;
+    padding: 0;
+    border-radius: 100%;
+    margin: 0 4px;
+}
+  .cs-collection-carousel .slick-dots li.slick-active button {
+    background-color: #000;
+}
+  
+  .cs-collection-carousel .slick-dots li {
+    width: unset;
+    height: unset;
+    margin: 0;
+}
+  .cs-collection-carousel .slick-dots li button:before {
+    display: none;
+}
+ 
+  
+ .cs-collection-carousel button.slick-arrow {
+    background-image: url(https://cdn.shopify.com/s/files/1/0069/7692/files/arrow.svg?v=1725990174);
+    width: 34px;
+    height: 34px;
+    background-size: cover;
+    top: 37%;
+}
+  .cs-collection-carousel button.slick-arrow:before {
+     display: none;
+  }
+  .cs-collection-carousel button.slick-prev {
+    rotate: -90deg;
+}
+   .cs-collection-carousel button.slick-next {
+    rotate: 90deg;
+}
+  .cs-collection-carousel button.slick-disabled {
+    opacity: 0.2;
+    cursor: no-drop;
+}
+
+
+
+
+
+ .cs-collection-carousel-rec .slick-dots li button {
+    width: 10px;
+    height: 10px;
+    border: 1px solid #000;
+    display: inline-block;
+    padding: 0;
+    border-radius: 100%;
+    margin: 0 4px;
+}
+  .cs-collection-carousel-rec .slick-dots li.slick-active button {
+    background-color: #000;
+}
+  
+  .cs-collection-carousel-rec .slick-dots li {
+    width: unset;
+    height: unset;
+    margin: 0;
+}
+  .cs-collection-carousel-rec .slick-dots li button:before {
+    display: none;
+}
+ 
+  
+ .cs-collection-carousel-rec button.slick-arrow {
+    background-image: url(https://cdn.shopify.com/s/files/1/0069/7692/files/arrow.svg?v=1725990174);
+    width: 34px;
+    height: 34px;
+    background-size: cover;
+    top: 37%;
+}
+  .cs-collection-carousel-rec button.slick-arrow:before {
+     display: none;
+  }
+  .cs-collection-carousel-rec button.slick-prev {
+    rotate: -90deg;
+}
+   .cs-collection-carousel-rec button.slick-next {
+    rotate: 90deg;
+}
+  .cs-collection-carousel-rec button.slick-disabled {
+    opacity: 0.2;
+    cursor: no-drop;
+}
+
+</style>
+<script>
+
+  $( document ).ready(function() {
+      var a = jQuery('.cs-slider-title-custom').text();
+      {% if product %}
+      {% else %}
+      jQuery('.cs-collection-title-data').text(a);
+      {% endif %}
+  });
+  
+var intervalId1 = setInterval(function() {
+  
+  if ($(".cs-collection-carousel").length && !$(".cs-collection-carousel").hasClass('slick-initialized')) {
+    $(".cs-collection-carousel").slick({
+      slidesToShow: 4,
+      infinite: false,
+      slidesToScroll: 1,
+      autoplay: false,
+      autoplaySpeed: 2000,
+      arrows: false,
+      dots: true,
+      responsive: [
+        {
+          breakpoint: 950,
+          settings: {
+            slidesToShow: 2,
+            arrows: false,
+            slidesToScroll: 1
+          }
+        }
+      ]
+    });
+    console.log('First carousel initialized');
+    clearInterval(intervalId1);  // Clear the interval after it runs once
+  }
+},10); 
+var intervalId2 = setInterval(function() {
+  if ($('.cs-collection-carousel-rec-show').length) {
+    $('.cs-collection-carousel-rec-show').show();
+    
+    // Initialize the second carousel
+    if ($(".cs-collection-carousel-rec").length && !$(".cs-collection-carousel-rec").hasClass('slick-initialized')) {
+      $(".cs-collection-carousel-rec").slick({
+        slidesToShow: 4,
+        infinite: false,
+        slidesToScroll: 1,
+        autoplay: false,
+        autoplaySpeed: 2000,
+        arrows: false,
+        dots: true,
+        responsive: [
+          {
+            breakpoint: 950,
+            settings: {
+              slidesToShow: 2,
+              arrows: false,
+              slidesToScroll: 1
+            }
+          }
+        ]
+      });
+      console.log('Second carousel initialized');
+      clearInterval(intervalId2);  // Clear the interval after it runs once
+    }
+  }
+},10); 
+
+</script>

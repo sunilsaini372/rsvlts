@@ -1,0 +1,160 @@
+<section id="account-orders" class="account-anchor hidden mt-20 tabletl:mt-8" js-account-anchor>
+  {%- paginate customer.orders by 20 -%}
+    <div class="account-orders__heading h4 hidden tabletl:block tabletl:mb-16">ORDERS</div>
+    {%- if customer.orders.size > 0 -%}
+    {%- for order in customer.orders -%}
+      <s-accordion data-manual-collapse="false" class="account-order__accordion block mb-8 tabletl:my-12" js-accordion>
+        <div class="accordion-item border border-black p-8 tabletp:px-16" js-accordion-item>
+          <button class="accordion-header w-full text-left text-12 flex items-center" aria-expanded="false" aria-controls="accordion-content" js-accordion-header>
+            <div class="account-order__info flex-1 flex flex-wrap tabletp:justify-between">
+              <span class="mr-16 my-4">Order <span class="font-700">{{ order.name }}</span></span>
+              <span class="mr-16 my-4">Purchased on  <span class="font-700">{{ order.created_at | date: "%m/%d/%Y" }}</span></span>
+              <a href="{{ order.order_status_url }}" class="mr-16 my-4 underline tabletp:order-5 focus:no-underline desktop:hover:no-underline" target="_blank">Track<span  class="hidden tabletp:inline"> Your</span> Order</a>
+              <span class="mr-16 my-4 tabletp:order-4">Status <span class="font-700">{{ order.fulfillment_status_label }}</span></span>
+              <span class="my-4 tabletp:order-3">{{ order.total_price | money }}</span>
+            </div>
+            <div class="account-order__btn-icon w-12 ml-16 tabletp:ml-32">
+              <div class="account-order__btn-icon--plus">{% render 'icon-plus' %}</div>
+              <div class="account-order__btn-icon--minus">{% render 'icon-minus' %}</div>
+            </div>
+          </button>
+          <div id="accordion-content" class="accordion-content hidden pt-12 tabletp:pt-16" aria-hidden="true" js-accordion-content>
+            <div class="account-order__info--details pb-8 border-b border-gray tabletp:flex tabletp:justify-between">
+              <div class="account-order__general-info tabletp:flex tabletp:flex-col tabletp:order-2 tabletp:mr-[56px]">
+                <div class="account-order__shipping flex flex-wrap tabletp:flex-col">
+                  <span class="account-order__carrier mr-32"><span class="font-700">Carrier: </span>{{ order.line_items[0].fulfillment.tracking_company }}</span>
+                  <span class="account-order__tracking"><span class="font-700">Tracking#: </span>{{ order.line_items[0].fulfillment.tracking_number }}</span>
+                </div>
+                <p class="account-order__address-label font-700 mt-24 tabletp:mt-0">Shipped to</p>
+                <p class="account-order__address">
+                  {{order.shipping_address.first_name}} {{order.shipping_address.last_name}}<br>
+                  {%- if order.shipping_address.company != blank -%}{{order.shipping_address.company}}<br>{%- endif -%}
+                  {{order.shipping_address.address1}}<br>
+                  {%- if order.shipping_address.address2 != blank -%}{{order.shipping_address.address2}}<br>{%- endif -%}
+                  {{order.shipping_address.city}}, {{order.shipping_address.province_code}} {{order.shipping_address.zip}}<br>
+                  {{order.shipping_address.country}}<br>
+                </p>
+              </div>
+              <div class="account-order__item-info-wrapper mt-16 tabletp:order-1 tabletp:mt-0 tabletp:mr-36">
+                {%- for line_item in order.line_items -%}
+                  <div class="account-order__item-info flex mb-16">
+                    <div class="account-order__item-img w-[100px]">
+                      {% render 'lazy-image', image: line_item.image %}
+                    </div>
+                    <div class="account-order__item-details ml-16 flex-1">
+                      {%- if line_item.product.url != blank -%}
+                        <a href="{{ line_item.product.url }}" class="account-order__item-title block text-16 font-700 focus:text-blue-light desktop:hover:text-blue-light">{{ line_item.title }}</a>
+                      {%- else -%}
+                        <p class="account-order__item-title text-16 font-700">{{ line_item.title }}</p>
+                      {%- endif -%}
+                      {%- assign property_size = line_item.properties | size -%}
+
+                      {%- unless line_item.selling_plan_allocation == nil and property_size == 0 -%}
+                        <div class="account-order-item__properties">
+                          {%- unless line_item.product.has_only_default_variant -%}
+                            <span>{{ line_item.variant.title }}</span>
+                          {%- endunless -%}
+                          {%- unless line_item.selling_plan_allocation == nil -%}
+                            <span>{{ line_item.selling_plan_allocation.selling_plan.name }}</span>
+                          {%- endunless -%}
+                          {%- if property_size != 0 -%}
+                            {%- for property in line_item.properties -%}
+                              {% assign property_first_char = property.first | slice: 0 %}
+                              {%- if property.last != blank and property_first_char != '_' -%}
+                                <span>
+                                  {{ property.first }}:&nbsp;
+                                  {%- if property.last contains '/uploads/' -%}
+                                    <a href="{{ property.last }}">{{ property.last | split: '/' | last }}</a>
+                                  {%- else -%}
+                                    {{ property.last }}
+                                  {%- endif -%}
+                                </span>
+                              {%- endif -%}
+                            {%- endfor -%}
+                          {%- endif -%}
+                        </div>
+                      {%- endunless -%}
+
+                      {%- if line_item.line_level_discount_allocations != blank -%}
+                        <ul role="list" aria-label="Discounts" class="account-order__item-discount">
+                          {%- for discount_allocation in line_item.line_level_discount_allocations -%}
+                            <li>{{- discount_allocation.discount_application.title }} (-{{ discount_allocation.amount | money -}})</li>
+                          {%- endfor -%}
+                        </ul>
+                      {%- endif -%}
+                      
+                      {%- if line_item.original_price != line_item.final_price or line_item.unit_price_measurement -%}
+                        {%- if line_item.original_price != line_item.final_price -%}
+                          <s>{{ line_item.original_price | money }}</s>
+                          <span>{{ line_item.final_price | money }}</span>
+                        {%- else -%}
+                          <span>{{ line_item.original_price | money }}</span>
+                        {%- endif -%}
+                        {%- if line_item.unit_price_measurement -%}
+                          <span>
+                            {%- capture unit_price_separator -%}
+                              <span aria-hidden="true">/</span>
+                            {%- endcapture -%}
+                            {%- capture unit_price_base_unit -%}
+                              {%- if line_item.unit_price_measurement.reference_value != 1 -%}
+                                {{- line_item.unit_price_measurement.reference_value -}}
+                              {%- endif -%}
+                              {{ line_item.unit_price_measurement.reference_unit }}
+                            {%- endcapture -%}
+                            <span data-unit-price>{{ line_item.unit_price | money }}</span>{{- unit_price_separator -}}{{- unit_price_base_unit -}}
+                          </span>
+                        {%- endif -%}
+                      {%- else -%}
+                        <span>{{ line_item.final_price | money }}</span>
+                      {%- endif -%}
+
+                      <p class="account-order__item-qty">Qty: {{ line_item.quantity }}</p>
+                    </div>
+                  </div>
+                {%- endfor -%}
+              </div>
+            </div>
+            <div class="account-order__info--additional">
+              <div class="account-order__additional-heading text-16 font-700 py-16">Additional Details</div>
+              <div class="account-order__additional-wrapper tabletp:flex tabletp:justify-between">
+                <div class="account-order__billing px-24 tabletp:flex tabletp:flex-col tabletp:px-0">
+                  <span class="account-order__billing-address mr-16"><span class="font-700">Billing: </span>{{order.billing_address.city}}, {{order.billing_address.province_code}}</span>
+                  {%- for transaction in order.transactions -%}
+                    <span class="account-order__billing-pmt"><span class="font-700">Payment: </span> {{ transaction.payment_details.credit_card_company }}test</span>
+                  {%- endfor -%}
+                </div>
+                
+                <div class="account-order__prices px-24 pt-16 pb-8 tabletp:px-0 tabletp:pt-0 tabletp:min-w-[250px] tabletp:mr-[56px]">
+                  <div class="account-order__subtotal flex justify-between"><span class="mr-40">Your Items</span><span>{{ order.line_items_subtotal_price | money }}</span></div>
+                  
+                  {%- for shipping_method in order.shipping_methods -%}
+                    <div class="account-order__shipping-price flex justify-between"><span class="mr-40">Shipping: {{ shipping_method.title }}</span><span>{{ shipping_method.price | money }}</span></div>
+                  {%- endfor -%}
+
+                  {%- if order.cart_level_discount_applications != blank -%}
+                    {%- for discount_application in order.cart_level_discount_applications -%}
+                      <div class="account-order__discounts flex justify-between"><span class="mr-40">Discounts: {{ discount_application.title }}</span><span>-{{ discount_application.total_allocated_amount | money }}</span></div>
+                    {%- endfor -%}
+                  {%- endif -%}
+                  
+                  {%- for tax_line in order.tax_lines -%}
+                    <div class="account-order__tax flex justify-between">
+                      <span class="mr-40">Sales Tax: {{ tax_line.title }} - {{ tax_line.rate | times: 100 }}%</span>
+                      <span data-label="Tax: {{ tax_line.title }} - {{ tax_line.rate | times: 100 }}%">{{ tax_line.price | money }}</span>
+                    </div>
+                  {%- endfor -%}
+                  
+                  <div class="account-order__total flex justify-between border-t border-gray pt-8 mt-8 font-700"><span class="mr-40">Order Total</span><span>{{ order.total_price | money }}</span></div>
+                </div>
+              </div>
+            </div>
+            
+          </div>
+        </div>
+      </s-accordion>
+      {%- endfor -%}
+    {%- else -%}
+      <p>You have not yet placed any orders.</p>
+    {%- endif -%}
+  {%- endpaginate -%}
+</section>

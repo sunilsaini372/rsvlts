@@ -1,0 +1,31 @@
+{%- paginate blog.articles by 12 -%}
+  <section class="blog-posts px-16 pb-32">
+    <form action="{{ routes.search_url }}" class="blog-posts__search py-24 tabletl:py-32 flex">
+      <input type="hidden" name="type" value="article" />
+      <input type="text"
+        placeholder="SEARCH RSVLTS JOURNAL"
+        name="q"
+        value="{{ search.terms | escape }}"
+        class="form__element mr-8"
+      >
+      <input type="submit" value="SUBMIT" class="btn btn--gray-dark leading-[1] py-4 px-32">
+    </form>
+    <ul class="blog-posts__grid grid grid-cols-2 gap-16 tabletp:grid-cols-3 tabletl:gap-20 mb-32 tabletl:mb-40">
+      {%- for article in blog.articles -%}
+        <li class="blog-grid__article relative overflow-hidden">
+          {%- render 'article-card', article: article, tag: article.tags[0] -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+    
+    {%- if paginate.pages > 1 -%}
+      {%- render 'pagination', paginate: paginate -%}
+    {%- endif -%}
+  </section>
+{%- endpaginate -%}
+
+{% schema %}
+{
+  "name": "Blog Posts"
+}
+{% endschema %}

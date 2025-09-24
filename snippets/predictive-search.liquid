@@ -1,0 +1,30 @@
+<predictive-search class="relative w-full mr-16">
+    <form action="{{ routes.search_url }}" method="get" role="search" class="w-full relative flex flex-row flex-wrap items-center">
+      <div class="search-form__container flex bg-gray-light px-12 w-full">
+        <label for="header-search" class="header-search__icon inline-block w-24 text-white my-auto">
+         {% render 'icon-search' %}
+        </label>
+        <input
+          id="header-search"
+          class="px-16 py-8 bg-gray-light h-44 w-full text-blue-dark"
+          type="search"
+          name="q"
+          value="{{ search.terms | escape }}"
+          {%- if settings.predictive_search_enabled -%}
+            role="combobox"
+            aria-expanded="false"
+            aria-owns="predictive-search-results-list"
+            aria-controls="predictive-search-results-list"
+            aria-haspopup="listbox"
+            aria-autocomplete="list"
+            autocorrect="off"
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+          {%- endif -%}
+        >
+        <input name="options[prefix]" type="hidden" value="last">
+      </div>
+      <div class="hidden w-full top-72" tabindex="-1" js-predictive-search></div>
+    </form>
+  </predictive-search>

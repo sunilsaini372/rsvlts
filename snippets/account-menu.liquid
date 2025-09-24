@@ -1,0 +1,31 @@
+<div class="account-menu tabletl:sticky tabletl:top-[60px]">
+  <div class="account-menu__heading h3 text-center pb-8 border-b border-transparent tabletl:border-gray tabletl:text-left">Account Details</div>
+  
+  <select class="account-menu__select--mobile form__select w-full text-black tabletl:hidden" js-account-select>
+    {% for link in linklists[settings.account_menu].links %}
+      {% if link.url contains "addresses" %}
+        {% assign option_id = link.url | replace: '/account/addresses/#', '' %}
+      {% else %}
+        {% assign option_id = link.url | replace: '/account/#', '' %}
+      {% endif %}
+    
+      <option id="option-{{ option_id }}" class="account-menu__option--mobile" value="{{ link.url }}" js-account-select-option>
+        {{ link.title }}
+      </option>
+    {% endfor %}
+  </select>
+  
+  <div class="account-menu--desktop hidden text-gray tabletl:block">
+    {% for link in linklists[settings.account_menu].links %}
+      {% if link.url contains "addresses" %}
+        {% assign link_id = link.url | replace: '/account/addresses/#', '' %}
+      {% else %}
+        {% assign link_id = link.url | replace: '/account/#', '' %}
+      {% endif %}
+      
+      <a id="link-{{ link_id }}" class="account-menu__link-desktop block p-8 border-b border-gray focus:border-blue-dark focus:text-blue-dark desktop:hover:border-blue-dark desktop:hover:text-blue-dark transition" href="{{ link.url }}" js-account-link>
+        {{ link.title }}
+      </a>
+    {% endfor %}
+  </div>
+</div>

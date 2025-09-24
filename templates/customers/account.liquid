@@ -1,0 +1,16 @@
+<customer-account mmmmm>
+  <div class="account account--dashboard w-full px-16 py-20 tabletl:py-28 tabletl:flex max-w-screen-widescreen mx-auto">
+    <div class="account-menu__wrapper tabletl:w-[200px]">
+      {% render 'account-menu' %}
+    </div>
+    <div class="account__sections-wrapper tabletl:flex-1 tabletl:ml-32">
+      {% render 'account-orders' %}
+      {% render 'account-favorites' %}
+      {% render 'account-status' %}
+    </div>
+  </div>
+  <div class="w-full px-16 py-20">
+    {% section 'recently_view' %}
+  </div>
+  
+</customer-account>

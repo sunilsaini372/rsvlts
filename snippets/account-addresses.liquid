@@ -1,0 +1,58 @@
+<section id="account-addresses" class="account-addresses__saved account-anchor mt-20 tabletl:mt-8" js-account-anchor>
+  <div class="account-addresses__heading h4 hidden tabletl:block tabletl:mb-16">ADDRESSES</div>
+  <div class="account-addresses__grid grid grid-cols-1 gap-16 tabletp:grid-cols-2">
+    {%- if customer.default_address -%}
+      {%- assign address = customer.default_address -%}
+      <div class="account-addresses__card--default p-8 border border-black">
+        <address data-address-id="{{address.id}}">
+          <div class="account-addresses__card-heading flex justify-between items-center mb-8">
+            <div class="flex items-center">
+              <div class="account-addresses__icon w-32 mr-12">{% render 'icon-location' %}</div>
+              <span class="account-addresses__subtitle">Default Address</span>
+            </div>
+            <div class="account-addresses__btns-container mr-12">
+              <button class="account-addresses__btn desktop:hover:underline focus:underline" data-form="{{address.id}}" js-edit-address>Update</button>
+              <span>⎮</span>
+              <button class="account-addresses__btn desktop:hover:underline focus:underline" data-target="{{address.url}}" js-delete-address>Delete</button>
+            </div>
+          </div>
+          <div class="account-addresses__address">
+            {{address.first_name}} {{address.last_name}}<br>
+            {%- if address.company != blank -%}{{address.company}}<br>{%- endif -%}
+            {{address.address1}}<br>
+            {%- if address.address2 != blank -%}{{address.address2}}<br>{%- endif -%}
+            {{address.city}}, {{address.province_code}} {{address.zip}}<br>
+            {{address.country}}
+          </div>
+        </address>
+      </div>
+    {%- endif -%}
+    {% for address in customer.addresses %}
+      {% unless address == customer.default_address %}
+        <div class="account-addresses__card--additional p-8 border border-black">
+          <address data-address-id="{{address.id}}">
+            <div class="account-addresses__card-heading flex justify-between items-center mb-8">
+              <div class="flex items-center">
+                <div class="account-addresses__icon w-32 mr-12">{% render 'icon-location' %}</div>
+                <span class="account-addresses__subtitle">Previous</span>
+              </div>
+              <div class="account-addresses__btns-container mr-12">
+                <button class="account-addresses__btn desktop:hover:underline focus:underline" data-form="{{address.id}}" js-edit-address>Update</button>
+                <span>⎮</span>
+                <button class="account-addresses__btn desktop:hover:underline focus:underline" data-target="{{address.url}}" js-delete-address>Delete</button>
+              </div>
+            </div>
+            <div class="account-addresses__address">
+              {{address.first_name}} {{address.last_name}}<br>
+              {%- if address.company != blank -%}{{address.company}}<br>{%- endif -%}
+              {{address.address1}}<br>
+              {%- if address.address2 != blank -%}{{address.address2}}<br>{%- endif -%}
+              {{address.city}}, {{address.province_code}} {{address.zip}}<br>
+              {{address.country}}
+            </div>
+          </address>
+        </div>
+      {% endunless %}
+    {% endfor %}
+  </div>
+</section>

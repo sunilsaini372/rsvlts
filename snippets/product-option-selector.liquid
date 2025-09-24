@@ -1,0 +1,284 @@
+{%- comment -%}
+ * snippet: product-option-selector.liquid 
+ * ---------------------------------------
+ * Snippet for rendering <product-options> component markup.
+ *
+ * Feel free to add case statements and new type parameters as needed. Just
+ * make sure each input has [js-product-option-selector] and data-index="option{{option.position}}"
+ *
+ * @param {Object} option - required product options with values
+ * @param {String} type - required, must be one of ['select', 'swatch']. 
+ *                        This dictates if the option will be rendered as a
+ *                        select dropdown, a radio/swatch 
+ *
+ * @param {Number} section_id - optional, recommended to pass in. This helps avoid
+ *                              redundant id issues, that can cause weird bugs
+ * @param {Number} product_id - optional, recommended to pass in. This helps avoid
+ *                              redundant id issues, that can cause weird bugs
+ * @usage
+    {% render 'product-option-selector'
+      option: option
+      type: 'swatch'
+      section_id: section.id
+      product_id: product.id
+    %}
+{%- endcomment -%}
+
+         <script>
+  // // Ensure the function is defined
+  // function setProductVariants(variants) {
+  //   console.log('Product Variants:', variants);
+  //   // Your logic to handle variants
+  // }
+
+  // // Ensure the product object is available
+  // var variantJsonData = {{ product.variants | json }};
+  // setProductVariants(variantJsonData);
+</script>
+{% comment %}
+{% for variant in product.variants %}
+  
+  <div style="display: none;"  class="check_variant_qty" var_qty="{{ variant.inventory_quantity }}" vartitle="{{ variant.title }}">
+    {{ variant.title }} Inventory: {{ variant.inventory_quantity }}
+    {% for option in variant.options %}
+      <div class="variant_option" option_value="{{ option }}" inventory="{{ variant.inventory_quantity }}">
+        Option: {{ option }}, Inventory: {{ variant.inventory_quantity }}
+      </div>
+    {% endfor %}
+    <br><br>
+  </div>
+{% endfor %}
+{% endcomment %}
+{% case type %}
+  {% when 'select' %}
+    <div class="product-option ">
+      {% capture input_id %}option-{{ option.name }}-{{ section.id }}-{{ product.id }}{% endcapture %}
+      <label for="{{ input_id }}">
+        {{ option.name }}
+      </label>
+
+      <select
+        id="{{ input_id }}"
+        js-product-option-selector
+        data-index="option{{ option.position }}">
+        {% for value in option.values %}
+          <option
+            value="{{ value | escape }}"
+            {% if option.selected_value == value %}selected="selected"{% endif %}>
+              {{ value }}
+          </option>
+        {% endfor %}
+      </select>
+    </div>
+  
+ 
+
+
+      {% when 'swatch' %}
+    
+    <div class="product-option py-16 {% if option.name == 'Color' %}order-1{% else %}order-2{% endif %}">
+      <div class="product-option__swatch product-swatch relative">
+
+        {% if option.name == 'Color_' %}
+        <div class="product_color w-full flex items-center">
+          <h4 class="product-swatch-colors__header text-blue">{{ option.name }}</h4>
+          <span class="product-swatch-colors__selected ml-8"></span>
+        </div>
+          
+          <div class="product-swatch-colors__container pt-28 flex flex-wrap gap-y-8">
+            {% for value in option.values %}
+              {% capture input_id %}swatch-{{ value | handleize }}-{{ section_id }}-{{ product.id }}{% endcapture %}
+              {% capture radio_name %}swatch-{{ option.name | handleize}}-{{ section_id }}-{{ product.id }}{% endcapture %}
+              <div class="product-swatch__color-group pr-8 ">
+                <input 
+                  class="color-swatch hidden"
+                  id="{{ input_id }}"
+                  type="radio" 
+                  name="{{ radio_name }}"
+                  value="{{ value }}" 
+                  {% if option.selected_value == value %} checked="checked" {% endif %}
+                  data-index="option{{ option.position }}" 
+                  js-product-option-selector>
+
+                  <label 
+                  for="{{ input_id }}"
+                  aria-label="{{value}}"
+                  title="{{value}}"
+                    label_data-index="option{{ option.position }}"
+                  class="product-swatch__color-label block w-28 h-28 p-20 border border-gray-dark text-gray-dark rounded-full whitespace-nowrap hover:cursor-pointer"
+                  style="background-color: {{ value | handle }}; background-image: url({{ value | handle | append: '.png' | file_img_url: '1024x768' }}); background-size: cover;">
+                </label>
+              </div>
+            {% endfor %}
+          </div>
+          
+        {% else %}
+          <h4 class="product-swatch__header text-blue">{{ option.name }}</h4>
+          {% if option.name == 'Size' %}
+          <!-- {% render 'size-guide', product:product %} -->
+        {% endif %}
+          <div class="product-swatch__container pt-8 desktop:pt-28 flex flex-wrap gap-y-8">
+            {% if template == 'product.gift-card-product' %}
+            {% comment %}
+            <select class="fixed-form__select hidden" js-product-fixed-select>
+              {% for value in option.values %}
+                {% capture input_id %}swatch-{{ value }}-{{ section.id }}-{{ product.id }}{% endcapture %}
+                <option id="{{ input_id }}" value="{{ value }}" {% if option.selected_value == value %} checked="checked" {% endif %}>
+                  {{ value }}
+                </option>
+              {% endfor %}
+            </select>
+            {% endcomment %}
+           
+            
+            {% for value in option.values %}
+  {% capture input_id %}swatch-{{ value }}-{{ section.id }}-{{ product.id }}{% endcapture %}
+  {% capture radio_name %}swatch-{{ option.name }}-{{ section.id }}-{{ product.id }}{% endcapture %}
+  {%- capture option_image -%}
+  {%- for variant in product.variants -%}
+    {%- if variant.title contains value -%}
+      {%- assign selected_variant = variant.image -%}
+      {{- selected_variant | img_url: 'master' -}}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- endcapture -%}  
+
+  {% assign variant_price = '' %}
+  {% for variant in product.variants %}
+    {% if variant.option1 == value or variant.option2 == value or variant.option3 == value %}
+      {% assign variant_price = variant.price %}
+      {% break %}
+    {% endif %}
+  {% endfor %}
+
+
+
+
+  <div class="product-swatch__group pr-8" option_image="{{- option_image -}}">
+
+    <input {{  }}
+      class="product-swatch__input hidden"
+      id="{{ input_id }}"
+      type="radio" 
+      name="{{ radio_name }}"
+      value="{{ value }}" 
+      {% if option.selected_value == value %} checked="checked" {% endif %}
+      data-index="option{{ option.position }}" 
+      js-product-swatch-input
+
+      js-product-option-selector>
+      {% assign sold_out = false %}
+      {% for variant in product.variants %}
+        {% if variant.title contains value %}
+          {% if variant.available == false or presale == false and variant.inventory_quantity < 1 and variant.available == true %}
+            {% if variant.inventory_policy == "deny" %}
+              {% assign sold_out = true %}
+            {% endif %}
+          {% endif %}
+          {% break %}
+        {% endif %}
+      {% endfor %}
+
+      <label money="{{ variant_price | money_with_currency }}"
+      for="{{ input_id }}"
+      aria-label="{{ value }}"
+      title="{{ value }}"
+      label_data-index="option{{ option.position }}"  
+      class="product-swatch__label min-w-[66px] text-center relative block py-12 px-20 border rounded-sm whitespace-nowrap hover:cursor-pointer {% if sold_out %}swatch__soldout border-gray-medium text-gray-medium{% else %}border-gray-dark text-gray-dark{% endif %}">
+      {% comment %}{{ value }}{% endcomment %} {{ variant_price | money }}
+    </label>
+  </div>
+{% endfor %}
+{% else %}
+
+
+             
+            {% for value in option.values %}
+              {% capture input_id %}swatch-{{ value }}-{{ section.id }}-{{ product.id }}{% endcapture %}
+              {% capture radio_name %}swatch-{{ option.name }}-{{ section.id }}-{{ product.id }}{% endcapture %}
+                    {%- capture option_image -%}
+                    {%- for variant in product.variants -%}
+                      {%- if variant.title == value -%}
+                        {%- assign selected_variant = variant.image -%}
+                        {{- selected_variant | img_url: 'master' -}}
+                      {%- endif -%}
+                    {%- endfor -%}
+                    {%- endcapture -%}  
+              
+              {% assign selected_variant = product.selected_variant %}
+  {% for variant in product.variants %}
+    {% if variant.title contains value and variant.image %}
+      {% assign selected_variant = variant %}
+    {% endif %}
+    {{ variants.featured_image.src}}
+  {% endfor %}
+
+             
+
+
+             
+              {% comment %}
+              {% for variant in product.variants %}
+    <h1>{{ value }}</h1>
+    {{ variant.id }}<br>
+    {{ variant.sku }}<br>
+    {{ variant.title }}<br>
+    {{ variant.inventory_quantity }}<br>
+    {{ variant.price | divided_by: 100 }}<br>
+    {{ variant.featured_image.src | img_url: 'master' }}          
+{% endfor %}
+           {% endcomment %}   
+              <div  class="product-swatch__group pr-8 {% unless option.name == 'Color' %}product-swatch__group_not_color {% endunless %} {% if option.name == 'Color' %}product-swatch__group_color {% endif %}" option_image="{{- option_image -}}" option-imagr_url="{{ selected_variant.image.src | img_url }}" option_val="{{ value }}">
+
+                <input 
+                  class="product-swatch__input hidden"
+                  id="{{ input_id }}"
+                  type="radio" 
+                  name="{{ radio_name }}"
+                  value="{{ value }}" 
+                  {% if option.selected_value == value %} checked="checked" {% endif %}
+                  data-index="option{{ option.position }}" 
+                  js-product-swatch-input
+
+                  js-product-option-selector>
+                  {% assign sold_out = false %}
+                  {% assign inventryOption = -1 %}
+                  {% for variant in product.variants %}
+
+                    
+                    {% if variant.title == value %}
+                      {% if variant.available == false or presale == false and variant.inventory_quantity < 1 and variant.available == true %}
+                        {% if variant.inventory_policy == "deny" %}
+                          {% assign sold_out = true %}
+                             {% assign sold_out = true %}
+                        {% endif %}
+                      {% endif %}
+                    
+                      
+                   
+                      {% break %}
+                    {% endif %}
+                  {% endfor %}
+
+                  <label mmmm qty="{{ sold_out }}"
+                  for="{{ input_id }}"
+                  aria-label="{{value}}"
+                  title="{{value}}"
+                    label_data-index="option{{ option.position }}"
+                  class="product-swatch__label  min-w-[66px] text-center relative block py-12 px-20 border rounded-sm whitespace-nowrap hover:cursor-pointer {% if sold_out %}swatch__soldout border-gray-medium text-gray-medium{% else %}border-gray-dark text-gray-dark{% endif %}">
+                  {{ value }} {{ value.price }}
+                </label>
+              </div>
+            {% endfor %}
+
+            {% endif %}
+          </div>
+
+        {% endif %}
+        </div>
+      
+    </div>
+{% endcase %}
+
+
+

@@ -1,0 +1,71 @@
+<section id="account-newaddress" class="account-addresses__create account-anchor hidden mt-20 tabletl:mt-8" js-account-anchor>
+  <div class="account-newaddress__heading h4 hidden tabletl:block tabletl:mb-16">PERSONAL DATA</div>
+  {%- form 'customer_address', customer.new_address, aria-labelledBy: 'AddressNewHeading' -%}
+    {%- if form.errors -%}
+      <ul class="form__errors">
+        {% for field in form.errors %}
+          <li>
+            {% if field == 'form' %}
+              {{ form.errors.messages[field] }}
+            {% else %}
+              {{ form.errors.translated_fields[field] }} - {{ form.errors.messages[field] }}
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    {%- endif -%}
+    <div class="grid tabletp:grid-cols-2 tabletp:gap-12">
+      <div class="relative mb-24 tabletl:mb-16">
+        <label for="AddressFirstNameNew" class="form__label">FIRST NAME</label>
+        <input type="text" id="AddressFirstNameNew" class="form__element mt-8" name="address[first_name]" value="{{ customer.first_name }}" autocomplete="given-name">
+      </div>
+      <div class="relative mb-24 tabletl:mb-16">
+        <label for="AddressLastNameNew" class="form__label">LAST NAME</label>
+        <input type="text" id="AddressLastNameNew" class="form__element mt-8" name="address[last_name]" value="{{ customer.last_name }}" autocomplete="family-name">
+      </div>
+    </div>
+    <div class="relative mb-24 tabletl:mb-16">
+      <label for="AddressCompanyNew" class="form__label">COMPANY</label>
+      <input type="text" id="AddressCompanyNew" class="form__element mt-8" name="address[company]" value="{{ form.company }}" autocomplete="organization">
+    </div>
+    <div class="relative mb-24 tabletl:mb-16">
+      <label for="AddressAddress1New" class="form__label">ADDRESS 1</label>
+      <input type="text" id="AddressAddress1New" class="form__element mt-8" name="address[address1]" value="{{ form.address1 }}" autocomplete="address-line1">
+    </div>
+    <div class="relative mb-24 tabletl:mb-16">
+      <label for="AddressAddress2New" class="form__label">ADDRESS 2</label>
+      <input type="text" id="AddressAddress2New" class="form__element mt-8" name="address[address2]" value="{{ form.address2 }}" autocomplete="address-line2">
+    </div>
+    <div class="grid grid-cols-2 gap-12">
+      <div class="relative mb-24 tabletl:mb-16">
+        <label for="AddressCountryNew" class="form__label">COUNTRY</label>
+        <select id="AddressCountryNew" class="form__element form__select mt-8" name="address[country]" data-default="{{ form.country }}" autocomplete="country">{{ all_country_option_tags }}</select>
+      </div>
+      <div id="AddressProvinceContainerNew" class="relative mb-24 tabletl:mb-16">
+        <label for="AddressProvinceNew" class="form__label">STATE/PROVINCE</label>
+        <select id="AddressProvinceNew" class="form__element form__select mt-8" name="address[province]" data-default="{{ form.province }}" autocomplete="address-level1"></select>
+      </div>
+    </div>
+    <div class="grid grid-cols-2 gap-12">
+      <div class="relative mb-24 tabletl:mb-16">     
+        <label for="AddressCityNew" class="form__label">CITY</label>     
+        <input type="text" id="AddressCityNew" class="form__element mt-8" name="address[city]" value="{{ form.city }}" autocomplete="address-level2">
+      </div>
+      <div class="relative mb-24 tabletl:mb-16">
+        <label for="AddressZipNew" class="form__label">ZIP</label>
+        <input type="text" id="AddressZipNew" class="form__element mt-8" name="address[zip]" value="{{ form.zip }}" autocapitalize="characters" autocomplete="postal-code">
+      </div>
+    </div>
+    <div class="relative">
+      <label for="AddressPhoneNew" class="form__label">PHONE</label>
+      <input type="tel" id="AddressPhoneNew" class="form__element mt-8" name="address[phone]" value="{{ form.phone }}" autocomplete="tel">
+    </div>
+    <div class="relative flex items-center justify-start my-16">
+      <input type="checkbox" id="address_default_address_new" name="address[default]" value="1">
+      <label for="address_default_address_new" class="ml-12">SET AS DEFAULT ADDRESS</label>
+    </div>
+    <div>
+      <button class="btn btn--black w-full tabletl:w-auto">SAVE</button>
+    </div>
+  {%- endform -%}
+</section>

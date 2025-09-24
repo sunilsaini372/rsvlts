@@ -1,0 +1,167 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "filter": {
+      "type": "blog-filter",
+      "settings": {
+        "menu": "seed-blog-filter"
+      }
+    },
+    "header": {
+      "type": "article-header",
+      "settings": {}
+    },
+    "16427900951f7f3892": {
+      "type": "article-content",
+      "blocks": {
+        "85111f8c-f219-42a1-8b0e-df6102a3976f": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/rsvlts-rsvlts-drops-025-what-s-your-sign-kunuflex-short-sleeve-shirt-32182730293406.jpg",
+            "title": "Title",
+            "url": "/"
+          }
+        },
+        "56f67626-7c8f-4f69-a577-8e7b0d227ae7": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/process02.jpg",
+            "title": "Title",
+            "url": "/"
+          }
+        },
+        "a8cce4b2-18e2-4259-a84a-58ce6db8281c": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/rsvlts-rsvlts-drops-025-what-s-your-sign-kunuflex-short-sleeve-shirt-32182730293406.jpg",
+            "title": "Title",
+            "url": "/"
+          }
+        }
+      },
+      "block_order": [
+        "85111f8c-f219-42a1-8b0e-df6102a3976f",
+        "56f67626-7c8f-4f69-a577-8e7b0d227ae7",
+        "a8cce4b2-18e2-4259-a84a-58ce6db8281c"
+      ],
+      "settings": {
+        "paragraphs": "<p><a href=\"/\" title=\"/\">Lorem ipsum</a> <strong>dolor sit ame</strong>t, consectetur adipiscing elit. Maecenas non odio ac ante ultrices varius. Class aptent taciti sociosqu ad litora torquent per conubia nostra, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas non odio ac ante ultrices varius. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Mauris non neque consequat, porta metus sed, cursus eros. Proin ipsum augue, pulvinar in molestie eu, porttitor eu mi.per inceptos himenaeos. Mauris non neque consequat, porta metus sed, cursus eros. Proin ipsum augue, pulvinar in molestie eu, porttitor eu mi.</p><p>Nunc rhoncus est et pellentesque vehicula. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Pellentesque posuere risus at sodales euismod. In mi dolor, aliquam ac nunc eu, dictum consectetur ante. Aenean volutpat pellentesque odio, quis elementum erat tincidunt et. Vivamus non elit vel augue placerat euismod. Nulla bibendum orci nisl, in vestibulum justo accumsan quis. Aenean in metus non purus accumsan porttitor. Phasellus venenatis tortor eget ullamcorper condimentum. Curabitur molestie porttitor nunc, sit amet maximus sem vestibulum id. Sed ac imperdiet massa.</p>",
+        "grid_width_mobile": 2,
+        "grid_width_desktop": 3
+      }
+    },
+    "content": {
+      "type": "article-content",
+      "blocks": {
+        "1a39b071-940c-4390-8b7e-dfff17ed1657": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Bomber_Size_Guide.png",
+            "title": "",
+            "url": ""
+          }
+        }
+      },
+      "block_order": [
+        "1a39b071-940c-4390-8b7e-dfff17ed1657"
+      ],
+      "settings": {
+        "paragraphs": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas non odio ac ante ultrices varius. Class aptent taciti sociosqu ad litora torquent per conubia nostra, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas non odio ac ante ultrices varius. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Mauris non neque consequat, porta metus sed, cursus eros. Proin ipsum augue, pulvinar in molestie eu, porttitor eu mi.per inceptos himenaeos. Mauris non neque consequat, porta metus sed, cursus eros. Proin ipsum augue, pulvinar in molestie eu, porttitor eu mi.Nunc rhoncus est et pellentesque vehicula. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Pellentesque posuere risus at sodales euismod. In mi dolor, aliquam ac nunc eu, dictum consectetur ante. Aenean volutpat pellentesque odio, quis elementum erat tincidunt et. Vivamus non elit vel augue placerat euismod. Nulla bibendum orci nisl, in vestibulum justo accumsan quis. Aenean in metus non purus accumsan porttitor. </p>",
+        "grid_width_mobile": 1,
+        "grid_width_desktop": 1
+      }
+    },
+    "1642790085e46a8eca": {
+      "type": "article-content",
+      "blocks": {
+        "f789fdde-6826-4a38-bd5f-244e927ae450": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/process01.jpg",
+            "title": "",
+            "url": ""
+          }
+        },
+        "e69212c4-0bd0-4867-9062-86c9e58552ac": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/rsvlts-rsvlts-drops-025-what-s-your-sign-kunuflex-short-sleeve-shirt-32182730293406.jpg",
+            "title": "",
+            "url": ""
+          }
+        }
+      },
+      "block_order": [
+        "f789fdde-6826-4a38-bd5f-244e927ae450",
+        "e69212c4-0bd0-4867-9062-86c9e58552ac"
+      ],
+      "settings": {
+        "paragraphs": "",
+        "grid_width_mobile": 2,
+        "grid_width_desktop": 2
+      }
+    },
+    "1645651050aed39f4c": {
+      "type": "logo-carousel",
+      "settings": {
+        "enable_autoplay": true,
+        "autoplay_speed": "7000",
+        "logo_url_1": "",
+        "logo_url_2": "",
+        "logo_url_3": "",
+        "logo_url_4": "",
+        "logo_url_5": "",
+        "logo_url_6": "",
+        "logo_url_7": "",
+        "logo_url_8": "",
+        "logo_url_9": "",
+        "logo_url_10": "",
+        "logo_url_11": "",
+        "logo_url_12": "",
+        "logo_url_13": "",
+        "logo_url_14": "",
+        "logo_url_15": "",
+        "logo_url_16": "",
+        "logo_url_17": "",
+        "logo_url_18": "",
+        "logo_url_19": "",
+        "logo_url_20": "",
+        "logo_url_21": "",
+        "logo_url_22": "",
+        "logo_url_23": "",
+        "logo_url_24": "",
+        "logo_url_25": "",
+        "logo_url_26": "",
+        "logo_url_27": "",
+        "logo_url_28": "",
+        "logo_url_29": "",
+        "logo_url_30": "",
+        "logo_url_31": "",
+        "logo_url_32": ""
+      }
+    },
+    "preview": {
+      "type": "articles-preview",
+      "settings": {
+        "title": "RECOMMENDED READS"
+      }
+    }
+  },
+  "order": [
+    "filter",
+    "header",
+    "16427900951f7f3892",
+    "content",
+    "1642790085e46a8eca",
+    "1645651050aed39f4c",
+    "preview"
+  ]
+}

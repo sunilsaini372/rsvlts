@@ -1,0 +1,51 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "shogun-helper": {
+      "type": "shogun-helper",
+      "settings": {}
+    },
+    "shogun-above": {
+      "type": "shogun-above",
+      "settings": {}
+    },
+    "product-grid": {
+      "type": "main-collection-grid",
+      "settings": {
+        "enable_header": true,
+        "enable_filtering": true,
+        "enable_sorting": true
+      }
+    },
+    "shogun-below": {
+      "type": "shogun-below",
+      "settings": {}
+    },
+    "31551679-1fac-429b-be42-b6b3f3e08b30": {
+      "type": "collection-carousel",
+      "settings": {
+        "title": "You Also Might Like",
+        "title_color": "#1C2E36",
+        "subtitle": "",
+        "subtitle_color": "#161515",
+        "collection": "greatest-hits",
+        "collection_text_color": "#161515"
+      }
+    }
+  },
+  "order": [
+    "shogun-helper",
+    "shogun-above",
+    "product-grid",
+    "shogun-below",
+    "31551679-1fac-429b-be42-b6b3f3e08b30"
+  ]
+}

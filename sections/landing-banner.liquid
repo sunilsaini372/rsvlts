@@ -1,0 +1,372 @@
+<style>
+ 
+  h2{
+    font-size: 56px;
+  }
+  .hero__text {
+    font-size: 20px;
+    margin-top: 30px;
+  }
+.hero__content-wrapper {
+    max-width: 1400px;
+    margin: 0 auto;
+    right: 0;
+}
+  .cs-mobile-image {
+  display: none;
+}
+    .cs-desktop-image {
+  display: block;
+}
+  @media only screen and (max-width: 991px) {
+  .cs-mobile-image {
+  display: block;
+     height: 800px;
+}
+    .cs-desktop-image {
+  display: none;
+}
+     .cs-mobile-image .lazypicture.block.w-full {
+   display: block;
+      
+       height: 100%;
+  }
+      .banner .banner__hero.mask .hero .hero__content-wrapper {
+   position: absolute !important;
+    background: none !important;
+  }
+  }
+</style>
+<section class="banner">
+  {% if section.settings.top_title != blank %}
+  <div class="banner-top-title">
+    <h2 class="text-36 text-center mb-0">
+      {{ section.settings.top_title }}
+    </h2>
+  </div>
+  {% endif %}  
+  <div class="banner__hero {% if section.settings.mobile_bg %}banner__hero-bg{% endif %} {% if section.settings.mask %}mask{% if section.settings.secondary %} mask--secondary{% endif %}{% endif %}">
+    {% render 'hero1',
+       video: section.settings.video,
+       image_mobile: section.settings.image_mobile,
+       image_desktop: section.settings.image_desktop,
+       gradient: section.settings.gradient,
+       image_legal: section.settings.image_legal,
+       mobile_text_alignment: section.settings.mobile_text_alignment,
+       mobile_content_x_alignment: section.settings.mobile_content_x_alignment,
+       mobile_content_y_alignment: section.settings.mobile_content_y_alignment,
+       desktop_text_alignment: section.settings.desktop_text_alignment,
+       desktop_content_x_alignment: section.settings.desktop_content_x_alignment,
+       desktop_content_y_alignment: section.settings.desktop_content_y_alignment,
+       background_color: section.settings.background_color,
+       logo: section.settings.logo,
+       logo_width: section.settings.logo_width,
+       title: section.settings.title,
+       title_color: section.settings.title_color,
+       cta_url: section.settings.cta_url,
+       cta_text: section.settings.cta_text,
+       cta_color: section.settings.cta_color,
+       cta_color_background: section.settings.cta_color_background,
+       cta_color_hover: section.settings.cta_color_hover,
+       cta_color_background_hover: section.settings.cta_color_background_hover,
+       cta_off_m: section.settings.cta_off_mobile,
+       cta_off_d: section.settings.cta_off_desktop,
+       text: section.settings.text,
+       text_color: section.settings.text_color,
+       carousel: false
+    %}
+  </div>
+
+  {% if section.settings.video != blank %}
+    <s-modal id="heroVideo" class="hero-video__modal max-w-[calc(100vw-32px)] w-full" open="[js-open-hero-video]" close="[js-close-hero-video]">
+      <div class="hero-video__modal-container relative">
+        <button class="hero-video__modal-close absolute top-16 right-16 w-16 z-[1]" js-close-hero-video>
+          {% render 'icon-close' %}
+        </button>
+        <video class="hero__video w-full max-h-75vh" src="{{ section.settings.video }}" controls autoplay muted playsinline></video>
+      </div>
+    </s-modal>
+  {% endif %}
+</section>
+
+{% schema %}
+  {
+    "name": "Landing Banner",
+    "settings": [
+      {
+        "type": "text",
+        "id": "top_title",
+        "label": "Banner top title"
+      },
+      {
+        "type": "checkbox",
+        "id": "mobile_bg",
+        "label": "Use BG Img on Mobile",
+        "default": false
+      },
+      {
+        "type": "header",
+        "content": "Video"
+      },
+      {
+        "type": "textarea",
+        "id": "video",
+        "label": "Video URL",
+        "info": "If Video URL is entered, no image settings below will render"
+      },
+      {
+        "type": "header",
+        "content": "Image"
+      },
+      {
+        "type": "image_picker",
+        "id": "image_mobile",
+        "label": "Image (Mobile)"
+      },
+      {
+        "type": "image_picker",
+        "id": "image_desktop",
+        "label": "Image (Desktop)"
+      },
+      {
+        "type": "checkbox",
+        "id": "gradient",
+        "label": "Add Background Gradient",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "image_legal",
+        "label": "Image Legal Line"
+      },
+      {
+        "type": "header",
+        "content": "Content Alignment Options"
+      },
+      {
+        "type": "select",
+        "id": "mobile_content_x_alignment",
+        "label": "Mobile Content Horizontal Alignment",
+        "options": [
+          {
+            "value": "items-start",
+            "label": "Left"
+          },
+          {
+            "value": "items-center",
+            "label": "Center"
+          },
+          {
+            "value": "items-end",
+            "label": "Right"
+          }
+        ],
+        "default": "items-center"
+      },
+      {
+        "type": "select",
+        "id": "mobile_content_y_alignment",
+        "label": "Mobile Content Vertical Alignment",
+        "options": [
+          {
+            "value": "justify-start",
+            "label": "Top"
+          },
+          {
+            "value": "justify-center",
+            "label": "Center"
+          },
+          {
+            "value": "justify-end",
+            "label": "Bottom"
+          }
+        ],
+        "default": "justify-center"
+      },
+      {
+        "type": "select",
+        "id": "mobile_text_alignment",
+        "label": "Mobile Content Text Alignment",
+        "options": [
+          {
+            "value": "text-left",
+            "label": "Left"
+          },
+          {
+            "value": "text-center",
+            "label": "Center"
+          },
+          {
+            "value": "text-right",
+            "label": "Right"
+          }
+        ],
+        "default": "text-right"
+      },
+      {
+        "type": "select",
+        "id": "desktop_content_x_alignment",
+        "label": "Desktop Content Horizontal Alignment",
+        "options": [
+          {
+            "value": "items-start",
+            "label": "Left"
+          },
+          {
+            "value": "items-center",
+            "label": "Center"
+          },
+          {
+            "value": "items-end",
+            "label": "Right"
+          }
+        ],
+        "default": "items-center"
+      },
+      {
+        "type": "select",
+        "id": "desktop_content_y_alignment",
+        "label": "Desktop Content Vertical Alignment",
+        "options": [
+          {
+            "value": "justify-start",
+            "label": "Top"
+          },
+          {
+            "value": "justify-center",
+            "label": "Center"
+          },
+          {
+            "value": "justify-end",
+            "label": "Bottom"
+          }
+        ],
+        "default": "justify-center"
+      },
+      {
+        "type": "select",
+        "id": "desktop_text_alignment",
+        "label": "Desktop Content Text Alignment",
+        "options": [
+          {
+            "value": "text-left",
+            "label": "Left"
+          },
+          {
+            "value": "text-center",
+            "label": "Center"
+          },
+          {
+            "value": "text-right",
+            "label": "Right"
+          }
+        ],
+        "default": "text-right"
+      },
+      {
+        "type": "header",
+        "content": "Content"
+      },
+      {
+        "type": "checkbox",
+        "id": "mask",
+        "label": "Add diagonal clip path",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "secondary",
+        "label": "Add secondary class",
+        "default": false
+      },
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Logo"
+      },
+      {
+        "type": "number",
+        "id": "logo_width",
+        "label": "Logo Width (px)"
+      },
+      {
+        "type": "color",
+        "id": "background_color",
+        "label": "Background Color"
+      },
+      {
+        "type": "text",
+        "id": "title",
+        "label": "Title"
+      },
+      {
+        "type": "color",
+        "id": "title_color",
+        "label": "Title Color",
+        "default": "#000000"
+      },
+      {
+        "type": "url",
+        "id": "cta_url",
+        "label": "CTA Target"
+      },
+      {
+        "type": "text",
+        "id": "cta_text",
+        "label": "CTA Text"
+      },
+      {
+        "type": "color",
+        "id": "cta_color",
+        "label": "CTA Color",
+        "info": "Keep blank if intending to use white button color"
+      },
+      {
+          "type": "color",
+          "id": "cta_color_background",
+          "label": "CTA Color Background",
+          "info": "Keep blank if intending to use transparent button background color"
+        },
+        {
+          "type": "color",
+          "id": "cta_color_hover",
+          "label": "CTA Color Hover",
+          "info": "Keep blank if intending to use white button color"
+        },
+        {
+          "type": "color",
+          "id": "cta_color_background_hover",
+          "label": "CTA Color Background Hover",
+          "info": "Keep blank if intending to use transparent button background color"
+        },
+      {
+        "type": "checkbox",
+        "id": "cta_off_mobile",
+        "label": "CTA Off on Mobile",
+        "default": false
+      },
+      {
+        "type": "checkbox",
+        "id": "cta_off_desktop",
+        "label": "CTA Off on Desktop",
+        "default": false
+      },
+      {
+        "type": "textarea",
+        "id": "text",
+        "label": "Text"
+      },
+      {
+        "type": "color",
+        "id": "text_color",
+        "label": "Text Color",
+        "default": "#000000"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Landing Banner"
+      }
+    ]
+  }
+{% endschema %}

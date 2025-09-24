@@ -1,0 +1,106 @@
+{%- comment -%}
+ * snippet: filter-sort.liquid
+ * ---------------------------
+ * Collection filter and sort
+ *
+ * @param {Object} results: Collection of Search object
+ * @param {Boolean} enable_filtering
+ * @param {Boolean} enable_sorting
+ * @usage
+    {% render 'facets',
+      results: collection,
+      enable_filtering: true,
+      enable_sorting: true
+    %}
+{%- endcomment -%}
+
+{%- liquid
+  assign sort_by = results.sort_by | default: results.default_sort_by
+  assign total_active_values = 0
+  if results.url
+    assign results_url = results.url
+  else
+    assign terms = results.terms | escape
+    assign results_url = '?q=' | append: terms | append: '&options%5Bprefix%5D=last&sort_by=' | append: sort_by
+  endif
+-%}
+
+<filter-sort class="filter-sort">
+  <form class="filter-sort__form" js-form>
+    {%- if results.terms -%}
+      <input type="hidden" name="q" value="{{ results.terms | escape }}">
+      <input name="options[prefix]" type="hidden" value="last">
+    {%- endif -%}
+    {% if results.current_vendor or results.current_type %}
+      <input type="hidden" name="q" value="{{ results.current_vendor }}{{ results.current_type }}">
+    {% endif %}
+
+    {% assign show_popular_filters = false %}
+    {% for filter in results.filters %}
+      {% if filter.label contains 'Popular Filter' %}
+        {% assign show_popular_filters = true %}
+        {% break %}
+      {% endif %}
+    {% endfor %}
+    {% if show_popular_filters %}
+      <div class="filter-sort__tags px-16 pb-32 pr-0">
+        <div class="grid grid-cols-[auto,1fr] gap-x-16 desktop:gap-x-32">
+          <p class="collection-tag-filters__item self-center uppercase font-bebasNeue text-24">Go to:</p>
+          <ul class="collection-tag-filters__list flex justify-start items-center overflow-x-scroll">
+            {%- for filter in results.filters -%}
+              {% if filter.label contains 'Popular Filter' %}
+                {%- for value in filter.values -%}
+                  {% unless value.count == 0 %}
+                    {% capture value_id %}FilterDesktop-{{ filter.label | escape }}-{{ forloop.index }}{% endcapture %}
+                    <li class="filter-desktop__value py-8">
+                      {% render 'filter--value' filter: filter, value: value, id: value_id %}
+                    </li>
+                  {% endunless %}
+                {%- endfor -%}
+              {% endif %}
+            {%- endfor -%}
+          </ul>
+        </div>
+      </div> <!-- filter-sort__tags -->
+    {% endif %}
+
+    <div class="filter-sort__desktop" js-desktop js-mobile>
+
+      {% if enable_filtering %}
+        <s-drawer id="FilterDrawer" class="filter-drawer h-screen" position='left' open="[js-filter-drawer-open]" close="[js-filter-drawer-close]">
+          <div class="filter-drawer-container pt-64 relative">
+            <div class="collection__filter-sort">
+              <p class="collection-filter__sort-title uppercase text-18 absolute top-16 left-28">Filters</p>
+              <button class="filter-drawer-close collection-button active w-[18px] text-black m-16 absolute top-0 right-12" js-filter-drawer-close>{% render 'icon-close' %}</button>
+              {% render 'collection-filter' enable_filtering: enable_filtering, results: collection, sort_by: sort_by, results_url: results_url %}
+            </div>
+          </div>
+        </s-drawer>
+      {% endif %} <!-- .filter-drawer -->
+      {% if enable_sorting %}
+        <s-drawer id="SortDrawer" class="sort-drawer h-screen" position='left' open="[js-sort-drawer-open]" close="[js-sort-drawer-close]">
+          <div class="sort-drawer-container pt-64 relative">
+            <div class="collection__filter-sort">
+              <button class="sort-drawer-close collection-button active w-[18px] text-black m-16 absolute top-0 right-0" js-sort-drawer-close>{% render 'icon-close' %}</button>
+              {% render 'collection-sort' enable_sorting: enable_sorting, results: collection %}
+            </div>
+          </div>
+        </s-drawer>
+      {% endif %} <!-- .sort-drawer -->
+      {% if section.settings.enable_filtering %}
+        <button
+          type="button"
+          js-sort-toggle
+          class="collection-button collection-filter-trigger bg-white border-0 flex justify-start items-center capitalize">
+          <span class="text-18 mr-16">Sort</span>
+          <span class="w-[19px] h-auto">{% render 'icon-sort' %}</span>
+        </button>
+        <div
+        js-sort-popover
+        class="sort-popover absolute top-full right-0 mt-1 w-[213px] bg-white border border-gray-200 shadow-lg rounded-md hidden z-50 overflow-hidden">
+          {% render 'collection-sort', enable_sorting: section.settings.enable_sorting, results: collection %}
+        </div>
+      {% endif %}
+    </div> <!-- filter-sort__desktop -->
+  </form>
+</filter-sort>
